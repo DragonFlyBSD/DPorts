@@ -56,13 +56,23 @@ SHEBANG_GLOB=	*.py *.sh
 
 MESON_ARGS=	-Ddocs_c=disabled -Ddocs_lua=disabled
 
-BINARY_ALIAS=	python3=${PYTHON_CMD}
+BINARY_ALIAS= python3=${PYTHON_CMD} clang=clang${LLVM_DEFAULT}
 
 WRKSRC=		${WRKDIR}/${PORTNAME}-${PORTVERSION}
 
+BUILD_DEPENDS+= clang${LLVM_DEFAULT}:devel/llvm${LLVM_DEFAULT}
 DPMSG= ${WRKDIR}/dports-message
 post-patch:
 	@${REINPLACE_CMD} -e 's|%%WRKDIR%%|${WRKDIR}|g' ${WRKSRC}/meson.build
+
+post-extract:
+	cd ${WRKDIR}/cargo-home/registry/src/index.crates.io-* && \
+	for c in *; do \
+		p=${PORTSDIR}/devel/cargo-crate-patches/files/extra-$$c; \
+		if [ -f $$p ]; then ${PATCH} -s -p1 < $$p || exit 1; fi; \
+	done
+	${REINPLACE_CMD} -e "s/in \['linux', 'freebsd', 'openbsd', 'netbsd'\]/in ['linux', 'dragonfly', 'freebsd', 'openbsd', 'netbsd']/" \
+		${WRKSRC}/meson.build
 
 .if !defined(DPORTS_BUILDER) && defined(PACKAGE_BUILDING)
 RUN_DEPENDS:=	${RUN_DEPENDS:N*naev-data}

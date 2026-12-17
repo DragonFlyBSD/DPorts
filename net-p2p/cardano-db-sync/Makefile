@@ -62,4 +62,8 @@ post-install:
 	${MKDIR} ${STAGEDIR}${DATADIR}/schema
 	cd ${WRKSRC}/schema && ${COPYTREE_SHARE} . ${STAGEDIR}${DATADIR}/schema
 
+dfly-patch:
+	${REINPLACE_CMD} -e 's/^  elif os(freebsd)$$/  elif os(freebsd) || os(dragonfly)/' \
+		${WRKSRC}/_cabal_deps/blockio-0.1.1.2/blockio.cabal
+
 .include <bsd.port.mk>

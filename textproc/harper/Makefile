@@ -17,4 +17,5 @@ GH_ACCOUNT=	Automattic
 CARGO_INSTALL_PATH=	harper-cli harper-ls
 PLIST_FILES=	${CARGO_INSTALL_PATH:S,^,bin/,}
 
+USES:= ${USES:S/cargo/cargo:extra/}
 .include <bsd.port.mk>

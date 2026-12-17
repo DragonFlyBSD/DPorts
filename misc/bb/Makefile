@@ -29,4 +29,7 @@ post-install-DOCS-on:
 	@${MKDIR} ${STAGEDIR}${DOCSDIR}
 	${INSTALL_DATA} ${WRKSRC}/README ${STAGEDIR}${DOCSDIR}
 
+dfly-patch:
+	${GREP} -rl --include='*.[ch]' '<malloc.h>' ${WRKSRC} | ${XARGS} ${REINPLACE_CMD} -e 's|<malloc.h>|<stdlib.h>|'
+
 .include <bsd.port.mk>

@@ -9,7 +9,7 @@ WWW=		https://amrex-codes.github.io/index.html \
 
 LICENSE=	APACHE20
 
-USES=		cmake:testing compiler:c++20-lang perl5 python shebangfix
+USES= cmake:testing compiler:c++20-lang perl5 python shebangfix pkgconfig
 USE_PERL5=	build
 USE_LDCONFIG=	yes
 

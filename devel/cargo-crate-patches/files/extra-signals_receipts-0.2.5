@@ -1,0 +1,11 @@
+--- cargo-crates/signals_receipts-0.2.5/src/util.rs.orig
++++ cargo-crates/signals_receipts-0.2.5/src/util.rs
+@@ -32,7 +32,7 @@
+     cfg_if::cfg_if! {
+         if #[cfg(any(
+             all(target_os = "linux", any(target_env = "gnu", target_env = "musl")),
+-            target_os = "freebsd", target_os = "netbsd", target_os = "openbsd",
++            target_os = "dragonfly", target_os = "freebsd", target_os = "netbsd", target_os = "openbsd",
+             target_os = "illumos", target_os = "macos", target_os = "android",
+         ))] {
+             macro_rules! sa_handler_cfg { ($obj:expr) => { ($obj).sa_sigaction }; }

@@ -75,5 +75,4 @@ BINARY_ALIAS=	git=false python3=${PYTHON_CMD}
 post-patch: # https://git.zrythm.org/zrythm/zrythm/issues/299
 	@${REINPLACE_CMD} 's|<malloc.h>|<stdlib.h>|' ${WRKSRC}/ext/midilib/src/*.c
 
-LIB_DEPENDS:= ${LIB_DEPENDS:Nlibpulse*}
 .include <bsd.port.mk>

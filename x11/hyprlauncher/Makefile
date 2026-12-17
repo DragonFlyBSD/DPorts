@@ -41,4 +41,8 @@ USES+=		localbase:ldflags
 LDFLAGS+=	-linotify
 .endif
 
+.if 1
+USE_GCC_VERSION=	14
+.endif
+
 .include <bsd.port.mk>

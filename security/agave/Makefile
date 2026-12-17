@@ -1005,4 +1005,5 @@ do-install:
 do-test:
 	@${CARGO_CARGO_RUN} test
 
+USES:= ${USES:S/cargo/cargo:extra/}
 .include <bsd.port.mk>

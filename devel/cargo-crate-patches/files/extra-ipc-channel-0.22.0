@@ -1,0 +1,101 @@
+--- cargo-crates/ipc-channel-0.22.0/Cargo.toml.orig
++++ cargo-crates/ipc-channel-0.22.0/Cargo.toml
+@@ -122,15 +122,15 @@
+ [dev-dependencies.static_assertions]
+ version = "1.1.0"
+ 
+-[target.'cfg(any(target_os = "linux", target_os = "openbsd", target_os = "freebsd", target_os = "illumos"))'.dependencies.mio]
++[target.'cfg(any(target_os = "linux", target_os = "openbsd", target_os = "freebsd", target_os = "dragonfly", target_os = "illumos"))'.dependencies.mio]
+ version = "1.0"
+ features = ["os-ext"]
+ default-features = false
+ 
+-[target.'cfg(any(target_os = "linux", target_os = "openbsd", target_os = "freebsd", target_os = "illumos"))'.dependencies.rustc-hash]
++[target.'cfg(any(target_os = "linux", target_os = "openbsd", target_os = "freebsd", target_os = "dragonfly", target_os = "illumos"))'.dependencies.rustc-hash]
+ version = "2.1"
+ 
+-[target.'cfg(any(target_os = "linux", target_os = "openbsd", target_os = "freebsd", target_os = "illumos"))'.dependencies.tempfile]
++[target.'cfg(any(target_os = "linux", target_os = "openbsd", target_os = "freebsd", target_os = "dragonfly", target_os = "illumos"))'.dependencies.tempfile]
+ version = "3.4"
+ 
+ [target.'cfg(target_os = "macos")'.dependencies.rand]
+--- cargo-crates/ipc-channel-0.22.0/src/platform/mod.rs.orig
++++ cargo-crates/ipc-channel-0.22.0/src/platform/mod.rs
+@@ -13,6 +13,7 @@
+         target_os = "linux",
+         target_os = "openbsd",
+         target_os = "freebsd",
++        target_os = "dragonfly",
+         target_os = "illumos",
+     )
+ ))]
+@@ -23,6 +24,7 @@
+         target_os = "linux",
+         target_os = "openbsd",
+         target_os = "freebsd",
++        target_os = "dragonfly",
+         target_os = "illumos",
+     )
+ ))]
+--- cargo-crates/ipc-channel-0.22.0/src/platform/unix/mod.rs.orig
++++ cargo-crates/ipc-channel-0.22.0/src/platform/unix/mod.rs
+@@ -53,14 +53,14 @@
+ // present, each taking up 8 bytes regardless of the target.
+ const RESERVED_SIZE: usize = unsafe { CMSG_SPACE(MAX_FDS_IN_CMSG * 8) } as usize;
+ 
+-#[cfg(any(target_os = "linux", target_os = "illumos", target_os = "freebsd"))]
++#[cfg(any(target_os = "linux", target_os = "illumos", target_os = "freebsd", target_os = "dragonfly"))]
+ const SOCK_FLAGS: c_int = libc::SOCK_CLOEXEC;
+-#[cfg(not(any(target_os = "linux", target_os = "illumos", target_os = "freebsd")))]
++#[cfg(not(any(target_os = "linux", target_os = "illumos", target_os = "freebsd", target_os = "dragonfly")))]
+ const SOCK_FLAGS: c_int = 0;
+ 
+-#[cfg(any(target_os = "linux", target_os = "illumos", target_os = "freebsd"))]
++#[cfg(any(target_os = "linux", target_os = "illumos", target_os = "freebsd", target_os = "dragonfly"))]
+ const RECVMSG_FLAGS: c_int = libc::MSG_CMSG_CLOEXEC;
+-#[cfg(not(any(target_os = "linux", target_os = "illumos", target_os = "freebsd")))]
++#[cfg(not(any(target_os = "linux", target_os = "illumos", target_os = "freebsd", target_os = "dragonfly")))]
+ const RECVMSG_FLAGS: c_int = 0;
+ 
+ #[cfg(target_env = "gnu")]
+@@ -1207,10 +1207,28 @@
+     msghdr
+ }
+ 
++#[cfg(not(target_os = "dragonfly"))]
+ fn create_shmem(name: CString, length: usize) -> c_int {
+     unsafe {
+         let fd = libc::memfd_create(name.as_ptr(), libc::MFD_CLOEXEC);
++        assert!(fd >= 0);
++        assert_eq!(libc::ftruncate(fd, length as off_t), 0);
++        fd
++    }
++}
++
++// DragonFly has no memfd_create or SHM_ANON: create a unique POSIX shm
++// object and unlink it at once, so only the descriptor keeps it.
++#[cfg(target_os = "dragonfly")]
++fn create_shmem(name: CString, length: usize) -> c_int {
++    unsafe {
++        let fd = libc::shm_open(
++            name.as_ptr(),
++            libc::O_CREAT | libc::O_EXCL | libc::O_RDWR | libc::O_CLOEXEC,
++            0o600,
++        );
+         assert!(fd >= 0);
++        assert_eq!(libc::shm_unlink(name.as_ptr()), 0);
+         assert_eq!(libc::ftruncate(fd, length as off_t), 0);
+         fd
+     }
+@@ -1252,7 +1270,11 @@
+                 }
+             },
+             BlockingMode::Timeout(duration) => {
++                #[cfg(not(target_os = "dragonfly"))]
+                 let events = libc::POLLIN | libc::POLLPRI | libc::POLLRDHUP;
++                // DragonFly has no POLLRDHUP; POLLHUP is reported regardless.
++                #[cfg(target_os = "dragonfly")]
++                let events = libc::POLLIN | libc::POLLPRI;
+ 
+                 let mut fd = [libc::pollfd {
+                     fd,

@@ -1,7 +1,7 @@
 PORTNAME=	frr
 PORTVERSION=	9.1.3
 DISTVERSIONPREFIX=	frr-
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	net
 .if defined(PYTHONTOOLS)
 PKGNAMESUFFIX=	9-pythontools
@@ -145,6 +145,11 @@ post-patch:
 post-install:
 	${MKDIR} ${STAGEDIR}/var/run/frr
 	${INSTALL_SCRIPT} ${WRKSRC}/tools/frr-reload ${STAGEDIR}${PREFIX}/sbin
+.endif
+
+.if !defined(PYTHONTOOLS)
+LIB_DEPENDS+=	libelf.so:devel/libelf
+CFLAGS+=	-I${LOCALBASE}/include/libelf
 .endif
 
 .include <bsd.port.mk>

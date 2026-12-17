@@ -44,4 +44,8 @@ TEST_TARGET=	test
 # Ran 62 tests in 3.629s
 # OK
 
+dfly-patch:
+	${REINPLACE_CMD} -e 's/defined(__FreeBSD__)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		${WRKSRC}/c/glm.c ${WRKSRC}/c/olmoe.c
+
 .include <bsd.port.mk>

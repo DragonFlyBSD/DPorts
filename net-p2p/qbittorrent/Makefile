@@ -1,6 +1,6 @@
 PORTNAME=	qbittorrent
 DISTVERSION=	5.2.4
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	net-p2p
 MASTER_SITES=	SF/${PORTNAME}/${PORTNAME}/${PORTNAME}-${PORTVERSION}
 
@@ -69,6 +69,7 @@ PYTHON_DESC=		Install Python to support some plugin functionality
 PYTHON_USES=		python:run
 
 LDFLAGS= ${EXECINFO_LDFLAGS} -lexecinfo
+USE_QT+= tools:build
 .include <bsd.port.options.mk>
 
 post-patch-PYTHON-on:

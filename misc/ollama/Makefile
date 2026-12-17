@@ -1,7 +1,7 @@
 PORTNAME=	ollama
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.34.3
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	misc # machine-learning
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -95,25 +95,16 @@ _CMAKE_FLAGS=	-DCMAKE_BUILD_TYPE=Release \
 		-DOLLAMA_LLAMA_CPP_SKIP_COMPAT_PATCH=ON \
 		-DLLAMA_BUILD_NUMBER=${LLAMA_CPP_VERSION:S/b//}
 
-USE_GCC_VERSION= ${GCC_DEFAULT}
-_CMAKE_FLAGS+= -DCMAKE_C_COMPILER=${CC} -DCMAKE_CXX_COMPILER=${CXX}
 .include <bsd.port.options.mk>
 
 .if ${ARCH} == "x86_64" || ${ARCH} == "i386"
-CPU_PLIST_FILES+=	lib/ollama/libggml-cpu-alderlake.so \
-			lib/ollama/libggml-cpu-cannonlake.so \
-			lib/ollama/libggml-cpu-cascadelake.so \
-			lib/ollama/libggml-cpu-cooperlake.so \
+CPU_PLIST_FILES+= \
 			lib/ollama/libggml-cpu-haswell.so \
-			lib/ollama/libggml-cpu-icelake.so \
 			lib/ollama/libggml-cpu-ivybridge.so \
 			lib/ollama/libggml-cpu-piledriver.so \
 			lib/ollama/libggml-cpu-sandybridge.so \
-			lib/ollama/libggml-cpu-sapphirerapids.so \
-			lib/ollama/libggml-cpu-skylakex.so \
 			lib/ollama/libggml-cpu-sse42.so \
-			lib/ollama/libggml-cpu-x64.so \
-			lib/ollama/libggml-cpu-zen4.so
+			lib/ollama/libggml-cpu-x64.so
 .endif
 
 .if ${PORT_OPTIONS:MVULKAN}
@@ -282,5 +273,27 @@ post-install-MLX-on:
 do-test:
 	@cd ${WRKSRC} && \
 		${SETENVI} ${WRK_ENV} ${MAKE_ENV} ${GO_ENV} ${GO_CMD} test ./...
+
+dfly-patch:
+	${REINPLACE_CMD} -e 's,^//go:build darwin || freebsd ,//go:build darwin || dragonfly || freebsd ,' \
+		${WRKSRC}/readline/term_bsd.go
+	${REINPLACE_CMD} -e 's,^// +build darwin freebsd ,// +build darwin dragonfly freebsd ,' \
+		${WRKSRC}/vendor/github.com/containerd/console/console_unix.go \
+		${WRKSRC}/vendor/github.com/containerd/console/tc_unix.go
+	${REINPLACE_CMD} -e 's|^// +build freebsd,cgo$$|// +build dragonfly,cgo freebsd,cgo|' \
+		${WRKSRC}/vendor/github.com/containerd/console/pty_freebsd_cgo.go
+	${REINPLACE_CMD} -e 's|^// +build openbsd,cgo$$|// +build dragonfly,cgo openbsd,cgo|' \
+		${WRKSRC}/vendor/github.com/containerd/console/tc_openbsd_cgo.go
+	${CP} ${FILESDIR}/llm_freebsd.go ${WRKSRC}/llm/llm_dragonfly.go
+	${REINPLACE_CMD} -e '/ggml_add_cpu_backend_variant(.*AVX512/d' \
+		-e '/ggml_add_cpu_backend_variant(.*AVX_VNNI/d' \
+		${WRKDIR}/llama.cpp-${LLAMA_CPP_VERSION}/ggml/src/CMakeLists.txt
+	${REINPLACE_CMD} -e 's/^#if defined(__linux__) || defined(__FreeBSD__) || defined(_AIX) ||/#if defined(__linux__) || defined(__FreeBSD__) || defined(__DragonFly__) || defined(_AIX) ||/' \
+		${WRKDIR}/llama.cpp-${LLAMA_CPP_VERSION}/common/common.cpp
+	${REINPLACE_CMD} -e 's/^#if defined(_AIX) || defined(__OpenBSD__) ||/#if defined(_AIX) || defined(__OpenBSD__) || defined(__DragonFly__) ||/' \
+		${WRKDIR}/llama.cpp-${LLAMA_CPP_VERSION}/vendor/sheredom/subprocess.h
+	@if [ -f ${WRKDIR}/mlx-${MLX_CORE_VERSION}/mlx/backend/cpu/jit_compiler.cpp ]; then \
+		${REINPLACE_CMD} -e 's/^#if defined(_WIN32) || defined(__FreeBSD__)$$/#if defined(_WIN32) || defined(__FreeBSD__) || defined(__DragonFly__)/' \
+		${WRKDIR}/mlx-${MLX_CORE_VERSION}/mlx/backend/cpu/jit_compiler.cpp; fi
 
 .include <bsd.port.mk>

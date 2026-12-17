@@ -47,4 +47,8 @@ VOICE_LIB_DEPENDS=	libopus.so:audio/opus \
 			libsodium.so:security/libsodium
 VOICE_CMAKE_BOOL=	ENABLE_VOICE
 
+.if 1
+CXXFLAGS+=	-Wno-error=array-bounds
+.endif
+
 .include <bsd.port.mk>

@@ -17,7 +17,7 @@ BUILD_DEPENDS=	${LOCALBASE}/share/cmake/CLI11/CLI11Config.cmake:devel/cli11 \
 LIB_DEPENDS=	libdrm.so:graphics/libdrm \
 		libxkbcommon.so:x11/libxkbcommon
 
-USES=		cmake:testing display:test gl localbase:ldflags pkgconfig qt:6
+USES= cmake:testing display:test gl localbase:ldflags pkgconfig qt:6 ninja
 
 USE_GL=		opengl
 USE_QT=		5compat base declarative imageformats multimedia svg \
@@ -26,7 +26,7 @@ USE_QT=		5compat base declarative imageformats multimedia svg \
 CMAKE_ARGS=	-DDISTRIBUTOR:STRING="FreeBSD ports/packages" \
 		-DINSTALL_QML_PREFIX:STRING=${QT_QMLDIR_REL} \
 		-DGIT_REVISION:STRING=${GIT_COMMIT_HASH}
-CMAKE_OFF=	CRASH_HANDLER
+CMAKE_OFF= CRASH_HANDLER USE_JEMALLOC
 
 WRKSRC=		${WRKDIR}/${PORTNAME}
 

@@ -4,7 +4,7 @@
      }
  
      // Set 802.1q QoS priority
-+#  if !defined(__FreeBSD__) // is there a FreeBSD replacement?
++#  if !defined(__FreeBSD__) && !defined(__DragonFly__) // is there a FreeBSD replacement?
      int priority = 6;
      result = ::setsockopt(sock_fd, SOL_SOCKET, SO_PRIORITY, &priority, sizeof(priority));
      if (result != 0) {

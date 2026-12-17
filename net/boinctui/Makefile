@@ -13,7 +13,7 @@ LICENSE_FILE=	${WRKSRC}/gpl-3.0.txt
 
 LIB_DEPENDS=	libexpat.so:textproc/expat2
 
-USES=		autoreconf gmake localbase ncurses
+USES=		autoreconf gmake localbase ncurses:port
 
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--with-boinc-dir=/var/db/boinc
@@ -30,5 +30,14 @@ OPENSSL_CONFIGURE_ON=	--without-gnutls
 
 post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/${PORTNAME}
+
+dfly-patch:
+	${REINPLACE_CMD} -e 's/AC_CHECK_LIB(formw,/AC_CHECK_LIB(form,/' \
+		-e 's/AC_CHECK_LIB(panelw,/AC_CHECK_LIB(panel,/' \
+		-e 's/AC_CHECK_LIB(menuw,/AC_CHECK_LIB(menu,/' \
+		-e 's/locale\.h malloc\.h /locale.h /' \
+		${WRKSRC}/configure.in
+	${REINPLACE_CMD} -e 's/^#include <malloc\.h>$$/#include <stdlib.h>/' \
+		${WRKSRC}/src/tui-main.cpp
 
 .include <bsd.port.mk>

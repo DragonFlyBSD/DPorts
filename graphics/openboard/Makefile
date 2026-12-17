@@ -39,4 +39,14 @@ post-patch:
 	${REINPLACE_CMD} 's|%%LOCALBASE%%|${LOCALBASE}|' \
 		${WRKSRC}/cmake/DependencyX11.cmake
 
+dfly-patch:
+	cd ${WRKSRC}/src && ${REINPLACE_CMD} -E \
+		-e 's/defined\(Q_OS_FREEBSD\)/(defined(Q_OS_FREEBSD) || defined(__DragonFly__))/g' \
+		-e 's/^#ifdef Q_OS_FREEBSD/#if defined(Q_OS_FREEBSD) || defined(__DragonFly__)/' \
+		-e 's/^#ifndef Q_OS_FREEBSD/#if !defined(Q_OS_FREEBSD) \&\& !defined(__DragonFly__)/' \
+		frameworks/UBPlatformUtils_linux.cpp podcast/UBPodcastController.cpp \
+		web/UBEmbedController.cpp
+	cd ${WRKSRC}/src && ${REINPLACE_CMD} -e 's/"FreeBSD|Linux"/"DragonFly|FreeBSD|Linux"/' \
+		frameworks/CMakeLists.txt gui/CMakeLists.txt
+
 .include <bsd.port.mk>

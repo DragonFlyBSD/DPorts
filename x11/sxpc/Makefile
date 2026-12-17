@@ -17,4 +17,8 @@ EXTRACT_AFTER_ARGS=	| ${SH}
 
 PLIST_FILES=	bin/sxpc share/man/man1/${PORTNAME}.1.gz
 
+dfly-patch:
+	${REINPLACE_CMD} -E -e 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		${WRKSRC}/sxpc.c
+
 .include <bsd.port.mk>

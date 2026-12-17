@@ -1,5 +1,5 @@
 PORTNAME=	keycloak
-DISTVERSION=	26.8.2
+DISTVERSION=	26.8.3
 CATEGORIES=	net java
 MASTER_SITES=	https://github.com/${PORTNAME}/${PORTNAME}/releases/download/${DISTVERSION}/
 

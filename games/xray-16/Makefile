@@ -23,7 +23,7 @@ LIB_DEPENDS=	libogg.so:audio/libogg \
 		liblzo2.so:archivers/lzo2 \
 		libimgui.so:x11-toolkits/imgui
 
-USES=		cmake jpeg localbase:ldflags openal sdl
+USES= cmake jpeg localbase:ldflags openal sdl ninja
 USE_GITHUB=	yes
 GH_ACCOUNT=	OpenXRay
 GH_TAGNAME=	d4979c2

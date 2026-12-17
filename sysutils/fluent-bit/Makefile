@@ -53,7 +53,17 @@ do-test-LUA_FILTER-on:
 	${STAGEDIR}${PREFIX}/bin/fluent-bit --help 2>/dev/null | grep -w -q lua
 
 dfly-patch:
+	${GREP} -rl --include='*.[ch]' __FreeBSD__ ${WRKSRC}/lib/librdkafka-*/src | ${XARGS} ${REINPLACE_CMD} -E \
+		-e 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		-e 's/^#([[:space:]]*)ifdef[[:space:]]+__FreeBSD__/#\1if defined(__FreeBSD__) || defined(__DragonFly__)/'
 	${REINPLACE_CMD} -e '/#define LJ_TARGET_HAS_GETENTROPY/s@1@0@g' \
 		${WRKSRC}/lib/luajit-*/src/lj_prng.c
+	${REINPLACE_CMD} -e 's/^string (TOLOWER $${CMAKE_HOST_SYSTEM_NAME} WAMR_BUILD_PLATFORM)$$/set (WAMR_BUILD_PLATFORM "freebsd")/' \
+		${WRKSRC}/src/wasm/CMakeLists.txt
+	${REINPLACE_CMD} -e 's/^\(#if !defined(FLB_SYSTEM_MACOS) && !defined(FLB_SYSTEM_FREEBSD)\)$$/\1 \&\& !defined(__DragonFly__)/' \
+		${WRKSRC}/src/flb_network.c
+	${REINPLACE_CMD} -e 's/^#elif defined(__APPLE__)$$/#elif defined(__APPLE__) || defined(__DragonFly__)/' \
+		-e 's/^#elif __APPLE__$$/#elif defined(__APPLE__) || defined(__DragonFly__)/' \
+		${WRKSRC}/plugins/in_tail/tail_file.c
 
 .include <bsd.port.mk>

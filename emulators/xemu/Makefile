@@ -106,4 +106,15 @@ do-install:
 	${INSTALL_DATA} ${WRKSRC}/ui/icons/xemu.svg \
 		${STAGEDIR}${PREFIX}/share/icons/hicolor/scalable/apps/xemu.svg
 
+dfly-patch:
+	${REINPLACE_CMD} -e "s/host_os == 'linux' or host_os == 'freebsd'$$/& or host_os == 'dragonfly'/" \
+		-e "s/and host_os == 'freebsd'$$/and host_os in ['freebsd', 'dragonfly']/" \
+		${WRKSRC}/meson.build
+	${REINPLACE_CMD} -e "s/^elif host_os == 'freebsd'$$/& or host_os == 'dragonfly'/" \
+		${WRKSRC}/ui/meson.build
+	${REINPLACE_CMD} -e "s/^    if host_os == 'freebsd'$$/    if host_os in ['freebsd', 'dragonfly']/" \
+		${WRKSRC}/util/meson.build
+	${REINPLACE_CMD} -e 's/^#if defined(HAVE_SYS_DISK_H)$$/& \&\& !defined(__DragonFly__)/' \
+		${WRKSRC}/block.c
+
 .include <bsd.port.mk>

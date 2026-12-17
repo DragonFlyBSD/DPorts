@@ -1,6 +1,6 @@
 --- lib/std/c.zig.orig
 +++ lib/std/c.zig
-@@ -5741,6 +5741,22 @@ pub const MSG = switch (native_os) {
+@@ -5741,6 +5741,22 @@
          pub const WAITFORONE = 0x1000;
          pub const CMSG_CLOFORK = 0x2000;
      },
@@ -23,3 +23,14 @@
      else => void,
  };
  pub const SOCK = switch (native_os) {
+@@ -7059,7 +7075,9 @@
+         else => private.__errno_location,
+     },
+     .emscripten => private.__errno_location,
+-    .wasi, .dragonfly => private.errnoFromThreadLocal,
++    .wasi => private.errnoFromThreadLocal,
++    // libc's errno is TLS, which -fsingle-threaded reads as a plain global.
++    .dragonfly => private.__errno_location,
+     .windows => private._errno,
+     .macos, .ios, .tvos, .watchos, .visionos, .freebsd => private.__error,
+     .solaris, .illumos => private.___errno,

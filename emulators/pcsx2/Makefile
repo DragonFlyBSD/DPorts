@@ -55,7 +55,6 @@ USE_SDL=	sdl3 ttf3
 USE_XORG=	ice x11 xcb xext xi xpm xrandr xrender
 USE_QT=		base declarative tools
 USE_KDE=	ecm:build
-ELF_FEATURES=	+wxneeded:bin/pcsx2-qt
 
 # SSE 4.1 instructions are a hard requirement, if CPUTYPE is defined
 # use whatever is set and let the build fail if it falls below
@@ -99,5 +98,18 @@ post-install-DOCS-on:
 	${MKDIR} ${STAGEDIR}${DOCSDIR} && \
 		${INSTALL_DATA} ${PORTDOCS:S|^|${CONFIGURE_WRKSRC}/bin/resources/docs/|} \
 			${STAGEDIR}${DOCSDIR}
+
+dfly-patch:
+	${REINPLACE_CMD} -e 's/"-march=penryn"/"-march=core2" "-msse4.1"/' \
+		${WRKSRC}/cmake/BuildParameters.cmake
+	${REINPLACE_CMD} -e 's/^#if !defined(__FreeBSD__) \&\& !defined(__NetBSD__)$$/& \&\& !defined(__DragonFly__)/' \
+		${WRKSRC}/3rdparty/cubeb/src/cubeb_jack.cpp
+	${GREP} -rlE 'defined\(__FreeBSD__\)|^#ifdef __FreeBSD__$$' ${WRKSRC}/common ${WRKSRC}/pcsx2 ${WRKSRC}/pcsx2-qt | \
+		${XARGS} ${REINPLACE_CMD} -e 's/defined(__FreeBSD__)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		-e 's/^#ifdef __FreeBSD__$$/#if defined(__FreeBSD__) || defined(__DragonFly__)/'
+	${REINPLACE_CMD} -e '/GetFileMappingName/,/^}/s/(defined(__FreeBSD__) || defined(__DragonFly__))/defined(__FreeBSD__)/' \
+		${WRKSRC}/common/Linux/LnxHostSys.cpp
+	${REINPLACE_CMD} -e 's|#include <malloc.h>|#include <stdlib.h>|' \
+		${WRKSRC}/common/VectorIntrin.h ${WRKSRC}/pcsx2/GS/Renderers/HW/GSTextureCache.cpp
 
 .include <bsd.port.mk>

@@ -1,6 +1,6 @@
 PORTNAME=	xawtv
 PORTVERSION=	3.107
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	multimedia
 MASTER_SITES=	http://linuxtv.org/downloads/xawtv/
 
@@ -95,5 +95,8 @@ post-patch:
 dfly-patch:
 	${REINPLACE_CMD} -e 's@\(OpenBSD | FreeBSD | NetBSD\))@\1 | DragonFly)@g'	\
 		${WRKSRC}/configure
+	${REINPLACE_CMD} -E -e 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		-e 's/^#([[:space:]]*)ifdef[[:space:]]+__FreeBSD__/#\1if defined(__FreeBSD__) || defined(__DragonFly__)/' \
+		${WRKSRC}/libng/devices.c ${WRKSRC}/console/scantv.c
 
 .include <bsd.port.post.mk>

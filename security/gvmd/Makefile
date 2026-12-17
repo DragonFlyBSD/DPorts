@@ -58,4 +58,8 @@ post-install:
 
 BUILD_DEPENDS:= ${BUILD_DEPENDS:Ndoxygen*}
 RUN_DEPENDS:= ${RUN_DEPENDS:Ndoxygen*}
+dfly-patch:
+	${REINPLACE_CMD} -E 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		${WRKSRC}/src/gvmd.c
+
 .include <bsd.port.mk>

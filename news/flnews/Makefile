@@ -33,6 +33,8 @@ OPTIONS_DEFAULT=	XDG_UTILS
 XDG_UTILS_DESC=		Use xdg-utils to open URLs and mail clients
 XDG_UTILS_RUN_DEPENDS=	xdg-open:devel/xdg-utils
 
+LDFLAGS= -L${OPENSSLLIB}
+BINARY_ALIAS= openssl=${OPENSSLBASE}/bin/openssl
 post-patch:
 	@${REINPLACE_CMD} -e 's|^CFG_XDG_DISABLE=.*|CFG_XDG_DISABLE=0|' \
 		-e 's|^CFG_NLS_DISABLE=.*|CFG_NLS_DISABLE=1|' \

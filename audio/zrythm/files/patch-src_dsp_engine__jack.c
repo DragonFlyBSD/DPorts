@@ -4,7 +4,7 @@
  
  #  include <jack/thread.h>
  
-+#if defined(__FreeBSD__)
++#if defined(__FreeBSD__) || defined(__DragonFly__)
 +#  include <dlfcn.h>
 +#endif
 +

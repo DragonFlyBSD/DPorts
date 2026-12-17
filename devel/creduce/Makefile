@@ -23,7 +23,7 @@ RUN_DEPENDS=	topformflat:devel/delta \
 		p5-Getopt-Tabular>=0:devel/p5-Getopt-Tabular \
 		p5-Term-ReadKey>=0:devel/p5-Term-ReadKey
 
-USES=		cmake gnome llvm:18,build,lib,run perl5
+USES= cmake gnome llvm:18,build,lib,run perl5 dfly-libcxx
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	csmith-project

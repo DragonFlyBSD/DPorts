@@ -42,6 +42,7 @@ GH_ACCOUNT=	ksedgwic
 SUB_FILES=	pkg-message
 PLIST_FILES=	bin/clboss
 
+USES+= localbase
 post-patch:
 	echo "#pragma once" > ${WRKSRC}/commit_hash.h
 	echo "#define GIT_COMMIT_HASH \"49ffd76ad0ff7607d92b53b98adada233790c15c\"" >> ${WRKSRC}/commit_hash.h

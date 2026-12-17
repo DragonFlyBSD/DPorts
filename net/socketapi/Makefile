@@ -22,4 +22,8 @@ INSTALL_TARGET=	install-strip
 
 LDFLAGS+=	-L${LOCALBASE}/lib -lsctplib
 
+dfly-patch:
+	${REINPLACE_CMD} -e 's/^#elif defined(__FreeBSD__)$$/#elif defined(__FreeBSD__) || defined(__DragonFly__)/' \
+		${WRKSRC}/socketapi/tdsystem.h
+
 .include <bsd.port.mk>

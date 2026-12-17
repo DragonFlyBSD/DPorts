@@ -43,4 +43,18 @@ post-install:
 post-install-DOCS-off:
 	@${RM} -r ${STAGEDIR}${DOCSDIR}
 
+dfly-patch:
+	${REINPLACE_CMD} -e 's/defined(__APPLE__) || defined(__FreeBSD__) || \\$$/defined(__APPLE__) || defined(__FreeBSD__) || defined(__DragonFly__) || \\/' \
+		${WRKSRC}/libraries/abseil/absl/base/config.h
+	${REINPLACE_CMD} -e 's/^#if defined(__APPLE__) || defined(__FreeBSD__)$$/& || defined(__DragonFly__)/' \
+		-e 's/^#ifdef __FreeBSD__$$/#if defined(__FreeBSD__) || defined(__DragonFly__)/' \
+		-e 's/^#elif defined(__FreeBSD__)$$/& || defined(__DragonFly__)/' \
+		${WRKSRC}/libraries/abseil/absl/base/internal/sysinfo.cc
+	${REINPLACE_CMD} -e 's/^#if defined(__FreeBSD__)$$/& || defined(__DragonFly__)/' \
+		${WRKSRC}/libraries/abseil/absl/debugging/internal/vdso_support.cc
+	${REINPLACE_CMD} -e 's/^#include <errno.h>$$/#include <sys\/errno.h>/' \
+		${WRKSRC}/libraries/abseil/absl/status/status.cc
+	${REINPLACE_CMD} -e 's/^#if !defined(_XOPEN_SOURCE) && !defined(__FreeBSD__)/& \&\& !defined(__DragonFly__)/' \
+		${WRKSRC}/libraries/abseil/absl/time/internal/cctz/src/time_zone_format.cc
+
 .include <bsd.port.mk>

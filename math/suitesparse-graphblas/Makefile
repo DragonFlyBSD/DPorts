@@ -25,4 +25,8 @@ post-stage-DOCS-on:
 	${INSTALL_DATA} ${BUILD_WRKSRC}/Doc/${doc} ${STAGEDIR}${DOCSDIR}
 .endfor
 
+dfly-patch:
+	${REINPLACE_CMD} -e 's/^#if (defined(__freebsd__) || defined(__FreeBSD__))$$/#if (defined(__freebsd__) || defined(__FreeBSD__) || defined(__DragonFly__))/' \
+		${BUILD_WRKSRC}/cpu_features/include/cpu_features_macros.h
+
 .include <bsd.port.post.mk>

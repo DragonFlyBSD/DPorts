@@ -1,5 +1,6 @@
 PORTNAME=	ejabberd
 PORTVERSION=	26.09
+PORTREVISION=	1
 CATEGORIES=	net-im
 MASTER_SITES=	https://github.com/twbs/bootstrap/releases/download/v5.3.8/:bootstrap
 DISTFILES=	bootstrap-${BOOTSTRAP_VER}-dist.zip:bootstrap
@@ -198,5 +199,9 @@ post-install:
 	@${CHMOD} +x ${STAGEDIR}${PREFIX}/${EJABBERD_LIBDIR}/${PORTNAME}-${PORTVERSION}/lib/eimp-${EIMP_VER}/priv/bin/eimp
 	@${STRIP_CMD} ${STAGEDIR}${PREFIX}/${EJABBERD_LIBDIR}/${PORTNAME}-${PORTVERSION}/lib/eimp-${EIMP_VER}/priv/bin/eimp
 	@cd ${WRKSRC}/sql && ${COPYTREE_SHARE} . ${STAGEDIR}${PREFIX}/${EJABBERD_LIBDIR}/${PORTNAME}-${PORTVERSION}/priv/sql
+
+dfly-patch:
+	${REINPLACE_CMD} -e 's,echo "$$1 $$2" | sha256sum -c [^ ]*,[ "$$(${SHA256} -q "$$2")" = "$$1" ],' \
+		${WRKSRC}/tools/dl_invites_page_deps.sh
 
 .include <bsd.port.post.mk>

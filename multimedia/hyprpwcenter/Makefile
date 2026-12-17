@@ -27,4 +27,5 @@ USE_XORG=	pixman
 PLIST_FILES=	bin/${PORTNAME} \
 		share/applications/${PORTNAME}.desktop
 
+USE_GCC_VERSION= 14
 .include <bsd.port.mk>

@@ -43,4 +43,9 @@ check: build
 # known problems:
 # Fails when file fetch is attempted: Resolve destination buffer too small: https://gitlab.torproject.org/tpo/core/torsocks/-/issues/40020
 
+dfly-patch:
+	cd ${WRKSRC}/src && ${REINPLACE_CMD} -E \
+		-e 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		common/compat.c common/compat.h common/ref.h lib/syscall.c lib/torsocks.h
+
 .include <bsd.port.mk>

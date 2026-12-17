@@ -31,4 +31,5 @@ PLIST_FILES=	lib/systemd/user/${PORTNAME}.service \
 		libexec/${PORTNAME} \
 		share/dbus-1/services/org.hyprland.${PORTNAME}.service
 
+USE_GCC_VERSION= 14
 .include <bsd.port.mk>

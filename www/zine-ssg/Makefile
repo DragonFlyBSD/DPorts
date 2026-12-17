@@ -41,4 +41,8 @@ do-test:
 	cd ${BUILD_WRKSRC} && ${RM} -r .git && git init . && git add tests && git commit -m 'tests'
 	cd ${BUILD_WRKSRC} && ${DO_MAKE_BUILD:N-D*:N--release=*:S/build/build test --summary all/}
 
+dfly-patch:
+	${REINPLACE_CMD} -e 's/\.freebsd => /.freebsd, .dragonfly => /' \
+		${WRKSRC}/build.zig ${WRKSRC}/src/cli/serve.zig
+
 .include <bsd.port.post.mk>

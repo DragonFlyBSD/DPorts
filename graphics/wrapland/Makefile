@@ -27,6 +27,5 @@ GH_ACCOUNT=	winft
 LDFLAGS+=	-Wl,--as-needed # GL, xkbcommon
 PLIST_SUB=	VERSION=${PORTVERSION}
 
-USE_CLANG_FALLBACK= default
 OPTIONS_DEFAULT:= ${OPTIONS_DEFAULT:NDOXYGEN}
 .include <bsd.port.mk>

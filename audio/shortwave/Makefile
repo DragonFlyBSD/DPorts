@@ -32,4 +32,5 @@ OPTIONS_DEFAULT=PULSEAUDIO
 
 PULSEAUDIO_USE=	GSTREAMER=pulse
 
+USES:= ${USES:S/cargo/cargo:extra/}
 .include <bsd.port.mk>

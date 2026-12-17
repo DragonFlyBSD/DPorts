@@ -50,6 +50,7 @@ USE_XORG+=	pciaccess
 
 USE_GL+=	gbm
 
+PORTREVISION= 1
 .include 	"${.CURDIR}/../xlibre-server/Makefile.common"
 
 OLDMODULEDIR=	/lib/xorg/modules

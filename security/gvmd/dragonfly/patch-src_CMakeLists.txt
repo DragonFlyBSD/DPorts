@@ -1,0 +1,11 @@
+--- src/CMakeLists.txt.orig
++++ src/CMakeLists.txt
+@@ -82,7 +82,7 @@
+ 
+ pkg_check_modules(GNUTLS REQUIRED gnutls>=3.2.15)
+ pkg_check_modules(GLIB REQUIRED glib-2.0>=2.42)
+-if (NOT ${CMAKE_SYSTEM_NAME} MATCHES "FreeBSD")
++if (NOT ${CMAKE_SYSTEM_NAME} MATCHES "FreeBSD|DragonFly")
+   pkg_check_modules(LIBBSD REQUIRED libbsd)
+ endif()
+ pkg_check_modules(LIBICAL REQUIRED libical>=1.00)

@@ -41,4 +41,8 @@ CMAKE_ARGS+=	-DPLUGIN_UI="${PLUGIN_UI}"
 
 post-configure: post-configure-common
 
+dfly-patch:
+	${REINPLACE_CMD} -E -e 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		${WRKSRC}/avidemux_plugins/ADM_audioDevices/Oss/ADM_deviceoss.cpp
+
 .include <bsd.port.post.mk>

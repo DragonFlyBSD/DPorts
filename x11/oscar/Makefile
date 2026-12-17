@@ -52,4 +52,9 @@ do-install:
 	${INSTALL_DATA} ${WRKSRC}/../Building/Linux/OSCAR.desktop \
 		${STAGEDIR}${LOCALBASE}/share/applications/OSCAR.desktop
 
+dfly-patch:
+	${GREP} -rl --include='*.cpp' --include='*.h' Q_OS_FREEBSD ${WRKSRC} | ${XARGS} ${REINPLACE_CMD} -E \
+		-e 's/defined[ ]*\(Q_OS_FREEBSD\)/(defined(Q_OS_FREEBSD) || defined(__DragonFly__))/g' \
+		-e 's/^#ifdef Q_OS_FREEBSD$$/#if defined(Q_OS_FREEBSD) || defined(__DragonFly__)/'
+
 .include <bsd.port.mk>

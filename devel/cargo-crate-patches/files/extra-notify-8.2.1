@@ -1,0 +1,15 @@
+--- cargo-crates/notify-8.2.1/Cargo.toml.orig
++++ cargo-crates/notify-8.2.1/Cargo.toml
+@@ -92,10 +92,10 @@
+ [dev-dependencies.tempfile]
+ version = "3.10.0"
+ 
+-[target.'cfg(any(target_os="freebsd", target_os="openbsd", target_os = "netbsd", target_os = "dragonflybsd", target_os = "ios"))'.dependencies.kqueue]
++[target.'cfg(any(target_os="freebsd", target_os="openbsd", target_os = "netbsd", target_os = "dragonfly", target_os = "ios"))'.dependencies.kqueue]
+ version = "1.1.1"
+ 
+-[target.'cfg(any(target_os="freebsd", target_os="openbsd", target_os = "netbsd", target_os = "dragonflybsd", target_os = "ios"))'.dependencies.mio]
++[target.'cfg(any(target_os="freebsd", target_os="openbsd", target_os = "netbsd", target_os = "dragonfly", target_os = "ios"))'.dependencies.mio]
+ version = "1.0"
+ features = ["os-ext"]
+ 

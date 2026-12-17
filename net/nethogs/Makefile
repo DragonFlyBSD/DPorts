@@ -31,5 +31,8 @@ dfly-patch:
 	${REINPLACE_CMD} -e 's@FreeBSD@DragonFly@g' \
 		${WRKSRC}/doc/Makefile \
 		${WRKSRC}/src/MakeLib.mk
+	${REINPLACE_CMD} -E -e 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		${WRKSRC}/src/conninode.cpp ${WRKSRC}/src/conninode_test.cpp \
+		${WRKSRC}/src/nethogs.cpp ${WRKSRC}/src/process.cpp
 
 .include <bsd.port.mk>

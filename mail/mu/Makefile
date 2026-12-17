@@ -39,5 +39,4 @@ MANPAGES_BUILD_DEPENDS=	emacs:editors/emacs@nox
 
 MU4E_BUILD_DEPENDS=	emacs:editors/emacs@nox
 
-USE_CLANG_FALLBACK= default
 .include <bsd.port.mk>

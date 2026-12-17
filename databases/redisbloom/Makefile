@@ -1,6 +1,7 @@
 PORTNAME=	redisbloom
 DISTVERSIONPREFIX=	v
 DISTVERSION=	8.10.0
+PORTREVISION=	1
 CATEGORIES=	databases
 
 MAINTAINER=	bofh@FreeBSD.org
@@ -25,10 +26,7 @@ GH_TUPLE=	RedisBloom:t-digest-c:5b89d70:t_digest_c/deps/t-digest-c \
 		RedisLabsModules:RedisModulesSDK:3b2f684:RedisModulesSDK/deps/RedisModulesSDK \
 		google:benchmark:37be1e8:benchmark/deps/t-digest-c/tests/vendor/google/benchmark
 
-CFLAGS+=	-fPIC -fblocks \
-		-D_GNU_SOURCE -DREDIS_MODULE_TARGET -DREDISMODULE_SDK_RLEC \
-		-I${WRKSRC}/src -I${WRKSRC}/deps/RedisModulesSDK -I${WRKSRC}/deps \
-		-I${WRKSRC}/deps/murmur2 -I${WRKSRC}/deps/t-digest-c/src
+CFLAGS+= -fPIC -D_GNU_SOURCE -DREDIS_MODULE_TARGET -DREDISMODULE_SDK_RLEC -I${WRKSRC}/src -I${WRKSRC}/deps/RedisModulesSDK -I${WRKSRC}/deps -I${WRKSRC}/deps/murmur2 -I${WRKSRC}/deps/t-digest-c/src
 
 PLIST_FILES=	lib/redisbloom.so
 
@@ -39,6 +37,7 @@ MODULE_SRCS=	deps/bloom/bloom.c deps/murmur2/MurmurHash2.c deps/rmutil/util.c \
 		src/topk.c src/rm_cms.c src/cms.c src/config.c \
 		deps/t-digest-c/src/tdigest.c
 
+SETENVI= ${SETENV} -i ${WRK_ENV}
 do-build:
 	@cd ${WRKSRC} && for s in ${MODULE_SRCS}; do \
 		echo "  CC $$s"; ${SETENVI} ${CC} ${CFLAGS} -c $$s -o $${s%.c}.o || exit 1; \

@@ -28,6 +28,7 @@ PORTDATA=	*
 OPENMP=		gcc-
 .endif
 
+CMAKE_OFF= NCNN_AVX512 NCNN_AVXVNNI
 post-patch:
 	@${REINPLACE_CMD} -e '/PATHSTR/s,models-,${DATADIR}/&,' \
 		${WRKSRC}/src/main.cpp

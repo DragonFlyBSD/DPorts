@@ -27,7 +27,7 @@ CFLAGS+=	-fcommon -DUNIX \
 		-I${LOCALBASE}/include/freetype2 \
 		-I${LOCALBASE}/include/protobuf-c \
 		-I${ICONV_INCLUDE_PATH}
-LIBS+=		-lfreetype -lgpac -lmd -lpng -lprotobuf-c -lutf8proc -lz ${ICONV_LIB}
+LIBS+= -lfreetype -lgpac -lmd -lpng -lprotobuf-c -lutf8proc -lz ${ICONV_LIB} -lcrypto
 CARGO_SRC_SUBDIR=	../src/rust
 CARGO_TARGET_DIR=	${WRKSRC}/rust
 
@@ -51,6 +51,9 @@ OCR_LIB_DEPENDS=	libtesseract.so:graphics/tesseract \
 		libcurl.so:ftp/curl
 OCR_CONFIGURE_ENABLE=	ocr
 
+LIB_DEPENDS+= libmd.so:security/libmd
+CFLAGS+= -I${LOCALBASE}/include
+CARGO_ENV= BINDGEN_EXTRA_CLANG_ARGS=-I${LOCALBASE}/include
 .include <bsd.port.options.mk>
 
 # ensure we do not bundle any dependencies by accident

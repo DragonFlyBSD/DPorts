@@ -126,6 +126,7 @@ post-install-DOCS_PDF-on:
 	${MKDIR} ${STAGEDIR}${DOCSDIR}/html
 	${INSTALL_DATA} ${WRKSRC}/doc/sphinx/build/latex/*.pdf ${STAGEDIR}${DOCSDIR}
 
+OPTIONS_DEFAULT:= ${OPTIONS_DEFAULT:NOMP}
 .include <bsd.port.options.mk>
 
 .if ${ARCH} == aarch64

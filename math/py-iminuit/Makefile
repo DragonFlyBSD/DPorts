@@ -47,4 +47,8 @@ TEST_ARGS=	--disable-plugin-autoload -p pytestqt.plugin
 
 # tests as of 2.33.0: 779 passed, 1 skipped in 14.38s
 
+dfly-patch:
+	${REINPLACE_CMD} -e 's|^set(CMAKE_INTERPROCEDURAL_OPTIMIZATION $${ipo_supported})|set(CMAKE_INTERPROCEDURAL_OPTIMIZATION OFF)|' \
+		${WRKSRC}/CMakeLists.txt
+
 .include <bsd.port.mk>

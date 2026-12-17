@@ -31,7 +31,7 @@ LIB_DEPENDS=	libcodec2.so:audio/codec2 \
 		libhidapi.so:comms/hidapi \
 		libavcodec.so:multimedia/ffmpeg \
 		libFLAC.so:audio/flac
-USES=		cmake compiler:c++17-lang desktop-file-utils gl pkgconfig qt:6
+USES= cmake compiler:c++17-lang desktop-file-utils gl pkgconfig qt:6 gmake
 USE_GITHUB=	yes
 GH_ACCOUNT=	f4exb
 GH_TAGNAME=	v${DISTVERSION}

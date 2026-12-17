@@ -1,0 +1,11 @@
+--- configure.ac.orig
++++ configure.ac
+@@ -932,7 +932,7 @@
+ 	  BLDLIBRARY='-L. -ltauthon$(VERSION)'
+ 	  RUNSHARED=LD_LIBRARY_PATH=`pwd`${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
+ 	  case $ac_sys_system in
+-	      FreeBSD*)
++	      FreeBSD*|DragonFly*)
+ 		SOVERSION=`echo $SOVERSION|cut -d "." -f 1`
+ 		;;
+ 	  esac

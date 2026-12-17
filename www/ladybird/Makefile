@@ -69,6 +69,7 @@ OPTIONS_DEFAULT=	PULSEAUDIO
 PULSEAUDIO_LIB_DEPENDS=	libpulse.so:audio/pulseaudio
 PULSEAUDIO_CMAKE_BOOL=	HAVE_PULSEAUDIO
 
+DFLY_UNMAINTAINED= yes
 post-extract:
 	${MKDIR} ${CONFIGURE_WRKSRC}/caches/PublicSuffix ${CONFIGURE_WRKSRC}/caches/AdobeICCProfiles
 	${LN} -s ${LOCALBASE}/share/public_suffix_list/public_suffix_list.dat \

@@ -99,4 +99,7 @@ post-install-EXAMPLES-on:
 	@${REINPLACE_CMD} -i '' -e 's|libmesh_LIBTOOL ?= /usr/local/contrib/bin/libtool|libmesh_LIBTOOL ?= libtool|' \
 		${STAGEDIR}${DATADIR}/Make.common
 
+dfly-patch:
+	${REINPLACE_CMD} -e 's/^  \*bsd\*) :$$/  *bsd* | dragonfly*) :/' ${WRKSRC}/configure
+
 .include <bsd.port.mk>

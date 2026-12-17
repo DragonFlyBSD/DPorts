@@ -1,6 +1,6 @@
 PORTNAME=	mono
 PORTVERSION=	6.8.0.123
-PORTREVISION=	5
+PORTREVISION=	6
 CATEGORIES=	lang
 MASTER_SITES=	https://download.mono-project.com/sources/mono/
 PKGNAMESUFFIX=	6.8
@@ -108,7 +108,7 @@ PLIST+=		${.CURDIR}/pkg-plist.powerpc
 .include <bsd.port.pre.mk>
 
 .if defined(QEMU_EMULATING) && "${QEMU_EMULATING}" == "1"
-BROKEN= needs porting
+BROKEN=		fails to build under qemu: Roslyn requires more functional POSIX implementation
 .endif
 
 post-patch:
@@ -123,5 +123,9 @@ post-install:
 	${RLN} ${STAGEDIR}${PREFIX}/lib/mono/msbuild/Current \
 		${STAGEDIR}${PREFIX}/lib/mono/msbuild/15.0
 	${ECHO_CMD} lib/mono/msbuild/15.0 >>${TMPPLIST}
+
+.if 1
+BROKEN=	needs porting
+.endif
 
 .include <bsd.port.post.mk>

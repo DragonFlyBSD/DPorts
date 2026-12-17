@@ -1,0 +1,11 @@
+--- cargo-crates/unrar-ng-sys-0.7.6/src/lib.rs.orig
++++ cargo-crates/unrar-ng-sys-0.7.6/src/lib.rs
+@@ -321,7 +321,7 @@
+ #[cfg_attr(all(windows, target_env = "gnu"), link(name = "stdc++", kind = "static", modifiers = "-bundle"))]
+ #[cfg_attr(target_os = "macos", link(name = "c++"))]
+ #[cfg_attr(any(target_os = "freebsd", target_os = "openbsd"), link(name = "c++"))]
+-#[cfg_attr(any(target_os = "linux", target_os = "netbsd"), link(name = "stdc++"))]
++#[cfg_attr(any(target_os = "linux", target_os = "netbsd", target_os = "dragonfly"), link(name = "stdc++"))]
+ unsafe extern "C" {
+     pub fn RAROpenArchive(data: *const OpenArchiveData) -> *const Handle;
+ 

@@ -137,6 +137,7 @@ UDPECHO_CMAKE_BOOL=		WITH_UDP_ECHO_SERVER
 VIEWER_USES=			desktop-file-utils
 VIEWER_CMAKE_BOOL=		WITH_VIEWER
 
+USE_GCC_VERSION= 14
 dfly-patch:
 	${REINPLACE_CMD} -e 's@FreeBSD@DragonFly@g' \
 		${WRKSRC}/CMakeLists.txt \

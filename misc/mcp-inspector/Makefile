@@ -28,7 +28,7 @@ WRKSRC=		${WRKDIR}/inspector-${DISTVERSION}
 
 PACKAGE_NAME=	@modelcontextprotocol/inspector
 
-JS_ARCH=	${ARCH:S/amd64/x64/:S/aarch64/arm64/:S/i386/ia32/:S/powerpc64le/ppc64le/:S/powerpc64/ppc64/:C/armv[67]/arm/} # modeled after electron.mk
+JS_ARCH= ${ARCH:S/amd64/x64/:S/x86_64/x64/:S/aarch64/arm64/:S/i386/ia32/:S/powerpc64le/ppc64le/:S/powerpc64/ppc64/:C/armv[67]/arm/}
 PLIST_SUB=	JS_ARCH=${JS_ARCH}
 
 DD=		${DISTDIR}/${DIST_SUBDIR}
@@ -63,7 +63,7 @@ CARGO_VENDOR_DIR=	${WRKDIR}/cargo-vendor
 
 .include <bsd.port.pre.mk>
 
-DISTINFO_FILE=	${.CURDIR}/distinfo.${ARCH}
+DISTINFO_FILE= ${.CURDIR}/distinfo.${ARCH:S/x86_64/amd64/}
 
 .include "Makefile.crates"
 
@@ -139,5 +139,11 @@ do-install:
 		${STAGEDIR}${LOCALBASE}/lib/package-lock.json
 	# strip native addons
 	@${FIND} ${STAGEDIR}${PREFIX}/lib/node_modules -name "*.node" | ${XARGS} ${STRIP_CMD}
+
+dfly-patch:
+	${REINPLACE_CMD} -e 's/target_os = "freebsd", target_os = "openbsd"/target_os = "freebsd", target_os = "dragonfly", target_os = "openbsd"/' \
+		-e 's/any(target_os = "linux", target_os = "freebsd")/any(target_os = "linux", target_os = "freebsd", target_os = "dragonfly")/' \
+		${WRKSRC_keyring}/Cargo.toml ${WRKSRC_keyring}/src/entry.rs \
+		${WRKSRC_keyring}/src/async_entry.rs
 
 .include <bsd.port.post.mk>

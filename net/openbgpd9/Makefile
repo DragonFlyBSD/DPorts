@@ -37,4 +37,7 @@ BGPLGD_CONFIGURE_WITH=	bgplgd
 BGPLGD_GROUPS=	_bgplgd
 BGPLGD_USERS=	_bgplgd
 
+dfly-patch:
+	${REINPLACE_CMD} -e '/^char   \*fparseln(struct __sFILE \*/d' ${WRKSRC}/include/util.h
+
 .include <bsd.port.mk>

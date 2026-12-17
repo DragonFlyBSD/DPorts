@@ -1,0 +1,24 @@
+--- cargo-crates/clocksource-0.8.3/src/sys/unix.rs.orig
++++ cargo-crates/clocksource-0.8.3/src/sys/unix.rs
+@@ -1,13 +1,19 @@
+ #[cfg(any(target_os = "macos", target_os = "ios"))]
+ const CLOCK_MONOTONIC_COARSE: u32 = libc::CLOCK_MONOTONIC;
+ 
+-#[cfg(not(any(target_os = "macos", target_os = "ios")))]
++#[cfg(target_os = "dragonfly")]
++const CLOCK_MONOTONIC_COARSE: libc::clockid_t = libc::CLOCK_MONOTONIC_FAST;
++
++#[cfg(not(any(target_os = "macos", target_os = "ios", target_os = "dragonfly")))]
+ const CLOCK_MONOTONIC_COARSE: i32 = libc::CLOCK_MONOTONIC_COARSE;
+ 
+ #[cfg(any(target_os = "macos", target_os = "ios"))]
+ const CLOCK_REALTIME_COARSE: u32 = libc::CLOCK_REALTIME;
+ 
+-#[cfg(not(any(target_os = "macos", target_os = "ios")))]
++#[cfg(target_os = "dragonfly")]
++const CLOCK_REALTIME_COARSE: libc::clockid_t = libc::CLOCK_REALTIME_FAST;
++
++#[cfg(not(any(target_os = "macos", target_os = "ios", target_os = "dragonfly")))]
+ const CLOCK_REALTIME_COARSE: i32 = libc::CLOCK_REALTIME_COARSE;
+ 
+ pub fn read_clock(clock: i32) -> libc::timespec {

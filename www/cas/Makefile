@@ -42,4 +42,9 @@ post-patch:
 	@${REINPLACE_CMD} -e 's,while (szString,while (*szString,' \
 		${WRKSRC}/src/SAPI/util/ASSAPIUtil.cpp
 
+dfly-patch:
+	${REINPLACE_CMD} -e 's/"-Werror -Wall /"-Wall /' \
+		-e 's/MATCHES "FreeBSD"/MATCHES "FreeBSD|DragonFly"/' \
+		${WRKSRC}/CMakeLists.txt
+
 .include <bsd.port.mk>

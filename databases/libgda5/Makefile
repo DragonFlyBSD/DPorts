@@ -1,6 +1,6 @@
 PORTNAME=	libgda
 DISTVERSION?=	5.2.10
-PORTREVISION?=	7
+PORTREVISION?=	8
 CATEGORIES=	databases gnome
 MASTER_SITES=	GNOME
 PKGNAMESUFFIX?=	5
@@ -79,10 +79,11 @@ CONFIGURE_ARGS+=	--without-postgres
 .endif
 
 .if ${LIBGDA5_SLAVE}==jdbc
-dfly-patch:
-	${REINPLACE_CMD} -e 's@linux solaris@& dragonfly@g' \
-			 -e 's@lib/server@& -L$${JAVA_HOME}/lib/amd64/server -Wl,-rpath,$${JAVA_HOME}/lib/amd64/server@g' \
-		${WRKSRC}/configure
+USES+=			java
+JAVA_VENDOR=		openjdk
+CFLAGS+=		-I${JAVA_HOME}/include -I${JAVA_HOME}/include/freebsd
+.else
+CONFIGURE_ARGS+=	--without-java
 .endif
 
 .if ${OPSYS} == FreeBSD
@@ -140,5 +141,10 @@ post-install:
 	${INSTALL_DATA} ${WRKSRC}/libgda-ui-5.0.pc \
 		${STAGEDIR}${PREFIX}/libdata/pkgconfig/
 .endif
+
+dfly-patch:
+	${REINPLACE_CMD} -e 's@linux solaris@& dragonfly@g' \
+			 -e 's@lib/server@& -L$${JAVA_HOME}/lib/amd64/server -Wl,-rpath,$${JAVA_HOME}/lib/amd64/server@g' \
+		${WRKSRC}/configure
 
 .include <bsd.port.mk>

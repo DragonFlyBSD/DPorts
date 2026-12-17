@@ -1,6 +1,6 @@
---- chrome/browser/ui/webui/side_panel/read_anything/read_anything_untrusted_page_handler.cc.orig	2026-10-18 13:29:39 UTC
+--- chrome/browser/ui/webui/side_panel/read_anything/read_anything_untrusted_page_handler.cc.orig	2026-11-30 23:13:45 UTC
 +++ chrome/browser/ui/webui/side_panel/read_anything/read_anything_untrusted_page_handler.cc
-@@ -190,7 +190,7 @@ constexpr int PDF_LOAD_DELAY_MS = 1000;
+@@ -196,7 +196,7 @@ constexpr char kReadAnythingPrefix[] = "Read Anything"
  // Prefix definition for logging.
  constexpr char kReadAnythingPrefix[] = "Read Anything";
  
@@ -9,7 +9,7 @@
  // chrome://whats-new renders its content in a single https://www.google.com
  // child frame (see the frame-src CSP in WhatsNewUI). Reading mode distills that
  // frame directly.
-@@ -329,7 +329,7 @@ bool IsSameOriginSubframe(content::RenderFrameHost* rf
+@@ -335,7 +335,7 @@ bool IsWhatsNewEmbeddedContentFrame(content::RenderFra
  // chrome://whats-new only exists on Windows, Mac and Linux.
  bool IsWhatsNewEmbeddedContentFrame(content::RenderFrameHost* rfh,
                                      content::RenderFrameHost* main_frame) {

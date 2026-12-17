@@ -1,0 +1,99 @@
+--- cargo-crates/pnet_datalink-0.35.0/src/bindings/bpf.rs.orig
++++ cargo-crates/pnet_datalink-0.35.0/src/bindings/bpf.rs
+@@ -30,6 +30,7 @@
+ #[cfg(any(
+     target_os = "freebsd",
+     target_os = "netbsd",
++    target_os = "dragonfly",
+     target_os = "illumos",
+     target_os = "solaris"
+ ))]
+@@ -54,7 +55,7 @@
+ #[cfg(any(target_os = "freebsd", target_os = "illumos", target_os = "solaris"))]
+ pub const BIOCFEEDBACK: libc::c_ulong =
+     IOC_IN | ((SIZEOF_C_UINT & IOCPARM_MASK) << 16) | (('B' as libc::c_ulong) << 8) | 124;
+-#[cfg(target_os = "netbsd")]
++#[cfg(any(target_os = "netbsd", target_os = "dragonfly"))]
+ pub const BIOCFEEDBACK: libc::c_ulong =
+     IOC_IN | ((SIZEOF_C_UINT & IOCPARM_MASK) << 16) | (('B' as libc::c_ulong) << 8) | 125;
+ // NOTE Could use BIOCSSEESENT on OS X, though set to 1 by default anyway
+@@ -64,6 +65,7 @@
+ #[cfg(any(
+     target_os = "freebsd",
+     target_os = "netbsd",
++    target_os = "dragonfly",
+     target_os = "illumos",
+     target_os = "solaris"
+ ))]
+@@ -97,6 +99,7 @@
+     target_os = "openbsd",
+     target_os = "freebsd",
+     target_os = "netbsd",
++    target_os = "dragonfly",
+     target_os = "illumos",
+     target_os = "solaris",
+     target_os = "macos",
+@@ -119,6 +122,7 @@
+ #[cfg(any(
+     target_os = "freebsd",
+     target_os = "netbsd",
++    target_os = "dragonfly",
+     target_os = "illumos",
+     target_os = "solaris",
+     all(
+--- cargo-crates/pnet_datalink-0.35.0/src/bindings/mod.rs.orig
++++ cargo-crates/pnet_datalink-0.35.0/src/bindings/mod.rs
+@@ -10,6 +10,7 @@
+     target_os = "freebsd",
+     target_os = "openbsd",
+     target_os = "netbsd",
++    target_os = "dragonfly",
+     target_os = "illumos",
+     target_os = "solaris",
+     target_os = "macos",
+--- cargo-crates/pnet_datalink-0.35.0/src/bpf.rs.orig
++++ cargo-crates/pnet_datalink-0.35.0/src/bpf.rs
+@@ -79,6 +79,7 @@
+     #[cfg(any(
+         target_os = "freebsd",
+         target_os = "netbsd",
++        target_os = "dragonfly",
+         target_os = "illumos",
+         target_os = "solaris"
+     ))]
+@@ -116,6 +117,7 @@
+     #[cfg(any(
+         target_os = "freebsd",
+         target_os = "netbsd",
++        target_os = "dragonfly",
+         target_os = "illumos",
+         target_os = "solaris"
+     ))]
+--- cargo-crates/pnet_datalink-0.35.0/src/lib.rs.orig
++++ cargo-crates/pnet_datalink-0.35.0/src/lib.rs
+@@ -53,6 +53,7 @@
+         target_os = "freebsd",
+         target_os = "openbsd",
+         target_os = "netbsd",
++        target_os = "dragonfly",
+         target_os = "illumos",
+         target_os = "solaris",
+         target_os = "macos",
+@@ -66,6 +67,7 @@
+ #[cfg(any(
+     target_os = "freebsd",
+     target_os = "netbsd",
++    target_os = "dragonfly",
+     target_os = "illumos",
+     target_os = "solaris",
+     target_os = "macos",
+--- cargo-crates/pnet_datalink-0.35.0/src/unix_interfaces.rs.orig
++++ cargo-crates/pnet_datalink-0.35.0/src/unix_interfaces.rs
+@@ -142,6 +142,7 @@
+     target_os = "openbsd",
+     target_os = "freebsd",
+     target_os = "netbsd",
++    target_os = "dragonfly",
+     target_os = "illumos",
+     target_os = "solaris",
+     target_os = "macos",

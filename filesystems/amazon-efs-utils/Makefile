@@ -1,7 +1,7 @@
 PORTNAME=	amazon-efs-utils
 DISTVERSIONPREFIX=	v
 DISTVERSION=	3.3.1
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	filesystems python
 
 MAINTAINER=	olivier@FreeBSD.org
@@ -93,5 +93,13 @@ post-install:
 .if ${ARCH} == aarch64
 MAKE_ENV+=	AWS_LC_FIPS_SYS_SMALL=1
 .endif
+
+dfly-patch:
+	${REINPLACE_CMD} -e 's/defined(OPENSSL_FREEBSD) || defined(OPENSSL_SOLARIS)$$/defined(OPENSSL_FREEBSD) || defined(__DragonFly__) || defined(OPENSSL_SOLARIS)/' \
+		${CARGO_VENDOR_DIR}/aws-lc-fips-sys-[0-9]*/aws-lc/crypto/rand_extra/internal.h
+	${REINPLACE_CMD} -e 's/^    #if defined(__FreeBSD__) || defined(__APPLE__)$$/    #if defined(__FreeBSD__) || defined(__DragonFly__) || defined(__APPLE__)/' \
+		${CARGO_VENDOR_DIR}/s2n-tls-sys-[0-9]*/lib/tls/s2n_ktls_io.c
+	${REINPLACE_CMD} -e 's/^        const ALIGNMENT: usize = align_of::<libc::max_align_t>();$$/        #[cfg(target_os = "dragonfly")] const ALIGNMENT: usize = 16; #[cfg(not(target_os = "dragonfly"))] const ALIGNMENT: usize = align_of::<libc::max_align_t>();/' \
+		${CARGO_VENDOR_DIR}/s2n-tls-[0-9]*/src/init.rs
 
 .include <bsd.port.post.mk>

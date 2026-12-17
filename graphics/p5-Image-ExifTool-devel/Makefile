@@ -1,7 +1,6 @@
 PORTNAME=	Image-ExifTool
-DISTVERSION=	13.61
+DISTVERSION=	13.69
 CATEGORIES=	graphics perl5
-MASTER_SITES=	SF/exiftool
 PKGNAMEPREFIX=	p5-
 PKGNAMESUFFIX=	-devel
 
@@ -12,7 +11,12 @@ WWW=		https://exiftool.org/
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	exiftool_project
+CPE_PRODUCT=	exiftool
+USE_GITHUB=	yes
+GH_ACCOUNT=	exiftool
+GH_PROJECT=	exiftool
 USE_PERL5=	configure
 
 CONFLICTS=	p5-Image-ExifTool

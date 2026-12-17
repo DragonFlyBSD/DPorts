@@ -22,4 +22,5 @@ GH_TAGNAME=	9b3c51ca2015c879c28dfeb8e5981b826988ff2c
 
 PLIST_FILES=	bin/caps-log
 
+USE_GCC_VERSION= 14
 .include <bsd.port.mk>

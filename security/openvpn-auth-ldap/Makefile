@@ -31,14 +31,14 @@ CONFIGURE_ARGS+=	--with-openldap=${LOCALBASE} \
 PORTDOCS=	README
 PORTEXAMPLES=	auth-ldap.conf
 PLIST_FILES=	lib/openvpn-auth-ldap.so
-OBJCFLAGS+=	-L${LOCALBASE}/lib -I${LOCALBASE}/include -fPIC
+OBJCFLAGS+= -L${LOCALBASE}/lib -I${LOCALBASE}/include -fPIC -fobjc-runtime=gnustep -Wno-error=implicit-function-declaration
 CFLAGS+=	-fPIC -fcommon
 
 OPTIONS_DEFINE=	DOCS EXAMPLES
 
 .include <bsd.port.options.mk>
 
-CONFIGURE_ENV+=	OBJC="${CC}"
+CONFIGURE_ENV+= OBJC="${CC}" ac_cv_prog_cc_c23=no
 
 post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/openvpn-auth-ldap.so

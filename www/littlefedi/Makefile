@@ -1,6 +1,6 @@
 PORTNAME=	littlefedi
 DISTVERSION=	26.10.13
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	www net-im
 MASTER_SITES=	https://littlefedi.org/downloads/
 DISTNAME=	${PORTNAME}-${DISTVERSION}-source
@@ -12,7 +12,7 @@ WWW=		https://littlefedi.org/
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-FETCH_DEPENDS=	${GO_CMD}:lang/go${GO_SUFFIX}
+FETCH_DEPENDS= ${GO_CMD}:lang/go${GO_SUFFIX} ${LOCALBASE}/share/certs/ca-root-nss.crt:security/ca_root_nss
 
 FLAVORS=			sqlite pgsql
 FLAVOR?=			${FLAVORS:[1]}

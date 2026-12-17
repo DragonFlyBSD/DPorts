@@ -39,4 +39,5 @@ post-patch:
 		-e "s,'target','..' / & ," \
 		${WRKSRC}/meson.build
 
+USES:= ${USES:S/cargo/cargo:extra/}
 .include <bsd.port.mk>

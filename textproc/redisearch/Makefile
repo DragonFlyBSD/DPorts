@@ -53,6 +53,7 @@ BINARY_ALIAS=	python3=${PYTHON_CMD}
 
 PLIST_FILES=	lib/redisearch.so
 
+LDFLAGS= -L${LOCALBASE}/lib
 post-extract:
 	${TOUCH} ${WRKSRC}/.git
 
@@ -72,5 +73,11 @@ do-install:
 dfly-patch:
 	${GREP} -rlF 'cfg(target_os = "freebsd")] let clock' ${WRKSRC}/src/redisearch_rs | \
 		${XARGS} ${REINPLACE_CMD} -e 's|#\[cfg(target_os = "freebsd")] let clock|#[cfg(any(target_os = "freebsd", target_os = "dragonfly"))] let clock|'
+	${REINPLACE_CMD} -e '/^ *target_os = "openbsd",$$/{p;s/openbsd/dragonfly/;}' \
+		-e 's/any(target_os = "freebsd", target_os = "openbsd")/any(target_os = "freebsd", target_os = "openbsd", target_os = "dragonfly")/' \
+		${CARGO_VENDOR_DIR}/linkme-impl-[0-9]*/src/declaration.rs
+	${REINPLACE_CMD} -e 's/^#\[cfg(target_os = "linux")\]$$/#[cfg(any(target_os = "linux", target_os = "dragonfly"))]/' \
+		-e 's/^#\[cfg(not(target_os = "linux"))\]$$/#[cfg(not(any(target_os = "linux", target_os = "dragonfly")))]/' \
+		${WRKSRC}/src/redisearch_rs/redis_mock/src/string_to_number.rs
 
 .include <bsd.port.mk>

@@ -19,4 +19,8 @@ do-install:
 		${WRKSRC}/mcast-sr ${STAGEDIR}${PREFIX}/bin
 	${INSTALL_DATA} ${WRKSRC}/${PORTNAME}.conf.example ${STAGEDIR}${PREFIX}/etc/${PORTNAME}.conf.sample
 
+dfly-patch:
+	${REINPLACE_CMD} -E 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		${WRKSRC}/config.c ${WRKSRC}/evm.c
+
 .include <bsd.port.mk>

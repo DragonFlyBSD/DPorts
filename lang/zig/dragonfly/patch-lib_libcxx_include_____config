@@ -1,0 +1,10 @@
+--- lib/libcxx/include/__config.orig
++++ lib/libcxx/include/__config
+@@ -836,6 +836,7 @@
+       !_LIBCPP_HAS_THREAD_API_EXTERNAL
+ 
+ #    if defined(__FreeBSD__) ||                                                                                        \
++        defined(__DragonFly__) ||                                                                                      \
+         defined(__wasi__) ||                                                                                           \
+         defined(__NetBSD__) ||                                                                                         \
+         defined(__OpenBSD__) ||                                                                                        \

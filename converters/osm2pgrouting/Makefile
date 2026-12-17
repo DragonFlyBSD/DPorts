@@ -24,6 +24,7 @@ OPTIONS_DEFINE=	DOCS
 
 PORTDOCS=	README.md
 
+USE_GCC_VERSION= 14
 post-patch:
 	@${REINPLACE_CMD} -e 's|/usr/share/osm2pgrouting/mapconfig.xml|${PREFIX}/etc/${PORTNAME}/mapconfig.xml|' \
 		${WRKSRC}/src/utilities/prog_options.cpp \

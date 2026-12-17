@@ -2529,10 +2529,10 @@ lib/tauthon%%VERSION_NOMICRO%%/pipes.pyo
 lib/tauthon%%VERSION_NOMICRO%%/pkgutil.py
 lib/tauthon%%VERSION_NOMICRO%%/pkgutil.pyc
 lib/tauthon%%VERSION_NOMICRO%%/pkgutil.pyo
-lib/tauthon%%VERSION_NOMICRO%%/plat-freebsd%%OSMAJOR%%/IN.py
-lib/tauthon%%VERSION_NOMICRO%%/plat-freebsd%%OSMAJOR%%/IN.pyc
-lib/tauthon%%VERSION_NOMICRO%%/plat-freebsd%%OSMAJOR%%/IN.pyo
-lib/tauthon%%VERSION_NOMICRO%%/plat-freebsd%%OSMAJOR%%/regen
+lib/tauthon%%VERSION_NOMICRO%%/plat-dragonfly%%OSMAJOR%%/IN.py
+lib/tauthon%%VERSION_NOMICRO%%/plat-dragonfly%%OSMAJOR%%/IN.pyc
+lib/tauthon%%VERSION_NOMICRO%%/plat-dragonfly%%OSMAJOR%%/IN.pyo
+lib/tauthon%%VERSION_NOMICRO%%/plat-dragonfly%%OSMAJOR%%/regen
 lib/tauthon%%VERSION_NOMICRO%%/platform.py
 lib/tauthon%%VERSION_NOMICRO%%/platform.pyc
 lib/tauthon%%VERSION_NOMICRO%%/platform.pyo

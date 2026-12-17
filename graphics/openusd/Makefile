@@ -66,4 +66,10 @@ do-test: install # tests are expected to be installed, see https://github.com/Pi
 
 # tests as of 26.05: 91% tests passed, 27 tests failed out of 312 (TODO: investigate failures)
 
+dfly-patch:
+	${REINPLACE_CMD} -e 's/^#elif defined(__FreeBSD__)$$/#elif defined(__FreeBSD__) || defined(__DragonFly__)/' \
+		${WRKSRC}/pxr/base/arch/defines.h
+	${REINPLACE_CMD} -e 's|<malloc.h>|<stdlib.h>|' \
+		${WRKSRC}/pxr/base/arch/align.cpp ${WRKSRC}/pxr/base/arch/mallocHook.cpp
+
 .include <bsd.port.mk>

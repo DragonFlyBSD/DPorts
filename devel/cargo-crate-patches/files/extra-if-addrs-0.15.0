@@ -1,0 +1,26 @@
+--- cargo-crates/if-addrs-0.15.0/src/lib.rs.orig
++++ cargo-crates/if-addrs-0.15.0/src/lib.rs
+@@ -24,6 +24,7 @@
+         )
+     )),
+     not(target_os = "freebsd"),
++    not(target_os = "dragonfly"),
+     not(target_os = "netbsd"),
+     not(target_os = "openbsd"),
+     not(target_os = "illumos")
+@@ -525,6 +526,7 @@
+         )
+     ),
+     target_os = "freebsd",
++    target_os = "dragonfly",
+     target_os = "netbsd",
+     target_os = "openbsd",
+     target_os = "illumos"
+@@ -627,6 +629,7 @@
+         )
+     ),
+     target_os = "freebsd",
++    target_os = "dragonfly",
+     target_os = "netbsd",
+     target_os = "openbsd",
+     target_os = "illumos"

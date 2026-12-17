@@ -11,16 +11,13 @@ WWW=		https://github.com/KDE/clazy
 LICENSE=	LGPL20
 LICENSE_FILE=	${WRKSRC}/LICENSES/LGPL-2.0-or-later.txt
 
-USES=		cmake llvm:lib,noexport perl5 tar:xz
+USES= cmake llvm:lib,noexport perl5 tar:xz dfly-libcxx
 USE_PERL5=	build
 
-CMAKE_ARGS= -DLLVM_ROOT=${LLVM_PREFIX} -DUSER_LIBS:STRING="stdc++fs"
+CMAKE_ARGS=	-DLLVM_ROOT=${LLVM_PREFIX}
 
 WRKSRC=		${WRKDIR}/${PORTNAME}-v${DISTVERSION}
 
 OPTIONS_DEFINE=	DOCS
 
-BUILD_DEPENDS= cxxfs_gcc8>0:misc/cxxfs_gcc8
-CXXFLAGS= -isystem ${LOCALBASE}/cxxfs_gcc8
-LDFLAGS= -L${LOCALBASE}/cxxfs_gcc8 -lstdc++fs
 .include <bsd.port.mk>

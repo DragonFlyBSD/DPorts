@@ -1,0 +1,34 @@
+--- src/couch_quickjs/rebar.config.script.orig
++++ src/couch_quickjs/rebar.config.script
+@@ -22,16 +22,16 @@
+ %
+ PreHooks = [
+     {"(linux|darwin)", compile, "make -C quickjs -j8 libquickjs.a qjsc"},
+-    {"freebsd", compile, "gmake -C quickjs -j8 libquickjs.a qjsc"},
++    {"(freebsd|dragonfly)", compile, "gmake -C quickjs -j8 libquickjs.a qjsc"},
+     {"win32", compile, Msys ++ "'make -C quickjs -j8 libquickjs.a qjsc.exe'"},
+-    {"(linux|darwin|freebsd|win32)", compile, "escript build_js.escript compile"}
++    {"(linux|darwin|freebsd|dragonfly|win32)", compile, "escript build_js.escript compile"}
+ ].
+ 
+ PostHooks = [
+     {"(linux|darwin)", clean, "make -C quickjs clean"},
+-    {"freebsd", clean, "gmake -C quickjs clean"},
++    {"(freebsd|dragonfly)", clean, "gmake -C quickjs clean"},
+     {"win32", clean, Msys ++ "'make -C quickjs clean'"},
+-    {"(linux|darwin|freebsd|win32)", clean, "escript build_js.escript clean"}
++    {"(linux|darwin|freebsd|dragonfly|win32)", clean, "escript build_js.escript clean"}
+ ].
+ 
+ % We're not building a driver just an executable so we don't
+@@ -73,8 +73,8 @@
+ WindowsCoffeeSrc = WindowsBaseSrc ++ UnixCoffeeSrc.
+ 
+ PortSpecs = [
+-    {"(linux|darwin|freebsd)", "priv/couchjs_mainjs", UnixMainjsSrc, [{env, UnixEnv}]},
+-    {"(linux|darwin|freebsd)", "priv/couchjs_coffee", UnixCoffeeSrc, [{env, UnixEnv}]},
++    {"(linux|darwin|freebsd|dragonfly)", "priv/couchjs_mainjs", UnixMainjsSrc, [{env, UnixEnv}]},
++    {"(linux|darwin|freebsd|dragonfly)", "priv/couchjs_coffee", UnixCoffeeSrc, [{env, UnixEnv}]},
+     {"win32", "priv/couchjs_mainjs.exe", WindowsMainjsSrc, [{env, WindowsEnv}]},
+     {"win32", "priv/couchjs_coffee.exe", WindowsCoffeeSrc, [{env, WindowsEnv}]}
+ ].

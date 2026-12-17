@@ -28,4 +28,7 @@ post-install-DOCS-on:
 	${INSTALL_DATA} ${WRKSRC}/${f} ${STAGEDIR}${DOCSDIR}/
 .endfor
 
+dfly-patch:
+	${RM} ${WRKSRC}/htmlpty ${WRKSRC}/htmlpty.c ${WRKSRC}/*.o
+
 .include <bsd.port.mk>

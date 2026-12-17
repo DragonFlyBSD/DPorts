@@ -15,7 +15,7 @@ RUN_DEPENDS=	bogofilter:mail/bogofilter
 .if !exists(/usr/lib/libmilter.so)
 LIB_DEPENDS=	libmilter.so:mail/libmilter
 LDFLAGS+=	-L${LOCALBASE}/lib
-CFLAGS+=	-I${LOCALBASE}/include
+CFLAGS+= -I${LOCALBASE}/include -DSM_CONF_STDBOOL_H=0
 .endif
 
 MAKE_ARGS=	CPPFLAGS="-DDEF_CONF=\\\"${PREFIX}/etc/bogom.conf\\\"" \

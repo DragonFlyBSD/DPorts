@@ -175,6 +175,7 @@ MAKE_ENV=	LIBCLANG_PATH=${LLVM_PREFIX}/lib
 
 PLIST_FILES=	bin/${PORTNAME}
 
+CXXFLAGS= -stdlib=libstdc++
 post-install:
 	@${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/${PORTNAME}
 

@@ -41,5 +41,11 @@ post-install:
 dfly-patch:
 	${REINPLACE_CMD} -e 's@\(freebsd\*\))@\1|dragonfly*)@g'	\
 		${WRKSRC}/make/guess_os.sh
+	${GREP} -rl __FreeBSD_kernel__ ${WRKSRC}/src ${WRKSRC}/lib | ${XARGS} \
+		${REINPLACE_CMD} -e 's/__FreeBSD_kernel__/__DragonFly__/g'
+	${REINPLACE_CMD} -e 's/defined __FreeBSD__ || defined __NetBSD__/defined __FreeBSD__ || defined __DragonFly__ || defined __NetBSD__/' \
+		${WRKSRC}/src/lock_file.c
+	${REINPLACE_CMD} -e 's/^#if defined __FreeBSD__$$/#if defined __FreeBSD__ || defined __DragonFly__/' \
+		${WRKSRC}/lib/pgraph/src/olsrd_pgraph.c
 
 .include <bsd.port.mk>

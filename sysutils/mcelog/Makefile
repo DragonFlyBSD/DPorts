@@ -38,4 +38,9 @@ do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/mcelog ${STAGEDIR}${PREFIX}/bin
 	${INSTALL_MAN} ${WRKSRC}/mcelog.8 ${STAGEDIR}${PREFIX}/share/man/man8
 
+dfly-patch:
+	${GREP} -rl --include='*.[ch]' __FreeBSD__ ${WRKSRC} | ${XARGS} ${REINPLACE_CMD} -E \
+		-e 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		-e 's/^#([[:space:]]*)ifdef[[:space:]]+__FreeBSD__/#\1if defined(__FreeBSD__) || defined(__DragonFly__)/'
+
 .include <bsd.port.mk>

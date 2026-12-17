@@ -66,5 +66,6 @@ ZBAR_DESC=		Use ZBAR to read bar codes and QR codes
 ZBAR_CMAKE_BOOL=	USE_ZBAR
 ZBAR_LIB_DEPENDS=	libzbar.so:graphics/zbar
 
+CMAKE_ARGS= -DMPI_C_COMPILER="${LOCALBASE}/mpi/openmpi/bin/mpicc" -DMPI_CXX_COMPILER="${LOCALBASE}/mpi/openmpi/bin/mpicxx"
 .include <../../math/vtk9/Makefile.version>
 .include <bsd.port.mk>

@@ -1,6 +1,6 @@
 PORTNAME=	sssd
 PORTVERSION=	2.13.1
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	security
 PKGNAMESUFFIX=	2
 
@@ -126,6 +126,7 @@ TEST_BUILD_DEPENDS=	cwrap>0:devel/cwrap \
 TEST_LIB_DEPENDS=	libcheck.so:devel/check \
 			libcmocka.so:sysutils/cmocka
 
+BROKEN= missing timer_create
 .include <bsd.port.pre.mk>
 
 .if ${OPSYS} == FreeBSD && ${OSVERSION} >= 1500000

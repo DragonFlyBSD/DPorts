@@ -20,7 +20,7 @@ PLIST_FILES=	bin/chexedit \
 		share/man/man1/chexedit.1.gz
 
 # Fix build on recent current
-CFLAGS+=	-fcommon
+CFLAGS+= -fcommon -DNCURSES_INTERNALS
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/src/hexedit ${STAGEDIR}${PREFIX}/bin/chexedit

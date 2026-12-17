@@ -52,4 +52,8 @@ post-extract:
 do-test: stage
 	${WRKDIR}/.build/RunTests
 
+dfly-patch:
+	${REINPLACE_CMD} -e 's/^elseif (\$${CMAKE_SYSTEM_NAME} MATCHES "FreeBSD")$$/elseif (\$${CMAKE_SYSTEM_NAME} MATCHES "FreeBSD|DragonFly")/' \
+		${WRKSRC}/CMakeLists.txt
+
 .include <bsd.port.mk>

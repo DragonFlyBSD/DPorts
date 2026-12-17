@@ -11,7 +11,6 @@ USE_QT=		core concurrent dbus declarative graphicaleffects gui \
 		linguisttools network quickcontrols2 svg widgets \
 		buildtools:build qmake:build testlib:build
 
-USE_CLANG_FALLBACK= default
 dfly-patch:
 	${REINPLACE_CMD} -e 's/^.*\- name: FreeBSD/&\n    - name: DragonFly/g' \
 		${WRKSRC}/metainfo.yaml

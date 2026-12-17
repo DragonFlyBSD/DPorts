@@ -1,8 +1,9 @@
 PORTNAME?=		mysql
-PORTVERSION=		9.7.4
+PORTVERSION=		9.7.4.1
 CATEGORIES=		databases
 MASTER_SITES=		MYSQL/MySQL-9.7
 PKGNAMESUFFIX?=		97-server
+PORTSCOUT=		limit:^9\.7\.
 
 MAINTAINER=		joneum@FreeBSD.org
 COMMENT?=		Multithreaded SQL database (server)
@@ -175,5 +176,11 @@ post-install:
 	${MKDIR} ${STAGEDIR}${DOCSDIR}
 	${MV} ${STAGEDIR}${PREFIX}/LICENSE.router ${STAGEDIR}${PREFIX}/README.router ${STAGEDIR}${DOCSDIR}
 .endif
+
+dfly-patch:
+	${REINPLACE_CMD} -e 's/^#elif defined(__APPLE__)$$/#elif defined(__APPLE__) || defined(__DragonFly__)/' \
+		${WRKSRC}/router/src/harness/src/stdx/io/file_handle.cc
+	${REINPLACE_CMD} -e 's/^  auto ptr = strstr(value, search_for);$$/  const char *ptr = strstr(value, search_for);/' \
+		${WRKSRC}/router/src/mysql_rest_service/include/helper/string/contains.h
 
 .include <bsd.port.post.mk>

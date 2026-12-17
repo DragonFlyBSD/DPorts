@@ -18,7 +18,7 @@ BUILD_DEPENDS=	juce>0:devel/juce \
 LIB_DEPENDS=	libfreetype.so:print/freetype2 \
 		libpng16.so:graphics/png
 
-USES=		cmake compiler:c11 localbase:ldflags pkgconfig
+USES= cmake compiler:c11 localbase:ldflags pkgconfig ninja
 USE_GITHUB=	yes
 GH_ACCOUNT=	werman
 

@@ -1,6 +1,6 @@
 PORTNAME=	xfsprogs
 DISTVERSION=	3.2.4
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	filesystems sysutils
 MASTER_SITES=	ftp://oss.sgi.com/projects/xfs/cmd_tars/ \
 		ftp://oss.sgi.com/projects/xfs/previous/cmd_tars/
@@ -25,6 +25,7 @@ MAKE_ARGS=	V=1
 
 OPTIONS_DEFINE=	DOCS
 
+BROKEN= missing timer_create
 post-patch:
 	@${REINPLACE_CMD} -e '/utmp/d' \
 		${WRKSRC}/quota/report.c ${WRKSRC}/quota/util.c

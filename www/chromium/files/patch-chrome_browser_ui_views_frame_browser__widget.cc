@@ -1,15 +1,15 @@
---- chrome/browser/ui/views/frame/browser_widget.cc.orig	2026-10-18 13:29:39 UTC
+--- chrome/browser/ui/views/frame/browser_widget.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/ui/views/frame/browser_widget.cc
-@@ -51,7 +51,7 @@
+@@ -52,7 +52,7 @@
  #include "ui/aura/window.h"
  #endif
  
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
  #include "ui/linux/linux_ui.h"
+ #include "ui/views/views_features.h"
  #endif
- 
-@@ -88,7 +88,7 @@ class ThemeChangedObserver : public views::WidgetObser
+@@ -89,7 +89,7 @@ bool IsUsingLinuxSystemTheme(Profile* profile) {
  };
  
  bool IsUsingLinuxSystemTheme(Profile* profile) {
@@ -27,16 +27,16 @@
    params.startup_id =
        BrowserInitState::From(browser)->create_params().startup_id;
  #endif
-@@ -227,7 +227,7 @@ void BrowserWidget::InitBrowserWidget() {
-                                 base::Unretained(this)));
-   }
+@@ -228,7 +228,7 @@ void BrowserWidget::InitBrowserWidget() {
+ 
+   Init(std::move(params));
  
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
-   SelectNativeTheme();
- #else
-   SetNativeTheme(ui::NativeTheme::GetInstanceForNativeUi());
-@@ -544,7 +544,7 @@ void BrowserWidget::OnMenuClosed() {
+   if (!base::FeatureList::IsEnabled(
+           views::features::kSkipRedundantSetNativeThemeUpdate)) {
+     SelectNativeTheme();
+@@ -560,7 +560,7 @@ void BrowserWidget::SelectNativeTheme() {
  }
  
  void BrowserWidget::SelectNativeTheme() {
@@ -45,7 +45,7 @@
    // Use the regular NativeTheme instance if running incognito mode or
    // enterprise isolated mode, regardless of system theme (gtk, qt etc).
    ui::NativeTheme* native_theme = ui::NativeTheme::GetInstanceForNativeUi();
-@@ -591,7 +591,7 @@ void BrowserWidget::OnGlassFrameEligibilityChanged(boo
+@@ -601,7 +601,7 @@ bool BrowserWidget::RegenerateFrameOnThemeChange(
  bool BrowserWidget::RegenerateFrameOnThemeChange(
      BrowserThemeChangeType theme_change_type) {
    bool need_regenerate = false;

@@ -20,6 +20,7 @@ PLIST_FILES=	sbin/rbl-milter
 CONFIGURE_ARGS+=	--with-sendmail=${MILTERBASE} \
 			--with-sendmail-obj=${MILTERBASE}/lib
 
+CFLAGS= -DSM_CONF_STDBOOL_H=0
 .include "${.CURDIR}/../sendmail/bsd.milter.mk"
 
 .include <bsd.port.mk>

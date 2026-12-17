@@ -57,4 +57,5 @@ do-install-EXAMPLES-on:
 	@${MKDIR} ${STAGEDIR}${EXAMPLESDIR}
 	@cd ${WRKSRC}/examples/ && ${COPYTREE_SHARE} . ${STAGEDIR}${EXAMPLESDIR}
 
+BINARY_ALIAS:= gcc=${CC} make=gmake
 .include <bsd.port.mk>

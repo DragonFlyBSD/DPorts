@@ -25,4 +25,8 @@ USE_SDL=	sdl2
 USE_QT=		base declarative positioning webchannel webengine
 USE_XORG=	ice sm x11 xext xrandr
 
+dfly-patch:
+	${GREP} -rl Q_OS_FREEBSD ${WRKSRC}/src | ${XARGS} ${REINPLACE_CMD} -E \
+		-e 's/defined\(Q_OS_FREEBSD\)/(defined(Q_OS_FREEBSD) || defined(__DragonFly__))/g'
+
 .include <bsd.port.mk>

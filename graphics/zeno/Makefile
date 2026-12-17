@@ -89,7 +89,7 @@ CMAKE_OFF=	ZENO_BUILD_DESIGNER ZENO_BUILD_PLAYER ZENO_INSTALL_TARGET \
 # ZENO_BUILD_DESIGNER - bug https://github.com/zenustech/zeno/issues/1907
 
 # fix on 14.1: "ld: error: undefined reference due to --no-allow-shlib-undefined:
-LDFLAGS+=	-Wl,--allow-shlib-undefined -lomp
+LDFLAGS+= -Wl,--allow-shlib-undefined
 
 PLIST_FILES=	bin/autotest \
 		bin/zenoedit \
@@ -103,4 +103,9 @@ do-install:
 	${INSTALL_PROGRAM} ${BUILD_WRKSRC}/bin/zenoedit ${STAGEDIR}${PREFIX}/bin
 	${INSTALL_LIB} ${BUILD_WRKSRC}/bin/libzeno.so ${STAGEDIR}${PREFIX}/lib
 
+dfly-patch:
+	${REINPLACE_CMD} -E 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		${WRKSRC}/ui/zenoedit/zenomainwindow.cpp ${WRKSRC}/ui/zenoedit/updaterequest/zsnetthread.cpp
+
+BUILD_DEPENDS:= ${BUILD_DEPENDS:S|x11-toolkits/qwt6$|x11-toolkits/qwt6@qt5|}
 .include <bsd.port.mk>

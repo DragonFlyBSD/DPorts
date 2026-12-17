@@ -22,7 +22,6 @@ LICENSE_PERMS_UNICODE-DFS-2016=	dist-mirror dist-sell pkg-mirror pkg-sell \
 
 LIB_DEPENDS=	libchafa.so:graphics/chafa
 
-USES=		cargo
 USE_GITHUB=	yes
 GH_ACCOUNT=	benjajaja
 
@@ -35,4 +34,5 @@ PDF_LIB_DEPENDS=	libfontconfig.so:x11-fonts/fontconfig
 PDF_USES=		gmake llvm
 PDF_VARS=		CARGO_FEATURES+=pdf
 
+USES= cargo:extra
 .include <bsd.port.mk>

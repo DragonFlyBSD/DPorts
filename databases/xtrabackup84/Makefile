@@ -1,5 +1,6 @@
 PORTNAME=	xtrabackup84
 DISTVERSION=	8.4.0-7
+PORTREVISION=	1
 CATEGORIES=	databases
 MASTER_SITES=	https://downloads.percona.com/downloads/Percona-XtraBackup-8.4/Percona-XtraBackup-${DISTVERSION}/source/tarball/:percona
 DISTFILES=	${PPORTNAME}-${DISTVERSION}${EXTRACT_SUFX}:percona
@@ -27,7 +28,7 @@ LIB_DEPENDS=	libcurl.so:ftp/curl \
 		libzstd.so:archivers/zstd
 RUN_DEPENDS=	qpress:archivers/qpress
 
-USES=		bison cmake compiler:c++14-lang cpe pkgconfig ssl
+USES= bison cmake compiler:c++14-lang cpe pkgconfig ssl libedit
 CPE_PRODUCT=	xtrabackup
 CPE_VENDOR=	percona
 CMAKE_ARGS=	-DBUILD_CONFIG:STRING=xtrabackup_release \
@@ -73,5 +74,10 @@ post-stage:
 do-test:
 	@cd ${WRKDIR} && ${PREFIX}/bin/xtrabackup --version
 	@${ECHO} "xtrabackup --version test passed (exit code 0)"
+
+dfly-patch:
+	${REINPLACE_CMD} -E 's/defined ?\(__FreeBSD__\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		${WRKSRC}/storage/innobase/xtrabackup/src/file_utils.cc \
+		${WRKSRC}/storage/innobase/xtrabackup/src/utils.cc
 
 .include <bsd.port.post.mk>

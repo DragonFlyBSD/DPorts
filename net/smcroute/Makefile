@@ -1,5 +1,6 @@
 PORTNAME=	smcroute
 PORTVERSION=	2.5.7
+PORTREVISION=	1
 CATEGORIES=	net
 
 MAINTAINER=	hrs@FreeBSD.org
@@ -23,6 +24,7 @@ PORTDOCS=	ChangeLog.md README.md
 OPTIONS_DEFINE=	DOCS
 DOCS_INSTALL_TARGET=	install
 
+BROKEN= missing timer_create
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/${PORTNAME}.conf \
 	    ${STAGEDIR}${PREFIX}/etc/${PORTNAME}.conf.sample

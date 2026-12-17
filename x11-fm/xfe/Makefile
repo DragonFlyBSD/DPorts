@@ -38,4 +38,8 @@ post-patch:
 		's|/usr/local/share/xfe|${DATADIR}|g' ${WRKSRC}/src/${i}
 .endfor
 
+dfly-patch:
+	${REINPLACE_CMD} -E 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		${WRKSRC}/src/main.cpp ${WRKSRC}/src/xfedefs.h
+
 .include <bsd.port.mk>

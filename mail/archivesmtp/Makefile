@@ -21,6 +21,7 @@ PLIST_SUB+=	${SUB_LIST}
 SOCKETBASE?=	/var/run
 SOCKETDIR?=	archivesmtp
 
+CFLAGS= -DSM_CONF_STDBOOL_H=0
 .include <bsd.port.pre.mk>
 
 # Sets up libmilter dependencies and options

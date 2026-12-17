@@ -1,13 +1,11 @@
-diff --git tools/gn/src/gn/args.cc tools/gn/src/gn/args.cc
-index c67f8bcc08e0..0cf8cd42bcbc 100644
---- tools/gn/src/gn/args.cc
+--- tools/gn/src/gn/args.cc.orig
 +++ tools/gn/src/gn/args.cc
-@@ -318,6 +318,8 @@ void Args::SetSystemVarsLocked(Scope* dest) const {
-   os = "mac";
+@@ -344,6 +344,8 @@
+   return "mac";
  #elif defined(OS_LINUX)
-   os = "linux";
+   return "linux";
 +#elif defined(OS_DRAGONFLY)
-+  os = "dragonfly";
++  return "dragonfly";
  #elif defined(OS_FREEBSD)
-   os = "freebsd";
+   return "freebsd";
  #elif defined(OS_AIX)

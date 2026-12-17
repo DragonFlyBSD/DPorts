@@ -53,7 +53,10 @@ do-install:
 		${STAGEDIR}${EXAMPLESDIR}
 
 dfly-patch:
-	${REINPLACE_CMD} -e 's@\(defined(__FreeBSD__)\)@(\1 || defined(__DragonFly__))@g' \
+	${REINPLACE_CMD} -e '/^#if defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__)$$/!s@\(defined(__FreeBSD__)\)@(\1 || defined(__DragonFly__))@g' \
 		${WRKSRC}/spectrwm.c
+	${CP} ${WRKSRC}/linux/tree.h ${WRKSRC}/freebsd/tree.h
+	${REINPLACE_CMD} -e '/^\.sinclude <bsd\.port\.p[a-z]*\.mk>$$/d' \
+		${WRKSRC}/freebsd/Makefile
 
 .include <bsd.port.mk>

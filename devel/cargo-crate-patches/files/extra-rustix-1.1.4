@@ -62,3 +62,63 @@
  #[inline]
  #[doc(alias = "IP_DROP_SOURCE_MEMBERSHIP")]
  pub fn set_ip_drop_source_membership<Fd: AsFd>(
+--- cargo-crates/rustix-1.1.4/src/pty.rs.orig
++++ cargo-crates/rustix-1.1.4/src/pty.rs
+@@ -16,6 +16,7 @@
+     any(
+         apple,
+         linux_like,
++        target_os = "dragonfly",
+         target_os = "freebsd",
+         target_os = "fuchsia",
+         target_os = "illumos"
+@@ -124,6 +125,7 @@
+     any(
+         apple,
+         linux_like,
++        target_os = "dragonfly",
+         target_os = "freebsd",
+         target_os = "fuchsia",
+         target_os = "illumos"
+--- cargo-crates/rustix-1.1.4/src/backend/libc/pty/syscalls.rs.orig
++++ cargo-crates/rustix-1.1.4/src/backend/libc/pty/syscalls.rs
+@@ -9,6 +9,7 @@
+     any(
+         apple,
+         linux_like,
++        target_os = "dragonfly",
+         target_os = "freebsd",
+         target_os = "fuchsia",
+         target_os = "illumos"
+@@ -35,6 +36,7 @@
+     any(
+         apple,
+         linux_like,
++        target_os = "dragonfly",
+         target_os = "freebsd",
+         target_os = "fuchsia",
+         target_os = "illumos"
+@@ -67,6 +69,23 @@
+                 func(borrowed_fd(fd), buffer.as_mut_ptr().cast(), buffer.len())
+             } else {
+                 c::ENOSYS
++            }
++        };
++
++        // No ptsname_r here; copy ptsname's static buffer.
++        #[cfg(target_os = "dragonfly")]
++        let r = unsafe {
++            let p = c::ptsname(borrowed_fd(fd));
++            if p.is_null() {
++                io::Errno::last_os_error().raw_os_error()
++            } else {
++                let name = CStr::from_ptr(p).to_bytes_with_nul();
++                if name.len() > buffer.len() {
++                    c::ERANGE
++                } else {
++                    buffer[..name.len()].copy_from_slice(name);
++                    0
++                }
+             }
+         };
+ 

@@ -1,6 +1,7 @@
 PORTNAME=	valgrind
 DISTVERSIONPREFIX=	freebsd-
 DISTVERSION=	3.26.0.g20250819
+PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	devel
 MASTER_SITES=	https://snapshots.sourceware.org/valgrind/trunk/2025-08-18_19-19_1755544741/
@@ -69,7 +70,7 @@ CONFIGURE_ARGS+=	--enable-only64bit
 PLIST_SUB+=		X86="@comment "
 . else
 .  if !exists(${LIB32_PATH})
-IGNORE= FreeBSD specific
+IGNORE=			please either install the lib32 distribution or unset the 32BIT option
 .  endif
 PLIST_SUB+=		X86=""
 . endif
@@ -96,5 +97,9 @@ post-build-DOCS-on:
 
 post-build-MANPAGES-on:
 	cd ${WRKSRC}/docs && ${SETENV} ${MAKE_ENV} ${MAKE_CMD} man-pages
+
+.if 1
+IGNORE=	FreeBSD specific
+.endif
 
 .include <bsd.port.mk>

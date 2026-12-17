@@ -31,4 +31,5 @@ MAKE_ENV=	USE_PGXS=1 PG_CONFIG=${PG_CONFIG}
 PG_CONFIG=	${LOCALBASE}/bin/pg_config
 PG_VERSION=	${PGSQL_VER}
 
+BUILD_DEPENDS= ${LOCALBASE}/llvm${LLVM_DEFAULT}/lib/libclang.so:devel/llvm${LLVM_DEFAULT}@default
 .include <bsd.port.mk>

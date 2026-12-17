@@ -23,4 +23,5 @@ post-install:
 	${INSTALL_MAN} ${WRKSRC}/docs/fuse-ufs.8 ${STAGEDIR}${PREFIX}/share/man/man8/
 	${LN} ${STAGEDIR}${PREFIX}/bin/fuse-ufs ${STAGEDIR}${PREFIX}/bin/mount.ufs
 
+USES:= ${USES:S/cargo/cargo:extra/}
 .include <bsd.port.mk>

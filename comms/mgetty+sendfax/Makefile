@@ -1,6 +1,6 @@
 PORTNAME=	mgetty
 PORTVERSION=	1.1.37
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	comms
 MASTER_SITES=	ftp://mgetty.greenie.net/pub/mgetty/source/1.1/
 DISTNAME=	${PORTNAME}${PORTVERSION}-Jun05
@@ -49,5 +49,10 @@ post-install:
 	cd ${WRKSRC} && ${COPYTREE_BIN} samples\
 		${STAGEDIR}${PREFIX}/lib/mgetty+sendfax
 	${INSTALL_SCRIPT} ${WRKDIR}/mgettycfg ${STAGEDIR}${PREFIX}/bin
+
+dfly-patch:
+	${REINPLACE_CMD} -E -e 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		${WRKSRC}/mgetty.h ${WRKSRC}/mg_utmp.h ${WRKSRC}/goodies.c \
+		${WRKSRC}/logfile.c ${WRKSRC}/utmp.c ${WRKSRC}/voice/include/voice.h
 
 .include <bsd.port.mk>

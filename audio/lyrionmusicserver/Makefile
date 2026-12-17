@@ -154,4 +154,16 @@ do-install-DOCS-on:
 	@${MKDIR} ${STAGEDIR}${DOCSDIR}
 	(cd ${WRKSRC} && ${INSTALL_DATA} ${DOCFILES} ${STAGEDIR}${DOCSDIR})
 
+.if ${OPSYS} == DragonFly
+ARCHNAME=	${ARCH}-dragonfly-thread-multi
+CONTRIB_FLAGS=	-t
+.endif
+
+dfly-patch:
+	${REINPLACE_CMD} -e 's/^OS=`uname`$$/OS=`uname`; [ "$$OS" = DragonFly ] \&\& OS=FreeBSD/' \
+		${WRKSRC_vendor}/CPAN/buildme.sh
+	d=$$(${CXX} -print-file-name=libstdc++.so); \
+	${REINPLACE_CMD} -e "s|-licuuc_s -lstdc++'|-licuuc_s -L$${d%/*} -lstdc++'|" \
+		${WRKSRC_vendor}/CPAN/DBD-SQLite-ICU.patch
+
 .include <bsd.port.post.mk>

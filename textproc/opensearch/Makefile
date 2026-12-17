@@ -1,6 +1,7 @@
 PORTNAME=	opensearch
 DISTVERSION=	3.8.0
 DISTVERSIONSUFFIX=	-linux-${OPENSEARCH_ARCH}
+PORTREVISION=	1
 CATEGORIES=	textproc java devel
 MASTER_SITES=	https://artifacts.opensearch.org/releases/bundle/${PORTNAME}/${DISTVERSION}/
 
@@ -38,7 +39,7 @@ OPTIONS_DEFAULT=	PLUGINS
 
 .include <bsd.port.options.mk>
 
-OPENSEARCH_ARCH?=	${ARCH:S|aarch64|arm64|:S|amd64|x64|}
+OPENSEARCH_ARCH= ${ARCH:S|aarch64|arm64|:S|amd64|x64|:S|x86_64|x64|}
 
 CONFIG_FILES=	opensearch.yml jvm.options log4j2.properties
 

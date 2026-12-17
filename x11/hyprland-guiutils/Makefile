@@ -33,4 +33,5 @@ PLIST_FILES=	bin/hyprland-dialog \
 		bin/hyprland-update-screen \
 		bin/hyprland-welcome
 
+USE_GCC_VERSION= 14
 .include <bsd.port.mk>

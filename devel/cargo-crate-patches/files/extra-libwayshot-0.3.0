@@ -1,0 +1,15 @@
+--- cargo-crates/libwayshot-0.3.0/src/screencopy.rs.orig
++++ cargo-crates/libwayshot-0.3.0/src/screencopy.rs
+@@ -6,9 +6,11 @@
+ 
+ use image::{ColorType, ImageBuffer, Pixel, RgbaImage};
+ use memmap2::MmapMut;
++#[cfg(any(target_os = "linux", target_os = "freebsd"))]
++use nix::sys::memfd;
+ use nix::{
+     fcntl,
+-    sys::{memfd, mman, stat},
++    sys::{mman, stat},
+     unistd,
+ };
+ use wayland_client::protocol::{wl_output, wl_shm::Format};

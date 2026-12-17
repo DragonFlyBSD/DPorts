@@ -18,3 +18,22 @@
  #[path = "fallback.rs"]
  mod imp;
  
+--- cargo-crates/quinn-udp-0.4.1/src/fallback.rs.orig
++++ cargo-crates/quinn-udp-0.4.1/src/fallback.rs
+@@ -4,7 +4,7 @@
+     time::Instant,
+ };
+ 
+-use proto::Transmit;
++use super::Transmit;
+ 
+ use super::{log_sendmsg_error, RecvMeta, UdpSockRef, UdpState, IO_ERROR_LOG_INTERVAL};
+ 
+@@ -103,6 +103,7 @@
+     super::UdpState {
+         max_gso_segments: std::sync::atomic::AtomicUsize::new(1),
+         gro_segments: 1,
++        sendmsg_einval: std::sync::atomic::AtomicBool::new(false),
+     }
+ }
+ 

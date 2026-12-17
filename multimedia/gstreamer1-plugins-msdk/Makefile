@@ -22,4 +22,8 @@ GST_PLUGIN=	msdk
 
 BAD_GST_ENABLED_PLUGINS=	va
 
+dfly-patch:
+	${REINPLACE_CMD} -e "s/host_system in \['linux', 'freebsd'\]/host_system in ['linux', 'freebsd', 'dragonfly']/" \
+		${WRKSRC}/gst-libs/gst/va/meson.build
+
 .include "${MASTERDIR}/Makefile"

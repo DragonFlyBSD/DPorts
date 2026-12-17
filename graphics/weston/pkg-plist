@@ -28,9 +28,9 @@ libexec/weston-ivi-shell-user-interface
 libexec/weston-keyboard
 libexec/weston-screenshooter
 libexec/weston-simple-im
-man/man1/weston.1.gz
-man/man5/weston.ini.5.gz
-man/man7/weston-drm.7.gz
+share/man/man1/weston.1.gz
+share/man/man5/weston.ini.5.gz
+share/man/man7/weston-drm.7.gz
 share/wayland-sessions/weston.desktop
 %%DATADIR%%/background.png
 %%DATADIR%%/border.png

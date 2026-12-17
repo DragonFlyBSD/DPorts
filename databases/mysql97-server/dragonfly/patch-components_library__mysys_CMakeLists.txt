@@ -1,0 +1,11 @@
+--- components/library_mysys/CMakeLists.txt.orig
++++ components/library_mysys/CMakeLists.txt
+@@ -39,7 +39,7 @@
+ ELSEIF(APPLE)
+   LIST(APPEND MY_SYSTEM_SOURCES
+     my_system_api/my_system_api_apple.cc)
+-ELSEIF(FREEBSD)
++ELSEIF(FREEBSD OR CMAKE_SYSTEM_NAME MATCHES "DragonFly")
+   LIST(APPEND MY_SYSTEM_SOURCES
+     my_system_api/my_system_api_freebsd.cc)
+ ELSEIF(SOLARIS)

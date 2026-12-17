@@ -21,6 +21,7 @@ GH_ACCOUNT=	hroptatyr
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
 
+MAKE_JOBS_UNSAFE= yes
 post-install:
 	${RM} -r ${STAGEDIR}${DOCSDIR}
 

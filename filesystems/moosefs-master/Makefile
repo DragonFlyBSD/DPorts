@@ -103,4 +103,9 @@ CONFIGURE_ARGS+=	--enable-mfsnetdump
 CONFIGURE_ARGS+=	--disable-mfsnetdump
 .endif
 
+dfly-patch:
+	if [ "${MFS_COMPONENT}" = client ]; then \
+		${REINPLACE_CMD} -e 's/^  \*bsd\*)$$/  *bsd*|dragonfly*)/' ${WRKSRC}/configure; \
+	fi
+
 .include <bsd.port.mk>

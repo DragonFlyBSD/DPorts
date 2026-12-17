@@ -48,4 +48,11 @@ libcxx-post-patch:
 		${WRKSRC}/src/renderer/widgets/IWidget.cpp
 .endif
 
+.if 1
+USE_GCC_VERSION=	14
+LIB_DEPENDS+=	libepoll-shim.so:devel/libepoll-shim
+CXXFLAGS+=	-I${LOCALBASE}/include/libepoll-shim
+LDFLAGS+=	-L${LOCALBASE}/lib -Wl,--no-as-needed -lepoll-shim -Wl,--as-needed
+.endif
+
 .include <bsd.port.mk>

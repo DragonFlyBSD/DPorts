@@ -43,4 +43,8 @@ derp-do-install:
 	cd ${WRKSRC} && ${INSTALL_DATA} ${file} ${STAGEDIR}${DOCSDIR}
 .endfor
 
+dfly-patch:
+	${REINPLACE_CMD} -E 's/[[:<:]]__nonnull[[:>:]]/__nonnull_gl/g' \
+		${WRKSRC}/lib/cdefs.h ${WRKSRC}/lib/libc-config.h
+
 .include <bsd.port.mk>

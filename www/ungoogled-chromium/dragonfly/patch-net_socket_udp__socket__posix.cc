@@ -1,6 +1,6 @@
---- net/socket/udp_socket_posix.cc.orig	2026-09-19 23:47:44 UTC
+--- net/socket/udp_socket_posix.cc.orig
 +++ net/socket/udp_socket_posix.cc
-@@ -78,8 +78,14 @@
+@@ -81,8 +81,14 @@
  #endif  // BUILDFLAG(IS_MAC)
  
  #if !defined(CMSG_ALIGN)
@@ -15,7 +15,7 @@
  
  namespace net {
  
-@@ -88,11 +94,37 @@
+@@ -91,9 +97,35 @@
  constexpr int kBindRetries = 10;
  constexpr int kPortStart = 1024;
  constexpr int kPortEnd = 65535;
@@ -23,8 +23,8 @@
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || (BUILDFLAG(IS_BSD) && !BUILDFLAG(IS_DRAGONFLY))
  // Maximum number of UDP packets that can be read at a time from recvmmsg.
  constexpr size_t kMaxMmsgMessages = 128;
- #endif
- 
++#endif
++
 +#if BUILDFLAG(IS_DRAGONFLY)
 +int GetIPv4AddressFromIndex(int socket, uint32_t index, uint32_t* address) {
 +  if (!index) {
@@ -49,30 +49,55 @@
 +  *address = result->sin_addr.s_addr;
 +  return OK;
 +}
-+#endif
-+
+ #endif
+ 
  int GetSocketFDHash(int fd) {
-   return fd ^ 1595649551;
+@@ -281,7 +313,7 @@
+   return ConfigureOpenedSocket();
  }
-@@ -499,7 +531,7 @@
-   CHECK_GT(maximum_packet_size, 0u);
-   CHECK_GE(buf_len, maximum_packet_size);
  
 -#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_BSD)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || (BUILDFLAG(IS_BSD) && !BUILDFLAG(IS_DRAGONFLY))
-   base::expected<DatagramsMetadata, Error> nread =
-       InternalReadMultiple(buffer, buf_len, maximum_packet_size);
-   if (nread.has_value() || nread.error() != ERR_IO_PENDING) {
-@@ -1020,7 +1052,7 @@
-   // This read API currently only supports connected UDP sockets.
-   CHECK(is_connected_);
-   CHECK(remote_address_);
+ namespace {
+ 
+ SetSocketOptionGroResult GetSetSocketOptionGroResult(int setsockopt_rv,
+@@ -325,7 +357,7 @@
+ #endif
+ 
+ void UDPSocketPosix::ConfigureGroSocketOption() {
 -#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_BSD)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || (BUILDFLAG(IS_BSD) && !BUILDFLAG(IS_DRAGONFLY))
-   return InternalRecvMmsg(buffer, buf_len / maximum_packet_size,
-                           maximum_packet_size);
- #else
-@@ -1028,7 +1060,7 @@
+   DCHECK_CALLED_ON_VALID_THREAD(thread_checker_);
+   CHECK_NE(socket_, kInvalidSocket);
+   CHECK_EQ(gro_status_, GroStatus::kUnconfigured);
+@@ -538,7 +570,7 @@
+   // when reading coalesced superpackets (e.g. UDP GRO).
+   CHECK_GE(buf_len, kMinimumReadMultipleBufferSize);
+ 
+-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_BSD)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || (BUILDFLAG(IS_BSD) && !BUILDFLAG(IS_DRAGONFLY))
+   if (gro_status_ == GroStatus::kUnconfigured) {
+     if (base::FeatureList::IsEnabled(features::kEnableUdpGro)) {
+       ConfigureGroSocketOption();
+@@ -1151,7 +1183,7 @@
+       base::byte_span_from_ref(tclass_val).copy_from(cmsg_data_as_span);
+       result->tos = static_cast<uint8_t>(tclass_val);
+     }
+-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_BSD)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || (BUILDFLAG(IS_BSD) && !BUILDFLAG(IS_DRAGONFLY))
+     else if (gro_status_ == GroStatus::kEnabled &&
+              cmsg->cmsg_level == SOL_UDP && cmsg->cmsg_type == UDP_GRO &&
+              cmsg->cmsg_len >= CMSG_LEN(sizeof(int)) &&
+@@ -1184,7 +1216,7 @@
+   if (socket_ == kInvalidSocket) {
+     return base::unexpected(ERR_SOCKET_NOT_CONNECTED);
+   }
+-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_BSD)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || (BUILDFLAG(IS_BSD) && !BUILDFLAG(IS_DRAGONFLY))
+   if (gro_status_ == GroStatus::kEnabled) {
+     return InternalReadMultipleWithGro(buffer, buf_len, maximum_packet_size);
+   }
+@@ -1195,7 +1227,7 @@
  #endif
  }
  
@@ -81,7 +106,7 @@
  base::expected<DatagramsMetadata, Error> UDPSocketPosix::InternalRecvMmsg(
      IOBuffer* buffer,
      size_t num_messages,
-@@ -1287,9 +1319,21 @@
+@@ -1530,9 +1562,21 @@
    if (multicast_interface_ != 0) {
      switch (addr_family_) {
        case AF_INET: {
@@ -103,7 +128,7 @@
          int rv = setsockopt(socket_, IPPROTO_IP, IP_MULTICAST_IF,
                              reinterpret_cast<const char*>(&mreq), sizeof(mreq));
          if (rv)
-@@ -1353,10 +1397,18 @@
+@@ -1596,10 +1640,18 @@
      case IPAddress::kIPv4AddressSize: {
        if (addr_family_ != AF_INET)
          return ERR_ADDRESS_INVALID;

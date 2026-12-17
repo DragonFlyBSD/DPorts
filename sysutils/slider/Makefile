@@ -10,7 +10,8 @@ COMMENT=	HAMMER file system time slider utility
 
 LICENSE=	BSD2CLAUSE   # actually ISC
 
-BUILD_DEPENDS=	adacurses-config:devel/adacurses
+BUILD_DEPENDS=	adacurses-config:devel/adacurses \
+		gprbuild>0:devel/gprbuild
 
 USES=		ada ncurses
 MAKE_ENV=	mode=release
@@ -25,7 +26,7 @@ post-patch:
 	@${REINPLACE_CMD} -e 's|/usr/local/lib/gnat/||' ${WRKSRC}/slider.gpr
 
 do-build:
-	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} gnatmake -P slider
+	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} gprbuild -P slider
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/slider ${STAGEDIR}${PREFIX}/bin

@@ -18,7 +18,7 @@ LIB_DEPENDS=	libasound.so:audio/alsa-lib \
 		libfreetype.so:print/freetype2 \
 		libspecbleach.so:audio/libspecbleach
 
-USES=		cmake pkgconfig
+USES= cmake pkgconfig ninja
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	lucianodato

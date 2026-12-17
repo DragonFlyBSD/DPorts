@@ -143,13 +143,15 @@ _CARGO_RUST_ARCH_riscv64=	riscv64gc
 #  - RUSTC: path of rustc binary (default to lang/rust)
 #  - RUSTDOC: path of rustdoc binary (default to lang/rust)
 #  - RUSTFLAGS: custom flags to pass to all compiler invocations that Cargo performs
+# DragonFly: rustc links with cc -fuse-ld=bfd (binutils 2.34), which rejects
+# the lld-only -Wl,--undefined-version that Uses/qt.mk adds to LDFLAGS.
 CARGO_ENV+= \
 	CARGO_HOME=${WRKDIR}/cargo-home \
 	CARGO_BUILD_JOBS=${MAKE_JOBS_NUMBER} \
 	CARGO_TARGET_DIR=${CARGO_TARGET_DIR} \
 	RUSTC=${RUSTC} \
 	RUSTDOC=${RUSTDOC} \
-	RUSTFLAGS="${RUSTFLAGS} -C linker=${CC} ${LDFLAGS:C/.+/-C link-args=&/}"
+	RUSTFLAGS="${RUSTFLAGS} -C linker=${CC} ${LDFLAGS:N-Wl,--undefined-version:C/.+/-C link-args=&/}"
 
 .  if ${ARCH} != powerpc64le || (${ARCH} == powerpc64le && ${OSVERSION} >= 1600019)
 CARGO_ENV+=	RUST_BACKTRACE=1

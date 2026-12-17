@@ -14,7 +14,7 @@ BUILD_DEPENDS=	help2man:misc/help2man
 LIB_DEPENDS=	libjack.so:audio/jack \
 		librtaudio.so:audio/rtaudio
 
-USES=		cmake compiler:c++17-lang gl localbase:ldflags pkgconfig qt:6
+USES= cmake compiler:c++17-lang gl localbase:ldflags pkgconfig qt:6 gmake
 USE_QT=		base declarative networkauth positioning svg webchannel webengine websockets
 USE_GL=		gl
 

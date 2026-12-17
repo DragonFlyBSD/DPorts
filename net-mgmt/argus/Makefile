@@ -51,4 +51,10 @@ do-install:
 .endfor
 	${CP} ${WRKSRC}/support/Config/argus.conf ${STAGEDIR}${PREFIX}/etc/argus.conf.sample
 
+dfly-patch:
+	${GREP} -rl __FreeBSD__ --include='*.[ch]' ${WRKSRC} | ${XARGS} ${REINPLACE_CMD} -E \
+		-e 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		-e 's/^#([[:space:]]*)ifdef[[:space:]]+__FreeBSD__/#\1if defined(__FreeBSD__) || defined(__DragonFly__)/' \
+		-e 's/[|][|] [(]__FreeBSD__[)]/|| defined(__FreeBSD__) || defined(__DragonFly__)/'
+
 .include <bsd.port.mk>

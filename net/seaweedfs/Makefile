@@ -1,6 +1,6 @@
 PORTNAME=	seaweedfs
 DISTVERSION=	4.45
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	net sysutils
 
 MAINTAINER=	drtr0jan@yandex.ru
@@ -76,5 +76,11 @@ post-install:
 	${INSTALL_DATA} ${WRKDIR}/${cfg}.toml \
 		${STAGEDIR}${ETCDIR}/${cfg}.toml.sample
 .endfor
+
+dfly-patch:
+	${REINPLACE_CMD} -e 's/disk.All = fs.Blocks \* uint64(fs.Bsize)/disk.All = uint64(fs.Blocks) * uint64(fs.Bsize)/' \
+		${WRKSRC}/weed/stats/disk_supported.go
+	${REINPLACE_CMD} -e 's,^//go:build linux || darwin || freebsd ,//go:build linux || darwin || dragonfly || freebsd ,' \
+		${WRKSRC}/weed/util/file_util_non_posix.go
 
 .include <bsd.port.mk>

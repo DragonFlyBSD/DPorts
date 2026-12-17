@@ -15,7 +15,7 @@ LICENSE_FILE_BSD3CLAUSE=	${WRKSRC}/LICENSE.chromium
 LICENSE_FILE_LGPL21=	${WRKSRC}/COPYING.LIB
 LICENSE_FILE_MIT=	${WRKSRC}/LICENSE-MIT
 
-BUILD_DEPENDS=	rust-cbindgen>0:devel/rust-cbindgen
+BUILD_DEPENDS= rust-cbindgen>0:devel/rust-cbindgen ${LOCALBASE}/llvm${LLVM_DEFAULT}/bin/llvm-nm:devel/llvm${LLVM_DEFAULT}
 
 USES=	cargo compiler meson pkgconfig python:build shebangfix
 SHEBANG_FILES=	meson/*.py
@@ -27,7 +27,7 @@ CARGO_INSTALL=	no
 CARGO_TEST=	no
 
 MAKE_ENV=	${CARGO_ENV}
-BINARY_ALIAS=	python3=${PYTHON_CMD}
+BINARY_ALIAS= python3=${PYTHON_CMD} llvm-nm=${LOCALBASE}/llvm${LLVM_DEFAULT}/bin/llvm-nm
 
 # Depends of API version found in x11-toolkits/gtk40
 PORTSCOUT=	limit:^0\.17\.

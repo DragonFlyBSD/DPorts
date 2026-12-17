@@ -82,4 +82,13 @@ UAENET_PCAP_LIB_DEPENDS=	libpcap.so:net/libpcap
 VULKAN_LIB_DEPENDS=	libvulkan.so:graphics/vulkan-loader
 ZSTD_LIB_DEPENDS=	libzstd.so:archivers/zstd
 
+dfly-patch:
+	${GREP} -rlF 'defined(__FreeBSD__)' ${WRKSRC}/src ${WRKSRC}/external/floppybridge | \
+		${XARGS} ${REINPLACE_CMD} -e 's/defined(__FreeBSD__)/(defined(__FreeBSD__) || defined(__DragonFly__))/g'
+	${REINPLACE_CMD} -e 's/CMAKE_SYSTEM_NAME STREQUAL "FreeBSD"/CMAKE_SYSTEM_NAME MATCHES "^(FreeBSD|DragonFly)$$"/g' \
+		${WRKSRC}/CMakeLists.txt ${WRKSRC}/cmake/SourceFiles.cmake ${WRKSRC}/cmake/Dependencies.cmake
+	${REINPLACE_CMD} -e 's/^#ifndef __HAIKU__$$/#if !defined(__HAIKU__) \&\& !defined(__DragonFly__)/' \
+		${WRKSRC}/external/floppybridge/src/SerialIO.cpp
+	${REINPLACE_CMD} -e 's|<cam/scsi/|<bus/cam/scsi/|' ${WRKSRC}/src/osdep/blkdev_ioctl.cpp
+
 .include <bsd.port.mk>

@@ -28,4 +28,8 @@ post-install-EXAMPLES-on:
 	@${MKDIR} ${STAGEDIR}${EXAMPLESDIR}
 	(cd ${WRKSRC}/samples && ${COPYTREE_SHARE} . ${STAGEDIR}${EXAMPLESDIR})
 
+dfly-patch:
+	${REINPLACE_CMD} -e 's/ && !defined(__FreeBSD__)$$/& \&\& !defined(__DragonFly__)/' \
+		${WRKSRC}/src/platform/console/main.cpp
+
 .include <bsd.port.mk>

@@ -25,4 +25,12 @@ VERSION=	current-142-bld183
 post-extract:
 	${CP} ${FILESDIR}/Makefile.def ${WRKSRC}
 
+dfly-patch:
+	${REINPLACE_CMD} -E \
+		-e 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		-e 's/defined[ ]+__FreeBSD__/(defined __FreeBSD__ || defined __DragonFly__)/g' \
+		-e 's/^#([[:space:]]*)ifdef[[:space:]]+__FreeBSD__/#\1if defined(__FreeBSD__) || defined(__DragonFly__)/' \
+		-e 's/^#([[:space:]]*)ifndef[[:space:]]+__FreeBSD__/#\1if !defined(__FreeBSD__) \&\& !defined(__DragonFly__)/' \
+		${WRKSRC}/stdinc.h ${WRKSRC}/sysdefs.h
+
 .include <bsd.port.mk>

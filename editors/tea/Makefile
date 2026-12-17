@@ -9,7 +9,7 @@ WWW=		https://tea.ourproject.org/
 
 LICENSE=	GPLv3
 
-USES=		cmake desktop-file-utils gl localbase:ldflags pkgconfig:build qt:6
+USES= cmake desktop-file-utils gl localbase:ldflags pkgconfig:build qt:6 ninja
 
 OPTIONS_DEFINE=		DOCS
 OPTIONS_GROUP=		SPELL

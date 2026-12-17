@@ -21,3 +21,7 @@ SHA256 (wolfSSL-wolfssl-v5.9.4-stable_GH0.tar.gz) = 7256bfc89b183a75183806c7debf
 SIZE (wolfSSL-wolfssl-v5.9.4-stable_GH0.tar.gz) = 34782887
 SHA256 (xioTechnologies-Fusion-v1.3.3_GH0.tar.gz) = 84fc2a6e04f4e2fe4388f506040b3f63359293902211be562bb767b93962161d
 SIZE (xioTechnologies-Fusion-v1.3.3_GH0.tar.gz) = 451522
+SHA256 (KhronosGroup-glslang-f0bd0257c308_GH0.tar.gz) = c27708fb6e4b9acb47c5db9ac8510c31fa19d10a15fb04c7b5f56f57aa4a60d5
+SIZE (KhronosGroup-glslang-f0bd0257c308_GH0.tar.gz) = 4295482
+SHA256 (zeux-pugixml-c8033ce9d039_GH0.tar.gz) = 98fcba36b95852d6e8ea0607b0ccd60ccd2e224177a2bb51e8852bb029f25b7e
+SIZE (zeux-pugixml-c8033ce9d039_GH0.tar.gz) = 588649

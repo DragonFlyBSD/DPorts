@@ -1,5 +1,6 @@
 PORTNAME=	code-server
 DISTVERSION=	4.138.0
+PORTREVISION=	1
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/joneum/FreeBSD-CodeServer/releases/download/code-server-${DISTVERSION}/:code_server \
 		https://github.com/github/copilot-cli/releases/download/v${COPILOT_CLI_VERSION}/:copilot_cli
@@ -63,5 +64,30 @@ MAKE_ENV+=	NODE_OPTIONS=--max-old-space-size=6144 \
 .include "${.CURDIR}/Makefile.vscode"
 .include "${.CURDIR}/Makefile.build"
 .include "${.CURDIR}/Makefile.install"
+
+.if 1
+BUILD_DEPENDS+=	esbuild:devel/esbuild \
+		tsc:lang/typescript-go
+MAKE_ENV+=	ESBUILD_BINARY_PATH=${LOCALBASE}/bin/esbuild \
+		VSCODE_TARGET=freebsd-x64
+.endif
+
+dfly-patch:
+	${REINPLACE_CMD} -E 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		${WRKSRC}/lib/vscode/node_modules/node-pty/src/unix/pty.cc
+	${RM} -r ${WRKSRC}/lib/vscode/build/node_modules/esbuild
+	${CP} -Rp ${WRKSRC}/lib/vscode/extensions/node_modules/esbuild ${WRKSRC}/lib/vscode/build/node_modules/esbuild
+	# esbuild refuses a binary of another version: give the npm copies devel/esbuild's.
+	v=$$(${MAKE} -C ${PORTSDIR}/devel/esbuild -V DISTVERSION); \
+	for d in $$(${FIND} ${WRKSRC}/lib/vscode -type d -path '*/node_modules/esbuild'); do \
+		o=$$(${SED} -n 's/^  "version": "\(.*\)",$$/\1/p' $$d/package.json); \
+		[ -n "$$o" -a "$$o" != "$$v" ] || continue; \
+		for f in lib/main.js install.js bin/esbuild; do \
+			[ ! -f $$d/$$f ] || ${SED} -i '' "s/$$o/$$v/g" $$d/$$f; \
+		done; \
+	done
+
+pre-build:
+	${CP} ${LOCALBASE}/bin/tsc ${WRKSRC}/lib/vscode/node_modules/@typescript/typescript-freebsd-x64/lib/tsc
 
 .include <bsd.port.mk>

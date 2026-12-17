@@ -45,4 +45,7 @@ do-install-DOCS-on:
 	${INSTALL_DATA} ${WRKSRC}/${i} ${STAGEDIR}${DOCSDIR}
 .endfor
 
+dfly-patch:
+	${REINPLACE_CMD} -e 's/^  echo $$ac_declaration  *>>confdefs\.h$$/  :/' ${WRKSRC}/configure
+
 .include <bsd.port.post.mk>

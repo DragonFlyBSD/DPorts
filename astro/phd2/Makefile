@@ -27,6 +27,7 @@ USE_WX=		3.2+
 USE_XORG=	x11
 
 WX_COMPS=	wx
+CMAKE_ARGS+=	-DOPENSOURCE_ONLY:BOOL=YES
 
 CMAKE_ARGS+=	-DUSE_SYSTEM_GTEST:BOOL=YES \
 		-DUSE_SYSTEM_CFITSIO:BOOL=YES \
@@ -48,4 +49,9 @@ post-install:
 .endfor
 
 USES:= ${USES:Nninja} gmake localbase:ldflags
+dfly-patch:
+	${GREP} -rl --include='*.c' --include='*.cpp' --include='*.h' __FreeBSD__ \
+		${WRKSRC}/cameras ${WRKSRC}/src | ${XARGS} ${REINPLACE_CMD} -E \
+		-e 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g'
+
 .include <bsd.port.mk>

@@ -93,8 +93,9 @@ post-install-SYMUX-on:
 		${STAGEDIR}${PREFIX}/etc/symux.conf.sample
 
 dfly-patch:
-	${REINPLACE_CMD} -e 's@<ufs/ufs/@<vfs/ufs/@g' \
-			 -e 's@<ufs/ffs/@<vfs/ufs/@g' \
+	${REINPLACE_CMD} -e 's@<ufs/ffs/fs.h>@<vfs/ufs/dinode.h>@' \
+			 -e 's@<ufs/ufs/dinode.h>@<vfs/ufs/fs.h>@' \
 		${WRKSRC}/platform/DragonFly/sm_df.c
+	${REINPLACE_CMD} -e 's/ -lmemstat//' ${WRKSRC}/platform/DragonFly/Makefile.inc
 
 .include <bsd.port.post.mk>

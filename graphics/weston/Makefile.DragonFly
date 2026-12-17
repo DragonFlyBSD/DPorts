@@ -1,4 +1,9 @@
 
+# files/ was written while USES=alias defined __FreeBSD__; setbacklight
+# (a Linux backlight test tool) is found once libudev-devd is installed.
 dfly-patch:
 	${REINPLACE_CMD} -e 's@egl >= 7.10@egl@g' \
+		-e 's/enable_setbacklight=yes/enable_setbacklight=no/' \
 		${WRKSRC}/configure
+	${GREP} -rl --include='*.[ch]' __FreeBSD__ ${WRKSRC} | ${XARGS} ${REINPLACE_CMD} -E \
+		-e 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g'

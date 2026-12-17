@@ -39,6 +39,11 @@ LTO_Include_MAINTAINER=	pkubaj@FreeBSD.org
 .  else
 .    if defined(_INCLUDE_USES_CARGO_MK)
    RUSTFLAGS+=	-C lto=no
+.      if "${OPSYS}" == "DragonFly"
+# A release profile with lto still makes cargo build the dependencies
+# as bitcode only, which ld.bfd cannot link.
+   CARGO_ENV+=	CARGO_PROFILE_RELEASE_LTO="false"
+.      endif
 .    endif
 .  endif
 .endif

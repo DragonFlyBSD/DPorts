@@ -33,7 +33,7 @@ PACKAGE_NAME=	@github/copilot-language-server
 
 NODE_HEADERS=	node-v24.21.0-headers
 
-JS_ARCH=	${ARCH:S/amd64/x64/:S/aarch64/arm64/:S/i386/ia32/:S/powerpc64le/ppc64le/:S/powerpc64/ppc64/:C/armv[67]/arm/} # modeled after electron.mk
+JS_ARCH= ${ARCH:S/amd64/x64/:S/x86_64/x64/:S/aarch64/arm64/:S/i386/ia32/:S/powerpc64le/ppc64le/:S/powerpc64/ppc64/:C/armv[67]/arm/}
 PLIST_SUB=	JS_ARCH=${JS_ARCH}
 
 DD=		${DISTDIR}/${DIST_SUBDIR}
@@ -56,7 +56,7 @@ DISTFILES+=	${dep:S/_/-/g}-${dep_${dep}_version}${EXTRACT_SUFX}
 
 .include <bsd.port.pre.mk>
 
-DISTINFO_FILE=	${.CURDIR}/distinfo.${ARCH}
+DISTINFO_FILE= ${.CURDIR}/distinfo.${ARCH:S/x86_64/amd64/}
 
 do-fetch:
 	@if ! [ -f ${DD}/${PORTNAME}-${DISTVERSION}${EXTRACT_SUFX} ] || \
@@ -147,5 +147,13 @@ do-install:
 	@${LN} -s ../lib/node_modules/${PACKAGE_NAME}/dist/language-server.js ${STAGEDIR}${PREFIX}/bin/copilot-language-server
 	# strip binaries
 	@${FIND} ${STAGEDIR}${PREFIX}/lib/node_modules/${PACKAGE_NAME}/dist/compiled -name "*.node" | ${XARGS} ${STRIP_CMD}
+
+dfly-patch:
+	${REINPLACE_CMD} -e 's/ || defined(__FreeBSD__)$$/ || defined(__FreeBSD__) || defined(__DragonFly__)/' \
+		-e 's/^#ifndef __FreeBSD__$$/#if !defined(__FreeBSD__) \&\& !defined(__DragonFly__)/' \
+		${WRKDIR}/kerberos-${dep_kerberos_version}/node_modules/${dep_kerberos_npm_name}/src/kerberos_common.h \
+		${WRKDIR}/kerberos-${dep_kerberos_version}/node_modules/${dep_kerberos_npm_name}/src/unix/kerberos_gss.cc
+	${REINPLACE_CMD} -e 's/^  #if __APPLE__$$/  #if defined(__APPLE__) || defined(__DragonFly__)/' \
+		${WRKDIR}/watcher-${dep_watcher_version}/node_modules/${dep_watcher_npm_name}/src/kqueue/KqueueBackend.cc
 
 .include <bsd.port.post.mk>

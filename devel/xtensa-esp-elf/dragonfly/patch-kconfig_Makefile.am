@@ -1,0 +1,10 @@
+--- kconfig/Makefile.am.orig
++++ kconfig/Makefile.am
+@@ -31,6 +31,7 @@
+ 				  lxdialog/menubox.c lxdialog/textbox.c lxdialog/util.c \
+ 				  lxdialog/yesno.c
+ nodist_mconf_SOURCES = parser.tab.c lexer.lex.c
++mconf_CFLAGS	= $(CURSES_CFLAGS)
+ mconf_LDADD     = $(CURSES_LIBS) $(LIBINTL)
+ 
+ # automake's support for yacc/lex/gperf is too idiosyncratic. It doesn't

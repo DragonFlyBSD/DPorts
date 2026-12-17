@@ -32,4 +32,11 @@ CFLAGS_riscv64=	-mno-relax
 
 CMAKE_ARGS+=	-DLLVM_DIR=${LOCALBASE}/llvm${LLVM_VER}/lib/cmake/llvm/
 
+.if 1
+USE_GCC_VERSION=	14
+LIB_DEPENDS+=		libc++.so.1:devel/libcxx${LLVM_VER}
+CXXFLAGS+=		-nostdinc++ -nostdlib++ -isystem ${LOCALBASE}/llvm${LLVM_VER}/include/c++/v1
+LDFLAGS+=		-L${LOCALBASE}/llvm${LLVM_VER}/lib -Wl,-rpath=${LOCALBASE}/llvm${LLVM_VER}/lib -lc++ -lc++abi -lm
+.endif
+
 .include <bsd.port.mk>

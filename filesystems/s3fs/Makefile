@@ -31,4 +31,8 @@ post-patch:
 	@${REINPLACE_CMD} -e '/DEPS_LIBS/s/$$/ -lcrypto/' \
 		${WRKSRC}/src/Makefile.am
 
+dfly-patch:
+	${REINPLACE_CMD} -E -e 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		${WRKSRC}/test/mknod_test.cc
+
 .include <bsd.port.mk>

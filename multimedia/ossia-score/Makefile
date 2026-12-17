@@ -20,39 +20,24 @@ BUILD_DEPENDS=	rapidfuzz-cpp>0:devel/rapidfuzz-cpp \
 		rapidjson>0:devel/rapidjson \
 		vulkan-headers>0:graphics/vulkan-headers
 #BUILD_DEPENDS+=	concurrentqueue>0:devel/concurrentqueue # broken, see https://github.com/ossia/score/issues/1720
-LIB_DEPENDS=	libasound.so:audio/alsa-lib \
-		libavcodec.so:multimedia/ffmpeg \
-		libboost_thread.so:devel/boost-libs \
-		libfaust.so:audio/faust \
-		libfftw3.so:math/fftw3 \
-		libfmt.so:devel/libfmt \
-		libjack.so:audio/jack \
-		libhdf5.so:science/hdf5 \
-		liblilv-0.so:audio/lilv \
-		libportaudio.so:audio/portaudio \
-		libre2.so:devel/re2 \
-		libsamplerate.so:audio/libsamplerate \
-		libsnappy.so:archivers/snappy \
-		libsndfile.so:audio/libsndfile \
-		libspdlog.so:devel/spdlog \
-		libsuil-0.so:audio/suil \
-		libxkbcommon.so:x11/libxkbcommon \
-		libzstd.so:archivers/zstd
+LIB_DEPENDS= libasound.so:audio/alsa-lib libavcodec.so:multimedia/ffmpeg libboost_thread.so:devel/boost-libs libfftw3.so:math/fftw3 libfmt.so:devel/libfmt libjack.so:audio/jack libhdf5.so:science/hdf5 liblilv-0.so:audio/lilv libportaudio.so:audio/portaudio libre2.so:devel/re2 libsamplerate.so:audio/libsamplerate libsnappy.so:archivers/snappy libsndfile.so:audio/libsndfile libspdlog.so:devel/spdlog libsuil-0.so:audio/suil libxkbcommon.so:x11/libxkbcommon libzstd.so:archivers/zstd
 
-USES=		cmake gl localbase:ldflags llvm:19 pkgconfig qt:6 sdl tar:xz
+USES= cmake gl localbase:ldflags pkgconfig qt:6 sdl tar:xz
 USE_GL=		gl opengl
 USE_QT=		base declarative networkauth quick3d scxml serialport shadertools svg websockets webview
 USE_SDL=	sdl2
 
 CMAKE_ON=	SCORE_USE_SYSTEM_LIBRARIES \
 		BUILD_SHARED_LIBS
-CMAKE_ARGS=	-DSCORE_DISABLED_PLUGINS="score-plugin-pd;score-plugin-vst3" \
-		-DCMAKE_CXX_FLAGS="-fexperimental-library" \
+CMAKE_ARGS=	-DSCORE_DISABLED_PLUGINS="score-plugin-pd;score-plugin-vst3;score-plugin-faust;score-addon-jk" \
+		-DCMAKE_CXX_FLAGS="${CXXFLAGS}" \
 		-DCMAKE_UNITY_BUILD=1
 #CMAKE_ARGS+=	-DCMAKE_MODULE_PATH=${LLVM_PREFIX}/lib/cmake/clang # JIT plugin fails to build, see https://github.com/ossia/score/issues/1721
 
-CXXFLAGS+=	-fexperimental-library # to fix libossia/src/ossia/detail/jthread.hpp:10:8: error: Rebuild with -fexperimental-library, clang 18 ships headers which are incompatible with this file but hides half of them behind that flag
+CXXFLAGS+=	 # to fix libossia/src/ossia/detail/jthread.hpp:10:8: error: Rebuild with -fexperimental-library, clang 18 ships headers which are incompatible with this file but hides half of them behind that flag
 
+CMAKE_ON+= LIBREMIDI_NO_PIPEWIRE
+USE_GCC_VERSION= 15
 .include <bsd.port.pre.mk>
 
 #.if ${ARCH} == "x86_64" || ${ARCH} == "i386"
@@ -74,5 +59,9 @@ post-install: # workaaround for https://github.com/ossia/score/issues/1977: ossi
 		${STAGEDIR}${LOCALBASE}/include \
 		${STAGEDIR}${LOCALBASE}/lib \
 		${STAGEDIR}${LOCALBASE}/share
+
+.if 1
+LDFLAGS+=	-latomic
+.endif
 
 .include <bsd.port.post.mk>

@@ -1,7 +1,7 @@
 PORTNAME=	bareos
 DISTVERSIONPREFIX=	Release/
 DISTVERSION=	23.1.7
-PORTREVISION?=	0
+PORTREVISION?=	1
 CATEGORIES?=	sysutils
 PKGNAMEPREFIX?=	#
 PKGNAMESUFFIX?=	23-server
@@ -224,5 +224,9 @@ post-install:
 .else
 .include "${MASTERDIR}/Makefile.common"
 .endif # 23-client and 23-server are defined
+
+dfly-patch:
+	${REINPLACE_CMD} -e 's/^  bareossd PRIVATE bareos Threads::Threads fmt::fmt-header-only$$/& $${JANSSON_LIBRARIES}/' \
+		${WRKSRC}/core/src/stored/CMakeLists.txt
 
 .include <bsd.port.mk>

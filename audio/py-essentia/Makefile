@@ -24,7 +24,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR} \
 
 MASTER_SITES=	https://raw.githubusercontent.com/MTG/essentia/d02b6c752046802a711530e2bcd5feafca42247d/
 DISTFILES=	waf
-EXTRACT_ONLY=	${GH_ACCOUNT}-${PORTNAME}*.gz
+EXTRACT_ONLY= ${DISTFILES:Nwaf:C/:.*//}
 
 USES=		eigen:3 pkgconfig python
 USE_PYTHON=	pytest

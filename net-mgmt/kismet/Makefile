@@ -89,6 +89,10 @@ post-install:
 	${MV} ${STAGEDIR}${PREFIX}/etc/kismet_drone.conf \
 		${STAGEDIR}${PREFIX}/etc/kismet_drone.conf.sample
 
+.if ${OPSYS} == DragonFly
+EXTRA_PATCHES+=	${FILESDIR}/extra-patch-restricted-plugin-ptw_aircrack-crypto.cc
+.endif
+
 dfly-patch:
 	${REINPLACE_CMD} -e 's/freebsd\*/freebsd*|dragonfly*/g' \
 		${WRKSRC}/configure

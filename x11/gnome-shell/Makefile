@@ -1,5 +1,6 @@
 PORTNAME=	gnome-shell
 PORTVERSION=	47.10
+PORTREVISION= 2
 CATEGORIES=	x11 gnome
 MASTER_SITES=	GNOME
 DIST_SUBDIR=	gnome
@@ -60,7 +61,6 @@ GLIB_SCHEMAS=	00_org.gnome.shell.gschema.override \
 		org.gnome.shell.gschema.xml \
 		org.gnome.Extensions.gschema.xml
 
-PORTREVISION= 1
 post-extract:
 	@${CP} ${FILESDIR}/*.xml ${WRKSRC}/data/dbus-interfaces
 

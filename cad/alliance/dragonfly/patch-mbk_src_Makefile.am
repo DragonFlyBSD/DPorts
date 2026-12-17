@@ -1,0 +1,11 @@
+--- mbk/src/Makefile.am.orig
++++ mbk/src/Makefile.am
+@@ -40,7 +40,7 @@
+ libMph_la_LIBADD  = libMut.la
+ libMpu_la_LIBADD  = libMut.la libMph.la
+ libMlo_la_LIBADD  = libMut.la libRcn.la
+-libMlu_la_LIBADD  = libMut.la libMlo.la
++libMlu_la_LIBADD  = libMut.la libRcn.la libMlo.la
+ libMut_la_LIBADD  =
+ libRcn_la_LIBADD  = libMut.la
+ 

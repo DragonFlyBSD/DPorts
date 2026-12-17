@@ -15,7 +15,7 @@ LICENSE_NAME_UNICODE=	Unicode Terms of Use
 LICENSE_TEXT_UNICODE=	See https://spdx.org/licenses/Unicode-TOU.html
 LICENSE_PERMS_UNICODE=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
-USES=		cargo
+USES= cargo:extra
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	achristmascarl
@@ -28,5 +28,12 @@ OPTIONS_DEFINE=	DOCS
 post-install-DOCS-on:
 	${MKDIR} ${STAGEDIR}${DOCSDIR}
 	${INSTALL_DATA} ${WRKSRC}/README.md ${STAGEDIR}${DOCSDIR}
+
+dfly-patch:
+	@cd ${CARGO_VENDOR_DIR}/libduckdb-sys-[0-9]* && \
+		${TAR} -xzf duckdb.tar.gz && \
+		${SED} -i '' -e 's/defined(__APPLE__) || defined(__FreeBSD__)$$/& || defined(__DragonFly__)/' \
+			duckdb/src/include/duckdb/common/platform.hpp && \
+		${TAR} -czf duckdb.tar.gz duckdb && ${RM} -r duckdb
 
 .include <bsd.port.mk>

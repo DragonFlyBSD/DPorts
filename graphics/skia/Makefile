@@ -41,8 +41,7 @@ GN_ARGS=	is_official_build=true \
 			"-I${LOCALBASE}/include/freetype2"] \
 		extra_ldflags=["-L${LOCALBASE}/lib"]
 
-BINARY_ALIAS=	python3=${PYTHON_CMD} \
-		ar=llvm-ar
+BINARY_ALIAS= python3=${PYTHON_CMD}
 
 BUILD_WRKSRC=	${WRKSRC}/out
 

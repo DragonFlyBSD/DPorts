@@ -29,6 +29,7 @@ PLIST_FILES=	etc/rc.d/bone_netgraph \
 		share/man/man8/ngportal.8.gz \
 		share/man/man8/ngpcap.8.gz
 
+IGNORE= FreeBSD specific: tools for the bone kmods
 post-patch:
 	${REINPLACE_CMD} 's|/usr/local|${LOCALBASE}|g' ${WRKSRC}/rc.d/bone_netgraph
 

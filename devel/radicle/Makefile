@@ -63,4 +63,5 @@ post-install-DOCS-on:
 	${INSTALL_MAN} ${WRKSRC}/${MANPAGE:S/.gz//} ${STAGEDIR}${PREFIX}/share/man/man1
 .endfor
 
+USES:= ${USES:S/cargo/cargo:extra/}
 .include <bsd.port.mk>

@@ -31,4 +31,5 @@ CMAKE_OFF=	DUNE_ENABLE_PYTHONBINDINGS
 
 PLIST_SUB+=	DUNE_METAGRID_CMAKE_HASH=b490fd31d39bb9996fd1c7d6d90d01ee
 
+CMAKE_ARGS= -DMPI_C_COMPILER="${LOCALBASE}/mpi/openmpi/bin/mpicc" -DMPI_CXX_COMPILER="${LOCALBASE}/mpi/openmpi/bin/mpicxx" -DMPI_Fortran_COMPILER="${LOCALBASE}/mpi/openmpi/bin/mpifort"
 .include <bsd.port.mk>

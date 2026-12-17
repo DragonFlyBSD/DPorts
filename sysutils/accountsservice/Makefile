@@ -1,6 +1,6 @@
 PORTNAME=	accountsservice
 DISTVERSION=	26.13.3
-PORTREVISION= 2
+PORTREVISION= 3
 CATEGORIES=	sysutils devel
 
 MAINTAINER=	desktop@FreeBSD.org

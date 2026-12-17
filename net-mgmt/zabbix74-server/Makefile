@@ -259,4 +259,7 @@ post-install:
 .include <bsd.port.pre.mk>
 .endif
 
+dfly-patch:
+	${REINPLACE_CMD} -e 's/^freebsd\*)$$/freebsd*|dragonfly*)/' ${WRKSRC}/configure
+
 .include <bsd.port.post.mk>

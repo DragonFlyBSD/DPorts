@@ -20,4 +20,5 @@ GH_PROJECT=	nmdaemon
 
 CONFIGURE_ENV=	VERSION=${DISTVERSION}
 
+IGNORE= FreeBSD specific: needs base lib80211
 .include <bsd.port.mk>

@@ -11,12 +11,11 @@ MAINTAINER=	mce@FreeBSD.org
 COMMENT=	Japanized Vim-3.0
 WWW=		https://ftp.st.ryukoku.ac.jp/pub/editor/jvim/jvim3/vim.html
 
-USES=		localbase
+USES= localbase ncurses
 
 MAKEFILE=	makjunix.mak
 
 CPPFLAGS+=	-DBSD_UNIX -DUSE_LOCALE
-LIBS+=		-ltermlib
 
 EXTRA_PATCHES=	${WRKDIR}/${PORTNAME}.diff
 
@@ -42,6 +41,7 @@ X11_USE=	XORG=x11,xorgproto
 X11_CPPFLAGS=	-DUSE_X11
 X11_LIBS=	-lX11
 
+LIBS= -ltinfo
 post-build:
 	${ECHO_CMD} "${JVIM3RC}" > ${WRKSRC}/jvim3rc.dist
 
@@ -54,5 +54,11 @@ post-install-DOCS-on:
 	@${MKDIR} ${STAGEDIR}${DOCSDIR}
 	cd ${WRKSRC}/doc.j && ${INSTALL_DATA} \
 		${PORTDOCS:S,tutor.j,tutor/tutor.j,} ${STAGEDIR}${DOCSDIR}
+
+dfly-patch:
+	${GREP} -rl --include='*.[ch]' __FreeBSD__ ${WRKSRC}/src | ${XARGS} ${REINPLACE_CMD} -E \
+		-e 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		-e 's/^#([[:space:]]*)ifdef[[:space:]]+__FreeBSD__/#\1if defined(__FreeBSD__) || defined(__DragonFly__)/'
+	${GREP} -rl '<sys/dir.h>' ${WRKSRC}/src | ${XARGS} ${REINPLACE_CMD} -e 's|<sys/dir.h>|<dirent.h>|'
 
 .include <bsd.port.mk>

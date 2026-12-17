@@ -1,7 +1,7 @@
 PORTNAME=	prototool
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.10.0
-PORTREVISION=	47
+PORTREVISION=	48
 CATEGORIES=	devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -48,6 +48,7 @@ PLIST_FILES=	bin/${PORTNAME} \
 		etc/bash_completion.d/prototool \
 		etc/zsh/site-functions/_prototool
 
+DFLY_UNMAINTAINED= yes
 post-build:
 	cd ${WRKSRC} && \
 		${SETENV} ${MAKE_ENV} ${GO_ENV} ${GO_CMD} run ${GO_BUILDFLAGS} ./internal/cmd/gen-prototool-bash-completion/main.go > prototool-bash-completion && \

@@ -35,4 +35,7 @@ post-install:
 	@${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/rdist
 	@${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/rdistd
 
+dfly-patch:
+	${GREP} -rl --include='*.[ch]' '<malloc.h>' ${WRKSRC} | ${XARGS} ${REINPLACE_CMD} -e 's|<malloc.h>|<stdlib.h>|'
+
 .include <bsd.port.post.mk>

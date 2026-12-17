@@ -13,15 +13,7 @@ LICENSE_COMB=	multi
 LICENSE_FILE_ISCL=	${WRKSRC_cubeb}/LICENSE
 LICENSE_FILE_ZLIB=	${WRKSRC_asmjit}/LICENSE.md
 
-BUILD_DEPENDS=	glslang>0:graphics/glslang
-LIB_DEPENDS=	libzstd.so:archivers/zstd \
-		librtmidi.so:audio/rtmidi \
-		libhidapi.so:comms/hidapi \
-		libcurl.so:ftp/curl \
-		libpng.so:graphics/png \
-		libavcodec.so:multimedia/ffmpeg \
-		libminiupnpc.so:net/miniupnpc \
-		libpugixml.so:textproc/pugixml
+LIB_DEPENDS= libzstd.so:archivers/zstd librtmidi.so:audio/rtmidi libhidapi.so:comms/hidapi libcurl.so:ftp/curl libpng.so:graphics/png libavcodec.so:multimedia/ffmpeg libminiupnpc.so:net/miniupnpc
 
 ONLY_FOR_ARCHS=	aarch64 amd64
 ONLY_FOR_ARCHS_REASON=	requires int128 and SSE2
@@ -47,7 +39,7 @@ USE_XORG=	x11
 CMAKE_ON=	CMAKE_SKIP_RPATH
 CMAKE_ON+=	${GLSLANG FFMPEG HIDAPI LIBPNG LIBUSB MINIUPNPC PUGIXML RTMIDI XXHASH ZSTD:L:S/^/USE_SYSTEM_/}
 CMAKE_ON+=	BUNDLE_SPEEX # only used by cubeb tests
-CMAKE_OFF=	USE_NATIVE_INSTRUCTIONS USE_PRECOMPILED_HEADERS
+CMAKE_OFF= USE_NATIVE_INSTRUCTIONS USE_PRECOMPILED_HEADERS USE_SYSTEM_GLSLANG USE_SYSTEM_PUGIXML
 CMAKE_ARGS+=	-DLLVM_DIR:PATH="${LOCALBASE}/${LIB_DEPENDS:M*llvm*:T}/lib/cmake/llvm"
 LDFLAGS+=	-Wl,--as-needed # GLU
 
@@ -96,7 +88,9 @@ VULKAN_BUILD_DEPENDS=	${LOCALBASE}/include/vulkan/vulkan.h:graphics/vulkan-heade
 VULKAN_LIB_DEPENDS=	libvulkan.so:graphics/vulkan-loader
 VULKAN_CMAKE_BOOL=	USE_VULKAN
 
-USE_CLANG_FALLBACK= default
+BROKEN= llvm is built with libc++, Qt6 and abseil with libstdc++
+GH_TUPLE+= KhronosGroup:glslang:f0bd0257c308:glslang/3rdparty/glslang/glslang
+GH_TUPLE+= zeux:pugixml:c8033ce9d039:pugixml/3rdparty/pugixml
 post-patch:
 	@${REINPLACE_CMD} -e '/GIT_BRANCH/s/local_build/master/' \
 		 -e '/GIT_FULL_BRANCH/s/local_build/${GH_ACCOUNT}\/${GH_PROJECT}\/master/' \
@@ -108,5 +102,16 @@ post-install:
 	${ELFCTL} -e +wxneeded ${STAGEDIR}${PREFIX}/bin/${PORTNAME}
 .endif
 
-CXXFLAGS:= ${CXXFLAGS:N*macro-redefined}
+.if 1
+LDFLAGS+=	-fuse-ld=lld
+.endif
+
+dfly-patch:
+	${REINPLACE_CMD} -e 's/^#if !defined(__FreeBSD__) \&\& !defined(__NetBSD__)$$/& \&\& !defined(__DragonFly__)/' \
+		${WRKSRC}/3rdparty/cubeb/cubeb/src/cubeb_jack.cpp
+	${REINPLACE_CMD} -E 's/^([[:space:]]*#elif defined\(__FreeBSD__\))$$/\1 || defined(__DragonFly__)/' \
+		${WRKSRC}/rpcs3/util/atomic.cpp ${WRKSRC}/Utilities/Thread.cpp
+	${REINPLACE_CMD} -e 's/^#if defined(__FreeBSD__) || defined(__APPLE__)$$/#if defined(__FreeBSD__) || defined(__DragonFly__) || defined(__APPLE__)/' \
+		${WRKSRC}/rpcs3/Emu/NP/np_handler.cpp
+
 .include <bsd.port.mk>

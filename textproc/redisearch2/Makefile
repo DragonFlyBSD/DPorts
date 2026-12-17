@@ -43,6 +43,7 @@ CFLAGS+=	-DCLOCK_MONOTONIC_RAW=CLOCK_MONOTONIC -fPIC
 CXXFLAGS+=	-Wno-vla-cxx-extension -fPIC -I${LOCALBASE}/include/cpu_features
 LDFLAGS+=      -lcpu_features
 
+CMAKE_OFF= CXX_AVX512F CXX_AVX512VL CXX_AVX512BF16 CXX_AVX512BW CXX_AVX512VBMI2 CXX_AVX512FP16
 post-patch:
 	${ECHO_CMD} "find_package(CpuFeatures REQUIRED)" > ${WRKSRC}/deps/VectorSimilarity/cmake/cpu_features.cmake
 
@@ -50,5 +51,9 @@ do-install:
 	${INSTALL} -m 0755 ${INSTALL_WRKSRC}/redisearch.so \
 		${STAGEDIR}${PREFIX}/lib/${PORTNAME}${PKGNAMESUFFIX}.so
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/${PORTNAME}${PKGNAMESUFFIX}.so
+
+dfly-patch:
+	${GREP} -rl __FreeBSD__ ${WRKSRC}/src ${WRKSRC}/deps/thpool | ${XARGS} ${REINPLACE_CMD} -E \
+		-e 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g'
 
 .include <bsd.port.mk>

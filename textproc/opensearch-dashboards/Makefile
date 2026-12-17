@@ -33,7 +33,7 @@ _DEVDIR=	${WRKDIR}/.devdir
 
 .include <bsd.port.pre.mk>
 
-OPENSEARCH_ARCH=	${ARCH:S|aarch64|arm64|:S|amd64|x64|}
+OPENSEARCH_ARCH= ${ARCH:S|aarch64|arm64|:S|amd64|x64|:S|x86_64|x64|}
 
 post-patch:
 	${RM} ${WRKSRC}/bin/*.orig ${WRKSRC}/bin/*.bak

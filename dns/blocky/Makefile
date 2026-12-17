@@ -1,6 +1,6 @@
 PORTNAME=	blocky
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.37.0
+DISTVERSION=	0.38.0
 CATEGORIES=	dns
 
 MAINTAINER=	daniel.engberg.lists@pyret.net
@@ -16,6 +16,7 @@ USE_RC_SUBR=	blocky
 
 GO_MODULE=	github.com/0xERR0R/blocky
 GO_TARGET=	main.go:${PREFIX}/sbin/${PORTNAME}
+CGO_ENABLED=	0
 GO_LDFLAGS=	-X github.com/0xERR0R/blocky/util.Version=${DISTVERSION} \
 		-X github.com/0xERR0R/blocky/util.BuildTime=${HOSTARCH}-portbld-${OPSYS:tl}-${OSREL:R} \
 		-X github.com/0xERR0R/blocky/util.Architecture=${ARCH}

@@ -36,7 +36,7 @@
 +# Initial backport of https://hg.python.org/cpython/rev/50f1922bc1d5
 +
 +        if any(sys.platform.startswith(prefix)
-+               for prefix in ("linux", "freebsd", "gnukfreebsd")):
++               for prefix in ("linux", "freebsd", "dragonfly", "gnukfreebsd")):
              exts.append( Extension('ossaudiodev', ['ossaudiodev.c']) )
          else:
              missing.append('ossaudiodev')

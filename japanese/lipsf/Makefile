@@ -22,13 +22,10 @@ post-install:
 	@${MKDIR} ${STAGEDIR}${DOCSDIR}
 	${INSTALL_DATA} ${PORTDOCS:S|^|${WRKSRC}/|} ${STAGEDIR}${DOCSDIR}
 
-.include <bsd.port.options.mk>
 dfly-patch:
-.if ${DFLYVERSION} > 400501
-	${REINPLACE_CMD} -e 's@LDFLAGS[[:space:]]=@LDFLAGS +=@g'	\
-		${WRKSRC}/Makefile.in
-	${REINPLACE_CMD} -e 's@-lcurses@-lncurses@g'	\
+	${REINPLACE_CMD} -E \
+		-e 's/^#if([[:space:]]+)defined \(__FreeBSD__\) && !defined \(OSTYPE\)/#if\1(defined (__FreeBSD__) || defined (__DragonFly__)) \&\& !defined (OSTYPE)/' \
+		-e 's/^# if([[:space:]]+)__FreeBSD__ < 3/# if\1defined (__FreeBSD__) \&\& __FreeBSD__ < 3/' \
 		${WRKSRC}/machine.h
-.endif
 
 .include <bsd.port.mk>

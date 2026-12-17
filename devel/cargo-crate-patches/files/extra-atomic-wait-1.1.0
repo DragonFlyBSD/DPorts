@@ -1,0 +1,53 @@
+--- cargo-crates/atomic-wait-1.1.0/Cargo.toml.orig
++++ cargo-crates/atomic-wait-1.1.0/Cargo.toml
+@@ -27,7 +27,7 @@
+ license = "BSD-2-Clause"
+ repository = "https://github.com/m-ou-se/atomic-wait"
+ 
+-[target."cfg(any(target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"))".dependencies.libc]
++[target."cfg(any(target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"dragonfly\"))".dependencies.libc]
+ version = "0.2"
+ 
+ [target."cfg(windows)".dependencies.windows-sys]
+--- cargo-crates/atomic-wait-1.1.0/src/lib.rs.orig
++++ cargo-crates/atomic-wait-1.1.0/src/lib.rs
+@@ -19,6 +19,10 @@
+ #[path = "freebsd.rs"]
+ mod platform;
+ 
++#[cfg(target_os = "dragonfly")]
++#[path = "dragonfly.rs"]
++mod platform;
++
+ /// If the value is `value`, wait until woken up.
+ ///
+ /// This function might also return spuriously,
+--- cargo-crates/atomic-wait-1.1.0/src/dragonfly.rs.orig
++++ cargo-crates/atomic-wait-1.1.0/src/dragonfly.rs
+@@ -0,0 +1,26 @@
++use core::sync::atomic::AtomicU32;
++
++// umtx_sleep(2)/umtx_wakeup(2), as Rust's std futex code does on DragonFly;
++// a timeout of 0 sleeps until woken.
++
++#[inline]
++pub fn wait(a: &AtomicU32, expected: u32) {
++    let ptr: *const AtomicU32 = a;
++    unsafe {
++        libc::umtx_sleep(ptr as *const libc::c_int, expected as libc::c_int, 0);
++    };
++}
++
++#[inline]
++pub fn wake_one(ptr: *const AtomicU32) {
++    unsafe {
++        libc::umtx_wakeup(ptr as *const libc::c_int, 1);
++    };
++}
++
++#[inline]
++pub fn wake_all(ptr: *const AtomicU32) {
++    unsafe {
++        libc::umtx_wakeup(ptr as *const libc::c_int, i32::MAX);
++    };
++}

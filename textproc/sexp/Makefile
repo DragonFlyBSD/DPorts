@@ -125,4 +125,11 @@ do-install-DOCS-on:
 		${WRKSRC}/doc/query_semantics.md \
 		${STAGEDIR}${DOCSDIR}
 
+dfly-patch:
+	${REINPLACE_CMD} -e 's/defined(__FreeBSD__) || defined(__NetBSD__)/defined(__FreeBSD__) || defined(__DragonFly__) || defined(__NetBSD__)/' \
+		-e 's/defined(__APPLE__) || defined(__OpenBSD__) || defined(__NetBSD__)$$/& || defined(__DragonFly__)/' \
+		${WRKSRC}/vendor/core_unix-0.16.0/core_unix/src/core_unix_stubs.c \
+		${WRKSRC}/vendor/core_unix-0.16.0/iobuf_unix/src/iobuf_stubs.c \
+		${WRKSRC}/vendor/core_unix-0.16.0/bigstring_unix/src/bigstring_unix_stubs.c
+
 .include <bsd.port.mk>

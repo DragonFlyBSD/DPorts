@@ -1,7 +1,7 @@
 PORTNAME=	tgpt
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.15.0
-PORTREVISION=	3
+DISTVERSION=	2.17.0
+PORTREVISION=	1
 CATEGORIES=	www
 
 MAINTAINER=	nxjoseph@FreeBSD.org
@@ -11,7 +11,7 @@ WWW=		https://github.com/aandrew-me/tgpt
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules
+USES=		go:1.27+,modules
 GO_MODULE=	github.com/aandrew-me/tgpt/v2
 
 DFLY_UNMAINTAINED= yes

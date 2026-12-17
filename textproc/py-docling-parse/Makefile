@@ -34,4 +34,8 @@ USE_PYTHON=	autoplist concurrent pep517
 
 MAKE_ENV=	USE_SYSTEM_DEPS=ON
 
+dfly-patch:
+	${REINPLACE_CMD} -e 's/^elseif(CMAKE_SYSTEM_NAME STREQUAL "FreeBSD")/elseif(CMAKE_SYSTEM_NAME MATCHES "FreeBSD|DragonFly")/' \
+		${WRKSRC}/cmake/os_opts.cmake
+
 .include <bsd.port.mk>

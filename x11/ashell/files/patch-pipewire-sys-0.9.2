@@ -48,10 +48,10 @@ See Also:
  
 +// See comment in build.rs
 +// Adds compatibility for patched pipewire in FreeBSD
-+#[cfg(target_os = "freebsd")]
++#[cfg(any(target_os = "freebsd", target_os = "dragonfly"))]
 +pub use bindings::pipewire_init as pw_init;
 +
-+#[cfg(target_os = "freebsd")]
++#[cfg(any(target_os = "freebsd", target_os = "dragonfly"))]
 +pub use bindings::pipewire_deinit as pw_deinit;
 +
  #[cfg(test)]

@@ -1,6 +1,6 @@
 PORTNAME=	re
 DISTVERSIONPREFIX=	v
-DISTVERSION=	4.13.0
+DISTVERSION=	4.14.0
 CATEGORIES=	audio devel
 
 MAINTAINER=	zarychtam@plan-b.pwste.edu.pl
@@ -17,5 +17,4 @@ USE_LDCONFIG=	yes
 
 CMAKE_TESTING_TARGET=	retest
 
-PORTREVISION= 1
 .include <bsd.port.mk>

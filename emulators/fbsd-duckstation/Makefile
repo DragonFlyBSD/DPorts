@@ -71,4 +71,17 @@ do-install:
 EXTRA_PATCHES+=	${PATCHDIR}/extra-patch-disable-consteval.txt
 .endif
 
+dfly-patch:
+	${GREP} -rl --include='*.[ch]' --include='*.cpp' __FreeBSD__ ${WRKSRC}/src ${WRKSRC}/dep/cubeb/src | ${XARGS} ${REINPLACE_CMD} -E \
+		-e 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		-e 's/^#([[:space:]]*)ifdef[[:space:]]+__FreeBSD__/#\1if defined(__FreeBSD__) || defined(__DragonFly__)/'
+	${GREP} -rl --include='*.[ch]' --include='*.cpp' '<malloc.h>' ${WRKSRC}/src ${WRKSRC}/dep/reshadefx | \
+		${XARGS} ${REINPLACE_CMD} -e 's|<malloc.h>|<stdlib.h>|'
+	${REINPLACE_CMD} -e 's/MATCHES "(Linux|FreeBSD/MATCHES "(Linux|FreeBSD|DragonFly/' \
+		${WRKSRC}/src/util/CMakeLists.txt ${WRKSRC}/dep/discord-rpc/CMakeLists.txt
+	${REINPLACE_CMD} -e 's/{{\.source_type = InputSourceType::SDL, \.source_index = static_cast<u32>(it->player_id)}},/[\&] { InputBindingKey k{}; k.source_type = InputSourceType::SDL; k.source_index = static_cast<u32>(it->player_id); return k; }(),/' \
+		${WRKSRC}/src/util/sdl_input_source.cpp
+	${REINPLACE_CMD} -e 's/^#if defined(__APPLE__) || defined(__ANDROID__) || defined(IOAPI_NO_64)$$/& || defined(__DragonFly__)/' \
+		${WRKSRC}/dep/minizip/src/ioapi.c
+
 .include <bsd.port.post.mk>

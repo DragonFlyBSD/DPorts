@@ -1,5 +1,5 @@
-TIMESTAMP = 1795153947
-SHA256 (go/net_gitlab-agent/gitlab-agent-v19.6.1/go.mod) = b53ecd39f55e95a21097bc4066717264bdc8576c236fac2f9731adcf57d79bb6
-SIZE (go/net_gitlab-agent/gitlab-agent-v19.6.1/go.mod) = 11967
-SHA256 (go/net_gitlab-agent/gitlab-agent-v19.6.1/gitlab-agent-v19.6.1.tar.bz2) = fd901352fee643f45b229e1dc56a77f0869e717b32b8d0d21920198e0a83b969
-SIZE (go/net_gitlab-agent/gitlab-agent-v19.6.1/gitlab-agent-v19.6.1.tar.bz2) = 2722468
+TIMESTAMP = 1796978895
+SHA256 (go/net_gitlab-agent/gitlab-agent-v19.6.3/go.mod) = b53ecd39f55e95a21097bc4066717264bdc8576c236fac2f9731adcf57d79bb6
+SIZE (go/net_gitlab-agent/gitlab-agent-v19.6.3/go.mod) = 11967
+SHA256 (go/net_gitlab-agent/gitlab-agent-v19.6.3/gitlab-agent-v19.6.3.tar.bz2) = 5dc83d7b091ac91ad8a5318c2f5bd16514f4141a5af4a8cb9a616bd1f54090a3
+SIZE (go/net_gitlab-agent/gitlab-agent-v19.6.3/gitlab-agent-v19.6.3.tar.bz2) = 2743744

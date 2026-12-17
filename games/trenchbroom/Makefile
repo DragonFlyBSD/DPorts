@@ -60,5 +60,7 @@ do-install-DOCS-on:
 dfly-patch:
 	${REINPLACE_CMD} -e 's@\(Linux|FreeBSD\)@\1|DragonFly@g'	\
 		${WRKSRC}/cmake/TrenchBroomApp.cmake
+	${GREP} -rl --include='*.cpp' --include='*.h' __FreeBSD__ ${WRKSRC}/common/src | \
+		${XARGS} ${REINPLACE_CMD} -e 's/defined __FreeBSD__/defined __FreeBSD__ || defined __DragonFly__/g'
 
 .include <bsd.port.mk>

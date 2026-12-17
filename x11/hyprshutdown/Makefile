@@ -18,6 +18,7 @@ LIB_DEPENDS=	libhyprutils.so:devel/hyprutils \
 		libhyprtoolkit.so:x11-toolkits/hyprtoolkit
 
 USES=		cmake compiler pkgconfig xorg
+USE_GCC_VERSION=	14
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	hyprwm

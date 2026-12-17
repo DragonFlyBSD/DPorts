@@ -1,7 +1,7 @@
 PORTNAME?=	victoria-metrics
 PORTVERSION=	1.133.0		# don't forget to update BUILDINFO_TAG
 DISTVERSIONPREFIX=	v
-PORTREVISION?=	14
+PORTREVISION?=	15
 CATEGORIES=	net-mgmt
 
 MAINTAINER=	danfe@FreeBSD.org
@@ -52,6 +52,8 @@ do-install-DOCS-on:
 dfly-patch:
 	${CP} ${WRKSRC}/lib/filestream/filestream_openbsd.go \
 		${WRKSRC}/lib/filestream/filestream_dragonfly.go
+	${REINPLACE_CMD} -e 's@^//go:build darwin || freebsd || netbsd || openbsd$$@& || dragonfly@' \
+		${WRKSRC}/app/vmctl/terminal/unix_bsd.go
 	${CP} ${WRKSRC}/lib/fs/fadvise_openbsd.go ${WRKSRC}/lib/fs/fadvise_dragonfly.go
 	${REINPLACE_CMD} -e 's@^\(//go:build .*freebsd.*\)$$@\1 || dragonfly@' \
 		${WRKSRC}/lib/fs/fs_nix.go ${WRKSRC}/lib/fs/fs_unix.go

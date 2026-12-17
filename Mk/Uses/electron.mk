@@ -212,7 +212,7 @@ BUILD_DEPENDS+=	app-builder:devel/app-builder
 BUILD_DEPENDS+=	app-builder:devel/app-builder-devel
 .  endif
 
-ELECTRON_ARCH=		${ARCH:S/aarch64/arm64/:S/amd64/x64/:S/i386/ia32/}
+ELECTRON_ARCH=		${ARCH:S/aarch64/arm64/:S/amd64/x64/:S/x86_64/x64/:S/i386/ia32/}
 ELECTRON_REBUILD_WRKSRC_NODEJS?=	${WRKSRC}
 ELECTRON_REBUILD_WRKSRC_ELECTRON?=	${WRKSRC}
 
@@ -407,7 +407,7 @@ ELECTRON_MAKE_FLAGS+=	--linux \
 			--config.electronVersion=${ELECTRON_VER} \
 			--config.electronDist=${WRKDIR}/electron-dist
 DO_MAKE_BUILD=		${SETENV} ${MAKE_ENV} ${ELECTRON_MAKE_CMD} ${ELECTRON_MAKE_FLAGS}
-ELECTRON_BUILDER_APP_OUT_DIR=	linux-${ARCH:S/aarch64/arm64-/:S/amd64//:S/i386/ia32-/}unpacked
+ELECTRON_BUILDER_APP_OUT_DIR=	linux-${ARCH:S/aarch64/arm64-/:S/amd64//:S/x86_64//:S/i386/ia32-/}unpacked
 .    elif ${_ELECTRON_FEATURE_BUILD} == packager
 ELECTRON_MAKE_CMD?=	${NPM_EXEC_CMD} ${NPM_EXEC_FLAGS} electron-packager
 ELECTRON_MAKE_FLAGS+=	--platform=linux \
@@ -432,6 +432,22 @@ NODEJS_REBUILD_ENV+=	npm_config_nodedir=${LOCALBASE}
 ELECTRON_REBUILD_ENV+=	npm_config_runtime=electron
 ELECTRON_REBUILD_ENV+=	npm_config_target=${ELECTRON_VER}
 ELECTRON_REBUILD_ENV+=	npm_config_nodedir=${LOCALBASE}/share/electron${ELECTRON_VER_MAJOR}/node_headers
+
+.  if ${OPSYS} == DragonFly
+# Electron's V8 headers need libc++: native modules for electron build
+# with llvm22's clang and libc++.
+ELECTRON_REBUILD_ENV+=	CC=${WRKDIR}/dfly-bin/cc CXX=${WRKDIR}/dfly-bin/c++
+BUILD_DEPENDS+=	clang22:devel/llvm22
+LIB_DEPENDS+=	libc++.so.1:devel/libcxx22
+LIB_DIRS+=	${LOCALBASE}/llvm22/lib
+_USES_patch+=	990:electron-dfly-compilers
+
+electron-dfly-compilers:
+	@${MKDIR} ${WRKDIR}/dfly-bin
+	@${PRINTF} '#!/bin/sh\nexec ${LOCALBASE}/bin/clang22 "$$@"\n' > ${WRKDIR}/dfly-bin/cc
+	@${PRINTF} '#!/bin/sh\ncase " $$* " in\n*" -c "*) exec ${LOCALBASE}/bin/clang++22 -stdlib=libc++ -cxx-isystem ${LOCALBASE}/llvm22/include/c++/v1 "$$@" ;;\nesac\nexec ${LOCALBASE}/bin/clang++22 -stdlib=libc++ -nostdlib++ "$$@" -L${LOCALBASE}/llvm22/lib -lc++ -lc++abi -lpthread -Wl,-rpath,${LOCALBASE}/llvm22/lib\n' > ${WRKDIR}/dfly-bin/c++
+	@${CHMOD} 755 ${WRKDIR}/dfly-bin/cc ${WRKDIR}/dfly-bin/c++
+.  endif
 
 MAKE_ENV+=	ELECTRON_OVERRIDE_DIST_PATH=${WRKDIR}/electron-dist
 MAKE_ENV+=	ELECTRON_SKIP_BINARY_DOWNLOAD=1 	# don't download electron binary distribution

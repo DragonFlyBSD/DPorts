@@ -33,6 +33,7 @@ PLIST_FILES=	lib/libhyprqt6engine-common.so \
 		${QT_PLUGINDIR}/platformthemes/libhyprqt6engine.so \
 		${QT_PLUGINDIR}/styles/libhypr-style.so
 
+USE_GCC_VERSION= 14
 post-patch:
 	@${REINPLACE_CMD} -e 's|/etc|${LOCALBASE}&|' \
 		${WRKSRC}/common/config/ConfigManager.cpp

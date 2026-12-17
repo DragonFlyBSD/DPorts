@@ -49,6 +49,7 @@ SNMP_LIB_DEPENDS=	libnetsnmp.so:net-mgmt/net-snmp
 SNMP_USES=		perl5
 SNMP_CONFIGURE_ENABLE=	snmp
 
+IGNORE= FreeBSD specific: needs base libmt
 post-install:
 	@${RM} ${STAGEDIR}${DATADIR}/ltfs
 	@${RMDIR} ${STAGEDIR}${DATADIR}

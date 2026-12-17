@@ -31,7 +31,7 @@ SUB_FILES=	pkg-message wrapper.sh
 NO_WRKSUBDIR=	yes
 PATCH_WRKSRC=	${WRKDIR}/${PORTNAME}-${PORTVERSION}
 WRKSRC=		${WRKDIR}/${PORTNAME}-${PORTVERSION}
-WRKSRC_SUBDIR=	${ARCH:S,i386,linux,:S,amd64,linux64,}
+WRKSRC_SUBDIR= linux64
 PKGMESSAGE=	${WRKSRC}/pkg-message
 PLIST_FILES+=	bin/mprime bin/mprime-real
 
@@ -49,11 +49,21 @@ post-patch:
 
 pre-build:
 	@${SETENV} ${MAKE_ENV} ${MAKE_CMD} -C ${PATCH_WRKSRC}/gwnum \
-		${MAKE_FLAGS} ${ARCH:S,i386,makemsys,:S,amd64,makebsd64,} \
+		${MAKE_FLAGS} makebsd64 \
 		${_MAKE_JOBS} ${MAKE_ARGS:C,^${DESTDIRNAME}=.*,,g}
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/mprime ${STAGEDIR}${PREFIX}/bin/mprime-real
 	${INSTALL_SCRIPT} ${WRKDIR}/wrapper.sh ${STAGEDIR}${PREFIX}/bin/mprime
+
+dfly-patch:
+	${REINPLACE_CMD} -E -e 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		-e 's/^#([[:space:]]*)ifdef[[:space:]]+__FreeBSD__/#\1if defined(__FreeBSD__) || defined(__DragonFly__)/' \
+		-e 's/^#([[:space:]]*)ifndef[[:space:]]+__FreeBSD__/#\1if !defined(__FreeBSD__) \&\& !defined(__DragonFly__)/' \
+		${PATCH_WRKSRC}/commonb.c ${PATCH_WRKSRC}/gwnum/cpuid.c ${PATCH_WRKSRC}/gwnum/gwnum.c \
+		${PATCH_WRKSRC}/gwnum/gwutil.c ${PATCH_WRKSRC}/linux64/os_routines.c \
+		${PATCH_WRKSRC}/linux64/prime.c ${PATCH_WRKSRC}/linux64/prime.h
+	${REINPLACE_CMD} -e 's/ | MAP_ALIGNED_SUPER//' ${PATCH_WRKSRC}/gwnum/gwutil.c
+	${REINPLACE_CMD} -e '/^#include <sys\/cpuset.h>/d' ${PATCH_WRKSRC}/linux64/prime.c
 
 .include <bsd.port.mk>

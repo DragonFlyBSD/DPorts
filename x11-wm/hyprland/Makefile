@@ -44,10 +44,12 @@ USES=		cmake:testing compiler:c++23-lang gl gnome lua:55 pkgconfig \
 
 USE_GL=		egl gbm opengl
 USE_GNOME=	cairo glib20 pango
+USE_GCC_VERSION=	15
 USE_XORG=	pixman xcursor
 
 CMAKE_ON=	NO_SYSTEMD
 CMAKE_OFF=	CMAKE_CXX_SCAN_FOR_MODULES # avoid devel/llvm*
+CMAKE_OFF+=	HAS_INOTIFY
 
 LDFLAGS+=	-Wl,--as-needed # GL, pango deps
 LDFLAGS+=	-pthread

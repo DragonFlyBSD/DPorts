@@ -22,7 +22,7 @@ LIB_DEPENDS=	libcurl.so:ftp/curl \
 		libargp.so:devel/argp-standalone \
 		libepoll-shim.so:devel/libepoll-shim
 
-USES=		cmake pkgconfig
+USES= cmake pkgconfig localbase:ldflags
 USE_GITHUB=	yes
 GH_ACCOUNT=	OCEAN-xyz
 GH_PROJECT=	datum_gateway

@@ -20,4 +20,8 @@ PLIST_FILES=	sbin/udpbroadcastrelay
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/udpbroadcastrelay ${STAGEDIR}${PREFIX}/sbin/udpbroadcastrelay
 
+dfly-patch:
+	${REINPLACE_CMD} -E -e 's/^([[:space:]]*)#([[:space:]]*)ifdef[[:space:]]+__FreeBSD__/\1#\2if defined(__FreeBSD__) || defined(__DragonFly__)/' \
+		${WRKSRC}/main.c
+
 .include <bsd.port.mk>

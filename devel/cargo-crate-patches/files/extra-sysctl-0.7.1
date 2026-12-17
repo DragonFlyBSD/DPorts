@@ -1,0 +1,107 @@
+--- cargo-crates/sysctl-0.7.1/src/ctl_info.rs.orig
++++ cargo-crates/sysctl-0.7.1/src/ctl_info.rs
+@@ -33,7 +33,7 @@
+     pub flags: u32,
+ }
+ 
+-#[cfg(target_os = "freebsd")]
++#[cfg(any(target_os = "freebsd", target_os = "dragonfly"))]
+ impl CtlInfo {
+     /// Is this sysctl a temperature?
+     pub fn is_temperature(&self) -> bool {
+--- cargo-crates/sysctl-0.7.1/src/ctl_type.rs.orig
++++ cargo-crates/sysctl-0.7.1/src/ctl_type.rs
+@@ -35,7 +35,7 @@
+     U32 = 15,
+     // Added custom types below
+     None = 0,
+-    #[cfg(target_os = "freebsd")]
++    #[cfg(any(target_os = "freebsd", target_os = "dragonfly"))]
+     Temperature = 16,
+ }
+ impl std::convert::From<u32> for CtlType {
+@@ -63,7 +63,7 @@
+             CtlValue::S16(_) => CtlType::S16,
+             CtlValue::S32(_) => CtlType::S32,
+             CtlValue::U32(_) => CtlType::U32,
+-            #[cfg(target_os = "freebsd")]
++            #[cfg(any(target_os = "freebsd", target_os = "dragonfly"))]
+             CtlValue::Temperature(_) => CtlType::Temperature,
+         }
+     }
+@@ -94,7 +94,7 @@
+             CtlType::S32 => std::mem::size_of::<i32>(),
+             CtlType::U32 => std::mem::size_of::<u32>(),
+             // Added custom types below
+-            #[cfg(target_os = "freebsd")]
++            #[cfg(any(target_os = "freebsd", target_os = "dragonfly"))]
+             CtlType::Temperature => 0,
+         }
+     }
+--- cargo-crates/sysctl-0.7.1/src/ctl_value.rs.orig
++++ cargo-crates/sysctl-0.7.1/src/ctl_value.rs
+@@ -1,6 +1,6 @@
+ // ctl_value.rs
+ 
+-#[cfg(target_os = "freebsd")]
++#[cfg(any(target_os = "freebsd", target_os = "dragonfly"))]
+ use crate::temperature::Temperature;
+ use enum_as_inner::EnumAsInner;
+ 
+@@ -37,7 +37,7 @@
+     S16(i16),
+     S32(i32),
+     U32(u32),
+-    #[cfg(target_os = "freebsd")]
++    #[cfg(any(target_os = "freebsd", target_os = "dragonfly"))]
+     Temperature(Temperature),
+ }
+ 
+@@ -60,7 +60,7 @@
+             CtlValue::Struct(_) => "[Opaque Struct]".to_owned(),
+             CtlValue::Node(_) => "[Node]".to_owned(),
+             CtlValue::String(s) => s.to_owned(),
+-            #[cfg(target_os = "freebsd")]
++            #[cfg(any(target_os = "freebsd", target_os = "dragonfly"))]
+             CtlValue::Temperature(t) => format!("{}", t.kelvin()),
+         };
+         write!(f, "{}", s)
+--- cargo-crates/sysctl-0.7.1/src/lib.rs.orig
++++ cargo-crates/sysctl-0.7.1/src/lib.rs
+@@ -54,7 +54,7 @@
+ #[path = "linux/mod.rs"]
+ mod sys;
+ 
+-#[cfg(any(target_os = "macos", target_os = "ios", target_os = "tvos", target_os = "visionos", target_os = "freebsd"))]
++#[cfg(any(target_os = "macos", target_os = "ios", target_os = "tvos", target_os = "visionos", target_os = "freebsd", target_os = "dragonfly"))]
+ #[path = "unix/mod.rs"]
+ mod sys;
+ 
+@@ -64,7 +64,7 @@
+ mod ctl_info;
+ mod ctl_type;
+ mod ctl_value;
+-#[cfg(target_os = "freebsd")]
++#[cfg(any(target_os = "freebsd", target_os = "dragonfly"))]
+ mod temperature;
+ mod traits;
+ 
+@@ -76,6 +76,6 @@
+ pub use ctl_value::*;
+ pub use sys::ctl::*;
+ pub use sys::ctl_iter::*;
+-#[cfg(target_os = "freebsd")]
++#[cfg(any(target_os = "freebsd", target_os = "dragonfly"))]
+ pub use temperature::Temperature;
+ pub use traits::Sysctl;
+--- cargo-crates/sysctl-0.7.1/src/unix/funcs.rs.orig
++++ cargo-crates/sysctl-0.7.1/src/unix/funcs.rs
+@@ -9,7 +9,7 @@
+ #[cfg(any(target_os = "macos", target_os = "ios", target_os = "tvos", target_os = "visionos"))]
+ use std::ffi::CString;
+ 
+-#[cfg(target_os = "freebsd")]
++#[cfg(any(target_os = "freebsd", target_os = "dragonfly"))]
+ use crate::temperature::*;
+ 
+ pub fn name2oid(name: &str) -> Result<Vec<libc::c_int>, SysctlError> {

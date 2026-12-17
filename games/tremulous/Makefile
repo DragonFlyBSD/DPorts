@@ -1,6 +1,6 @@
 PORTNAME=	tremulous
 PORTVERSION=	1.1.0
-PORTREVISION=	14
+PORTREVISION=	15
 CATEGORIES=	games
 MASTER_SITES=	SF/${PORTNAME}/${PORTNAME}/${PORTVERSION:R}
 
@@ -145,5 +145,11 @@ do-install:
 
 dfly-patch:
 	${REINPLACE_CMD} -e 's|freebsd|dragonfly|' ${BUILD_WRKSRC}/Makefile
+	cd ${BUILD_WRKSRC}/src && ${REINPLACE_CMD} -E \
+		-e 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		-e 's/defined[ ]+__FreeBSD__/(defined __FreeBSD__ || defined __DragonFly__)/g' \
+		-e 's/^#([[:space:]]*)ifdef[[:space:]]+__FreeBSD__/#\1if defined(__FreeBSD__) || defined(__DragonFly__)/' \
+		client/qal.c qcommon/q_platform.h qcommon/vm_x86.c renderer/qgl.h \
+		unix/linux_glimp.c unix/linux_snd.c unix/unix_glw.h unix/unix_shared.c
 
 .include <bsd.port.mk>

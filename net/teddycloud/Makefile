@@ -24,7 +24,7 @@ LIB_DEPENDS=	libcjson.so:devel/libcjson \
 		libogg.so:audio/libogg \
 		libopus.so:audio/opus
 
-USES=		dos2unix gmake
+USES= dos2unix gmake localbase
 USE_GCC=	yes
 USE_GITHUB=	yes
 GH_ACCOUNT=	toniebox-reverse-engineering:DEFAULT,teddycloud_web \
@@ -72,5 +72,13 @@ do-install:
 		${COPYTREE_SHARE} "certs data" ${STAGEDIR}${DATADIR})
 	@(cd ${WRKSRC}/install/pre/config && ${COPYTREE_SHARE} . ${STAGEDIR}${EXAMPLESDIR})
 	${MKDIR} ${STAGEDIR}${ETCDIR}
+
+.if 1
+MAKE_ENV+=	LFLAGS=-L${LOCALBASE}/lib
+.endif
+
+dfly-patch:
+	${GREP} -rl --include='*.[ch]' __FreeBSD__ ${WRKSRC} | ${XARGS} ${REINPLACE_CMD} -E \
+		-e 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g'
 
 .include <bsd.port.mk>

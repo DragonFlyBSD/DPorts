@@ -140,4 +140,8 @@ post-install-DOCS-on:
 	${MKDIR} ${STAGEDIR}${DOCSDIR}
 	${INSTALL_DATA} ${WRKSRC}/README.md ${STAGEDIR}${DOCSDIR}
 
+dfly-patch:
+	${REINPLACE_CMD} -e 's/BSD AND BSD STREQUAL "FreeBSD"/BSD AND (BSD STREQUAL "FreeBSD" OR BSD STREQUAL "DragonFlyBSD")/' \
+		${WRKSRC}/cmake/build_helpers.cmake
+
 .include <bsd.port.post.mk>

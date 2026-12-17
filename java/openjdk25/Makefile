@@ -1,6 +1,7 @@
 PORTNAME=	openjdk
 DISTVERSIONPREFIX=	jdk-
 DISTVERSION=	${JDK_FULL_VERSION:S/.0.0//}
+PORTREVISION=	1
 CATEGORIES=	java devel
 MASTER_SITES= LOCAL/openjdk:boot https://avalon.dragonflybsd.org/misc/distfiles/openjdk/:boot
 PKGNAMESUFFIX?=	${JDK_MAJOR_VERSION}

@@ -41,4 +41,10 @@ post-patch:
 	${CP} ${FILESDIR}/dns_manager_freebsd.go ${WRKSRC}/core/server/internal/boxdns/
 	${CP} ${FILESDIR}/monitor_freebsd.go ${WRKSRC}/core/server/internal/boxdns/
 
+dfly-patch:
+	${REINPLACE_CMD} -e 's/if(NOT CMAKE_SYSTEM_NAME STREQUAL "FreeBSD")/if(NOT CMAKE_SYSTEM_NAME MATCHES "FreeBSD|DragonFly")/' \
+		${WRKSRC}/CMakeLists.txt
+	${REINPLACE_CMD} -e 's/^#if defined(__OpenBSD__) || defined(__FreeBSD__) || defined(__NetBSD__)$$/& || defined(__DragonFly__)/' \
+		${WRKSRC}/src/3rdparty/qjs/quickjs-libc.c
+
 .include <bsd.port.mk>

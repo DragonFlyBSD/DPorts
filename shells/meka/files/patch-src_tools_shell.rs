@@ -12,7 +12,7 @@
              cmd
          };
  
-+        #[cfg(target_os = "freebsd")]
++        #[cfg(any(target_os = "freebsd", target_os = "dragonfly"))]
 +        let mut command_builder = {
 +            let mut cmd = tokio::process::Command::new("sh");
 +            cmd.arg("-c").arg(&command);

@@ -1,7 +1,7 @@
 PORTNAME=	frr
 DISTVERSIONPREFIX=	frr-
 DISTVERSION=	10.7.1
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	net
 .if defined(PYTHONTOOLS)
 PKGNAMESUFFIX=	10-pythontools
@@ -145,5 +145,16 @@ post-install:
 	${MKDIR} ${STAGEDIR}/var/run/frr
 	${INSTALL_SCRIPT} ${WRKSRC}/tools/frr-reload ${STAGEDIR}${PREFIX}/sbin
 .endif
+
+.if !defined(PYTHONTOOLS)
+LIB_DEPENDS+=	libelf.so:devel/libelf
+CFLAGS+=	-I${LOCALBASE}/include/libelf
+CPPFLAGS+=	-I${WRKDIR}/dfly-include
+.endif
+
+dfly-patch:
+	${MKDIR} ${WRKDIR}/dfly-include/netinet
+	${PRINTF} '#include <sys/types.h>\n#include <sys/socket.h>\n#include <net/route.h>\n#include <net/ip_mroute/ip_mroute.h>\n' \
+		> ${WRKDIR}/dfly-include/netinet/ip_mroute.h
 
 .include <bsd.port.mk>

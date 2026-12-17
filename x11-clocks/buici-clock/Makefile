@@ -23,6 +23,7 @@ GNU_CONFIGURE=	yes
 PLIST_FILES=	bin/buici-clock \
 		share/man/man1/buici-clock.1.gz
 
+MAKE_JOBS_UNSAFE= yes
 post-patch:
 	@${REINPLACE_CMD} -e \
 		's|echo -e|echo| ; \

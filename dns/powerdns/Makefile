@@ -1,8 +1,11 @@
 PORTNAME=	powerdns
-DISTVERSION=	5.1.5
+DISTVERSION=	5.1.7
 CATEGORIES=	dns
 MASTER_SITES=	https://downloads.powerdns.com/releases/
 DISTNAME=	pdns-${DISTVERSION}
+
+PATCH_SITES=	https://patch-diff.githubusercontent.com/raw/PowerDNS/pdns/pull/
+PATCHFILES=		18278.diff:-p1 18330.diff:-p1
 
 MAINTAINER=	tremere@cainites.net
 COMMENT=	Advanced DNS server with multiple backends including SQL
@@ -135,8 +138,8 @@ DFLY_UNMAINTAINED= yes
 
 .if ${PORT_OPTIONS:MLMDB}
 . if ${PORT_OPTIONS:MLMDB0}
-LIB_DEPENDS+=	liblmdb0.so:databases/lmdb0
-CONFIGURE_ENV+=	PKG_CONFIG_PATH=${LOCALBASE}/lmdb0/libdata/pkgconfig
+LIB_DEPENDS+=	liblmdb.so:databases/lmdb0
+#CONFIGURE_ENV+=	PKG_CONFIG_PATH=${LOCALBASE}/lmdb0/libdata/pkgconfig
 .	else
 LIB_DEPENDS+=	liblmdb.so:databases/lmdb
 . endif

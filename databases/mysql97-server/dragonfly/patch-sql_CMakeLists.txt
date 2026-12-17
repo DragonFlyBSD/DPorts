@@ -1,0 +1,11 @@
+--- sql/CMakeLists.txt.orig
++++ sql/CMakeLists.txt
+@@ -776,7 +776,7 @@
+ ELSEIF(APPLE)
+   LIST(APPEND SQL_SHARED_SOURCES
+     resourcegroups/platform/thread_attrs_api_apple.cc)
+-ELSEIF(FREEBSD)
++ELSEIF(FREEBSD OR CMAKE_SYSTEM_NAME MATCHES "DragonFly")
+   LIST(APPEND SQL_SHARED_SOURCES
+     resourcegroups/platform/thread_attrs_api_freebsd.cc)
+ ELSEIF(SOLARIS)

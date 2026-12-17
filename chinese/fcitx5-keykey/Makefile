@@ -16,7 +16,7 @@ BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}sqlite3>0:databases/py-sqlite3@${PY_FLAVOR
 LIB_DEPENDS=	libcanberra.so:audio/libcanberra \
 		libFcitx5Core.so:textproc/fcitx5
 
-USES=		cmake compiler:c++17-lang iconv pkgconfig python:build sqlite
+USES= cmake compiler:c++17-lang iconv pkgconfig python:build sqlite dfly-libcxx
 
 WRKSRC_SUBDIR=	Source/Loaders/Linux-IME
 

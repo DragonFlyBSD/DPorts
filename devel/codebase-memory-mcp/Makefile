@@ -50,4 +50,9 @@ do-install-DOCS-on:
 	${MKDIR} ${STAGEDIR}${DOCSDIR}
 	${INSTALL_DATA} ${FILESDIR}/freebsd-src.cbmignore ${STAGEDIR}${DOCSDIR}
 
+dfly-patch:
+	${GREP} -rl --include='*.[ch]' __FreeBSD__ ${WRKSRC}/src | ${XARGS} ${REINPLACE_CMD} -E \
+		-e '/LOCAL_PEERCRED/!s/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		-e 's/^#([[:space:]]*)ifdef[[:space:]]+__FreeBSD__/#\1if defined(__FreeBSD__) || defined(__DragonFly__)/'
+
 .include <bsd.port.mk>

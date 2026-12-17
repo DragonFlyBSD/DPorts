@@ -41,5 +41,7 @@ dfly-patch:
 		${WRKSRC}/unittests/Basic/CMakeLists.txt	\
 		${WRKSRC}/unittests/BuildSystem/CMakeLists.txt	\
 		${WRKSRC}/unittests/Ninja/CMakeLists.txt
+	${REINPLACE_CMD} -e 's|^#define HAVE_MALLCTL 1$$|/* #undef HAVE_MALLCTL */|' \
+		${WRKSRC}/include/llvm/Config/config.h
 
 .include <bsd.port.mk>

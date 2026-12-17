@@ -13,7 +13,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
 LIB_DEPENDS=	libhidapi.so:comms/hidapi
 
-USES=		cargo
+USES= cargo:extra
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	FrameworkComputer

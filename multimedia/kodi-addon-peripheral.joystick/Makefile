@@ -19,8 +19,14 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	xbmc
 GH_TAGNAME=	10876d316c6ca3e5733acd42836c4dc6bacf5807
 
+LIB_DEPENDS+= libepoll-shim.so:devel/libepoll-shim
 post-patch:
 	@${REINPLACE_CMD} -e 's|if(CORE_SYSTEM_NAME STREQUAL linux)|if(1)|g' \
 		${WRKSRC}/CMakeLists.txt
+
+.if 1
+CXXFLAGS+=	-I${LOCALBASE}/include/libepoll-shim
+LDFLAGS+=	-L${LOCALBASE}/lib -lepoll-shim
+.endif
 
 .include <bsd.port.mk>

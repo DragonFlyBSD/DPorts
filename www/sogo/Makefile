@@ -1,5 +1,6 @@
 PORTNAME=		sogo
 PORTVERSION=		5.12.11
+PORTREVISION=	1
 CATEGORIES=		www gnustep
 MASTER_SITES=		https://packages.sogo.nu/sources/
 PKGNAMESUFFIX=		-${FLAVOR}
@@ -127,5 +128,11 @@ post-install:
 	${INSTALL_DATA} ${FILESDIR}/cron-expire-autoreply.sample ${STAGEDIR}${PREFIX}/GNUstep/Local/Tools/Admin/
 	cd ${WRKSRC}/Scripts && ${COPYTREE_SHARE} . ${STAGEDIR}${DATADIR}
 	@${CHMOD} a+x ${STAGEDIR}${DATADIR}/sogo-backup.sh
+
+.if 1
+CPPFLAGS+=	-Wno-error=int-conversion -Wno-error=incompatible-function-pointer-types
+# The MFA code (SOGoRootPage.m) declares variables with C23 auto.
+CPPFLAGS+=	-std=gnu23
+.endif
 
 .include <bsd.port.post.mk>

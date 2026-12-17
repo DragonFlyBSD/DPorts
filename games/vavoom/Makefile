@@ -1,6 +1,6 @@
 PORTNAME=	vavoom
 PORTVERSION=	1.33
-PORTREVISION=	18
+PORTREVISION=	19
 CATEGORIES=	games
 MASTER_SITES=	SF/${PORTNAME}/Vavoom-source/${PORTVERSION}
 
@@ -66,6 +66,7 @@ VORBIS_LIB_DEPENDS=			libvorbis.so:audio/libvorbis
 VORBIS_CMAKE_ON=			-DWITH_VORBIS:BOOL=ON
 VORBIS_CMAKE_OFF=			-DWITH_VORBIS:BOOL=OFF
 
+MAKE_JOBS_UNSAFE= yes
 .include <bsd.port.options.mk>
 
 post-patch:

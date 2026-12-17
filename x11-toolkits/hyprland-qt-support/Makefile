@@ -20,6 +20,7 @@ GH_ACCOUNT=	hyprwm
 LDFLAGS+=	-Wl,--as-needed # Qt deps
 CMAKE_ARGS=	-DINSTALL_QML_PREFIX:PATH="${QT_QMLDIR_REL}"
 
+USE_GCC_VERSION= 14
 post-patch:
 # Respect PREFIX for system-wide config
 	@${REINPLACE_CMD} 's,/etc,${PREFIX}&,' \

@@ -65,8 +65,13 @@ OSG_CMAKE_BOOL_OFF=	WANT_NOOSG
 PDF_LIB_DEPENDS=	libpodofo.so:graphics/podofo
 PDF_CMAKE_BOOL=	WITH_PODOFO
 
+USE_GCC_VERSION= 14
 post-install:
 		${LN} -sf ../scribus/icons/1_5_1/scribus.png \
 			${STAGEDIR}${PREFIX}/share/pixmaps/
+
+dfly-patch:
+	${REINPLACE_CMD} -E 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		${WRKSRC}/scribus/third_party/pgf/PGFplatform.h
 
 .include <bsd.port.mk>

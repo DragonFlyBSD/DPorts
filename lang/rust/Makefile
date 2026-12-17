@@ -1,6 +1,6 @@
 PORTNAME=	rust
 PORTVERSION?=	1.98.1
-PORTREVISION?=	0
+PORTREVISION?=	1
 CATEGORIES=	lang
 MASTER_SITES=	https://static.rust-lang.org/dist/:src \
 		https://dev-static.rust-lang.org/dist/:src \
@@ -96,12 +96,14 @@ _COMPONENTS+=		cargo-${_PACKAGE_VERS}-${_RUST_TARGET} \
 			rustc-${_PACKAGE_VERS}-${_RUST_TARGET} \
 			rustfmt-${_PACKAGE_VERS}-${_RUST_TARGET} \
 			rust-analysis-${_PACKAGE_VERS}-${_RUST_TARGET} \
-			rust-std-${_PACKAGE_VERS}-${_RUST_TARGET}
+			rust-std-${_PACKAGE_VERS}-${_RUST_TARGET} \
+			rustc-dev-${_PACKAGE_VERS}-${_RUST_TARGET}
 
 MASTER_SITES+= https://avalon.dragonflybsd.org/misc/distfiles/rust-bootstrap/:bootstrap
 MAKE_ENV+= LDVER=ld.bfd
 MAKE_ENV+= LD_LIBRARY_PATH=${WRKDIR}/bootstrap/lib:/usr/lib/${DFLY_BASE_CCVER}
 LLVM_VERSION= 22
+EXTRACT_AFTER_ARGS= --exclude .github --no-same-owner --no-same-permissions
 .include <bsd.port.pre.mk>
 
 .if ${OPSYS} != FreeBSD && ${OPSYS} != DragonFly
@@ -121,8 +123,7 @@ MAKE_ENV+=	RUST_BACKTRACE=1
 # rustc-dev and miri are only useful on nightly
 .if defined(NIGHTLY_DATE)
 _RUST_TOOLS+=	miri cargo-miri
-_COMPONENTS+=	rustc-dev-${_PACKAGE_VERS}-${_RUST_TARGET} \
-		miri-${_PACKAGE_VERS}-${_RUST_TARGET}
+_COMPONENTS+=	miri-${_PACKAGE_VERS}-${_RUST_TARGET}
 .endif
 
 .if ${PORT_OPTIONS:MWASM} && ${PORT_OPTIONS:MDOCS}
@@ -284,7 +285,7 @@ do-install:
 		${STAGEDIR}${PREFIX}/lib/rustlib/uninstall.sh
 	@${FIND} ${STAGEDIR}${PREFIX}/bin ${STAGEDIR}${PREFIX}/lib \
 		${STAGEDIR}${PREFIX}/libexec -exec ${FILE} -i {} + | \
-		${AWK} -F: '/executable|sharedlib/ { print $$1 }' | ${XARGS} ${STRIP_CMD}
+		${AWK} -F: '/executable|sharedlib/ { print $$1 }' | ${XARGS} ${STRIP_CMD} --strip-unneeded
 	@${FIND} ${STAGEDIR}${PREFIX} -not -type d | \
 		${SED} -E -e 's,^${STAGEDIR}${PREFIX}/,,' \
 			-e 's,(share/man/man[1-9]/.*\.[0-9]),\1.gz,' >> ${TMPPLIST}

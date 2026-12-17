@@ -1,6 +1,7 @@
 PORTNAME=	nextcloudclient
 PORTVERSION=	34.0.3
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 CATEGORIES=	deskutils
 
 MAINTAINER=	mr@FreeBSD.org
@@ -85,5 +86,7 @@ pre-configure:
 dfly-patch:
 	${REINPLACE_CMD} -e '/find_package/s@(OpenSSL 1.1 REQUIRED )@(OpenSSL REQUIRED )@g' \
 		${WRKSRC}/CMakeLists.txt
+	${REINPLACE_CMD} -e 's/defined(Q_OS_FREEBSD) ||/defined(Q_OS_FREEBSD) || defined(__DragonFly__) ||/' \
+		${WRKSRC}/src/common/utility.cpp ${WRKSRC}/src/common/utility.h
 
 .include <bsd.port.post.mk>

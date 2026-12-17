@@ -127,6 +127,7 @@ PLIST_SUB+=	WHEEL_TAG=${WHEEL_TAG}
 # if its content hasn't changed. This causes ninja to see those generated files
 # as newer than build.ninja and loop on cmake regeneration. Touch build.ninja
 # after configure to ensure it is always the newest file.
+DFLY_UNMAINTAINED= yes
 post-configure:
 	@${TOUCH} ${CONFIGURE_WRKSRC}/build.ninja
 

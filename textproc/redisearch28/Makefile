@@ -56,4 +56,8 @@ do-install:
 		${STAGEDIR}${PREFIX}/lib/${PORTNAME}${PKGNAMESUFFIX}.so
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/${PORTNAME}${PKGNAMESUFFIX}.so
 
+dfly-patch:
+	${GREP} -rl __FreeBSD__ ${WRKSRC}/src ${WRKSRC}/deps/thpool | ${XARGS} ${REINPLACE_CMD} -E \
+		-e 's/defined[ ]*\([ ]*__FreeBSD__[ ]*\)/(defined(__FreeBSD__) || defined(__DragonFly__))/g'
+
 .include <bsd.port.mk>

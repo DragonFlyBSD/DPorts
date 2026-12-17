@@ -15,7 +15,7 @@ LIB_DEPENDS=	libcskk.so:japanese/cskk \
 		libFcitx5Core.so:textproc/fcitx5
 RUN_DEPENDS=	${LOCALBASE}/share/skk/SKK-JISYO.L:japanese/skk-jisyo
 
-USES=		cmake gettext kde pkgconfig
+USES= cmake gettext kde pkgconfig dfly-libcxx
 USE_KDE=	ecm:build
 USE_GITHUB=	yes
 GH_ACCOUNT=	fcitx

@@ -9,3 +9,25 @@
          compile_freebsd();
      } else if target.contains("openbsd") {
          compile_openbsd();
+--- cargo-crates/hidapi-2.6.4/src/ffi.rs.orig
++++ cargo-crates/hidapi-2.6.4/src/ffi.rs
+@@ -42,7 +42,7 @@
+     pub fn hid_open_path(path: *const c_char) -> *mut HidDevice;
+     #[cfg(libusb)]
+     pub fn hid_libusb_wrap_sys_device(sys_dev: intptr_t, interface_num: c_int) -> *mut HidDevice;
+-    #[cfg(all(libusb, not(target_os = "freebsd")))]
++    #[cfg(all(libusb, not(any(target_os = "freebsd", target_os = "dragonfly"))))]
+     pub fn libusb_set_option(ctx: *mut LibusbContext, option: c_int);
+     pub fn hid_write(device: *mut HidDevice, data: *const c_uchar, length: size_t) -> c_int;
+     pub fn hid_read_timeout(
+--- cargo-crates/hidapi-2.6.4/src/lib.rs.orig
++++ cargo-crates/hidapi-2.6.4/src/lib.rs
+@@ -162,7 +162,7 @@
+         let mut state = CONTEXT_STATE.lock().unwrap();
+ 
+         if let InitState::NotInit = state.init_state {
+-            #[cfg(all(libusb, not(target_os = "freebsd")))]
++            #[cfg(all(libusb, not(any(target_os = "freebsd", target_os = "dragonfly"))))]
+             if !state.device_discovery {
+                 // Do not scan for devices in libusb_init()
+                 // Must be set before calling it.

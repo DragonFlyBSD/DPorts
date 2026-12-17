@@ -28,6 +28,7 @@ do-install-DOCS-on:
 LDFLAGS:= ${LDFLAGS:N-lroken}
 dfly-patch:
 	${REINPLACE_CMD} -e '/roken.h/d'	\
+		-e 's/^inline void$$/static inline void/'	\
 		${WRKSRC}/dupmerge.c
 
 .include <bsd.port.mk>

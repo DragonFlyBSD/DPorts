@@ -3,6 +3,7 @@ PORTNAME=	c-lightning
 # and set PKGNAMESUFFIX.
 PORTVERSION=	26.06.8
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 #PKGNAMESUFFIX=	-git-f8d8348c
 CATEGORIES=	net-p2p finance
 
@@ -63,7 +64,7 @@ VALGRIND_DESC=			Run tests with Valgrind
 
 OPTIONS_DEFAULT=COMPATIBILITY RUST SQLITE
 
-MAKE_ENV= LDVER=ld.bfd
+MAKE_ENV= LDVER=ld.bfd ac_cv_header_byteswap_h=no
 .include <bsd.port.options.mk>
 
 HAS_CONFIGURE=	yes

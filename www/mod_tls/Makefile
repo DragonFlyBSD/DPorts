@@ -19,7 +19,7 @@ INSTALL_TARGET=	install-strip
 
 USES=		apache libtool
 GNU_CONFIGURE=	yes
-CONFIGURE_ARGS=	--with-rustls=${LOCALBASE}
+CONFIGURE_ARGS= --with-rustls=${LOCALBASE} --disable-werror
 
 MODULENAME=	mod_tls
 

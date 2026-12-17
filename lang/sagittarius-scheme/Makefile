@@ -36,7 +36,7 @@ PLIST= ${DFLY_PLIST}
 .include <bsd.port.pre.mk>
 
 .if ${OPSYS} == FreeBSD
-CFLAGS+= -Wno-error=int-conversion -I${OPENSSLINC}
+CFLAGS+=       -Wno-error=int-conversion
 .endif
 
 .if ${ARCH}=="i386"
@@ -57,6 +57,10 @@ post-patch-ODBC-off:
 
 post-install:
 	@${LN} -sf sagittarius ${STAGEDIR}${PREFIX}/bin/sash
+
+.if ${OPSYS} == DragonFly
+CFLAGS+=	-I${OPENSSLINC}
+.endif
 
 dfly-patch:
 	${CP} -v ${.CURDIR:H}/sagittarius-scheme/pkg-plist ${DFLY_PLIST}

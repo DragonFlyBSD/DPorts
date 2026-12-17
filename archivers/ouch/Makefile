@@ -13,7 +13,7 @@ BROKEN_i386=	compilation fails: error[E0080]: attempt to compute `16_usize - 20_
 
 LIB_DEPENDS=	libzstd.so:archivers/zstd
 
-USES=		cargo llvm pkgconfig
+USES= llvm pkgconfig cargo:extra
 USE_GITHUB=	yes
 GH_ACCOUNT=	ouch-org
 
@@ -266,4 +266,5 @@ CARGO_CRATES=	adler2-2.0.1 \
 
 PLIST_FILES=	bin/${PORTNAME}
 
+CXXFLAGS= -stdlib=libstdc++
 .include <bsd.port.mk>

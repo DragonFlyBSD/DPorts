@@ -20,7 +20,7 @@ USE_LDCONFIG=	${TARGET_DIR}
 .include <bsd.port.pre.mk>
 
 .if ${OSVERSION} < 1100000
-IGNORE= FreeBSD-specific
+IGNORE=		is for FreeBSD 11.x and newer
 .endif
 
 .if ${OPSYS} == FreeBSD && ${OSVERSION} >= 1300000
@@ -37,6 +37,10 @@ do-install:
 .if ${ARCH} == x86_64
 	@${MKDIR} ${STAGEDIR}${TARGET32_DIR}
 	(cd ${WRKSRC}/lib32 && ${INSTALL_LIB} *.so.* ${STAGEDIR}${TARGET32_DIR})
+.endif
+
+.if 1
+IGNORE=	FreeBSD-specific
 .endif
 
 .include <bsd.port.post.mk>

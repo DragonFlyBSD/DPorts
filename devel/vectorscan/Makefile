@@ -73,4 +73,9 @@ post-patch:
 do-test:
 	cd ${BUILD_WRKSRC} && ${MAKE_CMD} unit
 
+dfly-patch:
+	${REINPLACE_CMD} -e 's|mktemp -p /tmp |mktemp /tmp/|' \
+		-e 's|^LIBC_SO=.*|LIBC_SO=/lib/libc.so.8|' \
+		${WRKSRC}/cmake/build_wrapper.sh
+
 .include <bsd.port.mk>

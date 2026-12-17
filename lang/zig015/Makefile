@@ -73,4 +73,13 @@ do-test:
 		${_ZIG_BIN} build test-behavior --cache-dir ${WRKDIR}/cache \
 		--global-cache-dir ${WRKDIR}/cache --zig-lib-dir ${WRKSRC}/lib)
 
+dfly-patch:
+	${REINPLACE_CMD} -e 's/^\(# *\)ifdef __FreeBSD__$$/\1if defined(__FreeBSD__) || defined(__DragonFly__)/' \
+		${WRKSRC}/lib/libcxx/include/__config
+	${REINPLACE_CMD} -e 's/^\(# *elif defined(__APPLE__) || defined(__FreeBSD__) || defined(__NetBSD__)\)$$/\1 || defined(__DragonFly__)/' \
+		-e 's/^\(# *elif defined(__FreeBSD__)\)$$/\1 || defined(__DragonFly__)/' \
+		${WRKSRC}/lib/libcxx/include/__locale ${WRKSRC}/lib/libcxx/include/__locale_dir/locale_base_api.h
+	${REINPLACE_CMD} -e 's/^\(# *if defined(__APPLE__) || defined(__FreeBSD__)\)$$/\1 || defined(__DragonFly__)/' \
+		${WRKSRC}/lib/libcxx/include/locale ${WRKSRC}/lib/libcxx/src/locale.cpp
+
 .include <bsd.port.mk>

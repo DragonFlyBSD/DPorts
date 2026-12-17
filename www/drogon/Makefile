@@ -26,4 +26,12 @@ CMAKE_ON=	BUILD_SHARED_LIBS
 
 PLIST_SUB=	PORTVERSION=${PORTVERSION}
 
+dfly-patch:
+	${REINPLACE_CMD} -e 's/STREQUAL "FreeBSD"$$/& AND NOT $${CMAKE_SYSTEM_NAME} STREQUAL "DragonFly"/' \
+		${WRKSRC}/CMakeLists.txt
+	${REINPLACE_CMD} -e 's/defined __FreeBSD__/(defined __FreeBSD__ || defined __DragonFly__)/g' \
+		-e 's/^#ifdef __FreeBSD__$$/#if defined __FreeBSD__ || defined __DragonFly__/' \
+		${WRKSRC}/lib/src/AccessLogger.cc ${WRKSRC}/lib/src/Utilities.cc \
+		${WRKSRC}/orm_lib/inc/drogon/orm/SqlBinder.h
+
 .include <bsd.port.mk>

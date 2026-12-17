@@ -1,5 +1,6 @@
 PORTNAME=	wget
 DISTVERSION=	1.25.0
+PORTREVISION= 2
 CATEGORIES=	ftp www
 MASTER_SITES=	GNU
 
@@ -62,7 +63,6 @@ PCRE2_CONFIGURE_ENABLE=	pcre2
 PSL_LIB_DEPENDS=	libpsl.so:dns/libpsl
 PSL_CONFIGURE_WITH=	libpsl
 
-PORTREVISION= 1
 .include <bsd.port.options.mk>
 
 .if ${PORT_OPTIONS:MOPENSSL}

@@ -39,7 +39,6 @@ USE_SDL=	sdl2
 SHEBANG_GLOB=	*.sh
 
 CXXFLAGS+=	-I${LOCALBASE}/include/pffft
-CXXFLAGS+=	-Wno-error=missing-template-arg-list-after-template-kw # workaround for surgext/src/VCO.cpp:1051:28: error: a template argument list is expected after a name prefixed by the template keyword [-Wmissing-template-arg-list-after-template-kw]
 CXXFLAGS_powerpc64le=	-DNO_WARN_X86_INTRINSICS
 LDFLAGS+=	-lpffft -lexecinfo
 
@@ -83,5 +82,13 @@ post-patch:
 		; do \
 			cat ${FILESDIR}/roundevenf-definition.c $$f > $$f.tmp && mv $$f.tmp $$f; \
 		done
+
+dfly-patch:
+	${FIND} ${WRKSRC} -name juce_TargetPlatform.h -exec ${REINPLACE_CMD} \
+		-e 's/^\(#elif defined (__FreeBSD__) || (__OpenBSD__)\)/\1 || defined (__DragonFly__)/' {} +
+	${FIND} ${WRKSRC} -name juce_linux_SystemStats.cpp -exec ${REINPLACE_CMD} \
+		-e 's/info\.ki_flag & P_TRACED/info.kp_flags \& P_TRACED/' {} +
+	${REINPLACE_CMD} -e 's/^#if !defined(__FreeBSD__)/#if !defined(__FreeBSD__) \&\& !defined(__DragonFly__)/' \
+		${WRKSRC}/carla/source/modules/ysfx/sources/ysfx_utils_fts.cpp
 
 .include <bsd.port.mk>

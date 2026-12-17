@@ -39,7 +39,7 @@ BUILD_DEPENDS=	${LOCALBASE}/include/libintl.h:devel/gettext-runtime \
 		help2man:misc/help2man \
 		makeinfo:print/texinfo
 
-USES=		autoreconf:build bison cargo gmake libtool python
+USES= autoreconf:build bison cargo gmake libtool python ncurses:port
 USE_GCC=	yes:build
 USE_GITHUB=	nodefault
 
@@ -55,13 +55,7 @@ GH_TAGNAME=	esp-2.41.0_${ESPDATE}:github1 \
 		esp-4.3.0_${ESPDATE}:github3 \
 		${TAG_WRAPPERS}:github4
 BINARY_ALIAS=	g++=${CXX} gcc=${CC} python=${PYTHON_VERSION}
-BUILD_ENV=	${WRK_ENV} \
-		CT_ALLOW_BUILD_AS_ROOT_SURE=1 \
-		CT_FORBID_DOWNLOAD=y \
-		GREP=ggrep \
-		LD_RUN_PATH=${PREFIX}/lib/${CC} \
-		LDFLAGS=-I${PREFIX}/lib \
-		${MAKE_ENV:MPATH=*}
+BUILD_ENV= ${WRK_ENV} CT_ALLOW_BUILD_AS_ROOT_SURE=1 CT_FORBID_DOWNLOAD=y GREP=ggrep LD_RUN_PATH=${PREFIX}/lib/${CC} ${MAKE_ENV:MPATH=*} LDFLAGS=-L${LOCALBASE}/lib CPPFLAGS=-I${LOCALBASE}/include CURSES_CFLAGS=-I${LOCALBASE}/include/ncurses PANEL_LIBS=-lpanel MENU_LIBS=-lmenu
 
 CARGO_BUILD=		no
 CARGO_CONFIGURE=	no

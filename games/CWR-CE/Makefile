@@ -68,6 +68,7 @@ PLIST_FILES=	bin/PoseidonGame \
 		bin/cwr-ce \
 		bin/install-cwr-data
 
+DFLY_UNMAINTAINED= yes
 do-install:
 	${INSTALL_PROGRAM} \
 		${BUILD_WRKSRC}/apps/cwr/Game/PoseidonGame \

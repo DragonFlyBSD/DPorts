@@ -12,7 +12,6 @@ LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 .if !exists(/usr/include/omp.h)
-BROKEN=		requires OpenMP support that is missing on this architecture
 .endif
 
 # numpy version is checked at runtime

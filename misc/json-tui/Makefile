@@ -21,4 +21,8 @@ GH_ACCOUNT=	ArthurSonzogni
 
 PLIST_FILES=	bin/json-tui
 
+dfly-patch:
+	${REINPLACE_CMD} -e '/target_compile_options(json-tui-lib PUBLIC -fno-exceptions)/d' \
+		${WRKSRC}/cmake/options.cmake
+
 .include <bsd.port.mk>

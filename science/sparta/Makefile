@@ -47,4 +47,7 @@ do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/spa_* ${STAGEDIR}${PREFIX}/bin/
 
 OPTIONS_DEFAULT:= ${OPTIONS_DEFAULT:NMPI} SERIAL
+dfly-patch:
+	${REINPLACE_CMD} -e 's|<malloc.h>|<stdlib.h>|' ${WRKSRC}/memory.cpp
+
 .include <bsd.port.mk>

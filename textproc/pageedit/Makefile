@@ -17,4 +17,6 @@ USE_GL=		opengl
 USE_QT=		base declarative positioning svg translations webchannel \
 		webengine
 
+CONFIGURE_ENV= LC_ALL=en_US.UTF-8
+MAKE_ENV= LC_ALL=en_US.UTF-8
 .include <bsd.port.mk>

@@ -207,6 +207,11 @@ post-configure:
 		--verbose --verbose ${CARGO_UPDATE_ARGS}
 
 pre-build:
+	${CP} ${LOCALBASE}/bin/tsc ${WRKSRC}/node_modules/@typescript/typescript-freebsd-${ELECTRON_ARCH}/lib/tsc
+.for d in node_modules build/node_modules remote/node_modules
+	@${MKDIR} ${WRKSRC}/${d}/@vscode/ripgrep-universal/bin/${OPSYS:tl}-${ELECTRON_ARCH}
+	${CP} ${LOCALBASE}/bin/rg ${WRKSRC}/${d}/@vscode/ripgrep-universal/bin/${OPSYS:tl}-${ELECTRON_ARCH}
+.endfor
 # # build native node module for @rspack/binding
 #	@${CARGO_CARGO_RUN} build \
 #		--manifest-path ${CARGO_CARGOTOML_RSPACK} \
@@ -230,6 +235,7 @@ pre-build:
 		${ECHO_MSG} "===>   Rebuilding native modules in $${subdir}"; \
 		cd $${subdir} && \
 		npm_env="npm_config_runtime=electron \
+			${_DFLY_NGYP_ENV} \
 			npm_config_target=${ELECTRON_VER} \
 			npm_config_nodedir=${LOCALBASE}/share/electron${ELECTRON_VER_MAJOR}/node_headers" && \
 		${SETENV} ${MAKE_ENV} $${npm_env} \
@@ -262,6 +268,7 @@ pre-build:
 			else \
 				cd $${subdir} && \
 				npm_env="npm_config_runtime=electron \
+					${_DFLY_NGYP_ENV} \
 					npm_config_target=${ELECTRON_VER} \
 					npm_config_nodedir=${LOCALBASE}/share/electron${ELECTRON_VER_MAJOR}/node_headers" && \
 				${SETENV} ${MAKE_ENV} $${npm_env} \
@@ -327,7 +334,7 @@ do-install:
 	${TAR} -cf - -C ${WRKDIR}/VSCode-linux-${ELECTRON_ARCH} . | \
 		${TAR} -xf - -C ${STAGEDIR}${DATADIR}
 	@${FIND} ${STAGEDIR}${DATADIR}/resources/app -type f -exec ${FILE} {} ';' | \
-		${GREP} 'ELF.*FreeBSD' | ${AWK} -F ': ' '{print $$1}' | ${XARGS} ${STRIP_CMD}
+		${GREP} 'ELF.*${OPSYS}' | ${AWK} -F ': ' '{print $$1}' | ${XARGS} ${STRIP_CMD}
 .for f in chromedriver mksnapshot v8_context_snapshot_generator
 	@${RM} ${STAGEDIR}${DATADIR}/${f}
 .endfor
@@ -393,5 +400,36 @@ cargo-crates-from-multiple-lockfiles: extract
 	${SORT} -u | \
 	${SED} -e '1s/^\t\t/CARGO_CRATES=\t/; s/$$/ \\/' | \
 	${SED} -e '$$s/ \\//'
+
+.if ${OPSYS} == DragonFly
+BUILD_DEPENDS+=	clang22:devel/llvm22
+LIB_DEPENDS+=	libc++.so.1:devel/libcxx22
+LIB_DIRS+=	${LOCALBASE}/llvm22/lib
+_DFLY_NGYP_ENV=	CC=${WRKDIR}/dfly-bin/cc CXX=${WRKDIR}/dfly-bin/c++
+# node24 reports itself as freebsd, so the build tools pick the npm
+# freebsd-x64 binaries, which cannot run here: devel/esbuild serves every
+# esbuild package (build/ gets extensions' copy of its version) and
+# lang/typescript-go replaces tsgo.
+BUILD_DEPENDS+=	esbuild:devel/esbuild \
+		tsc:lang/typescript-go
+MAKE_ENV+=	ESBUILD_BINARY_PATH=${LOCALBASE}/bin/esbuild
+.endif
+
+dfly-patch:
+	@${MKDIR} ${WRKDIR}/dfly-bin
+	@${PRINTF} '#!/bin/sh\nexec ${LOCALBASE}/bin/clang22 "$$@"\n' > ${WRKDIR}/dfly-bin/cc
+	@${PRINTF} '#!/bin/sh\ncase " $$* " in\n*" -c "*) exec ${LOCALBASE}/bin/clang++22 -stdlib=libc++ -cxx-isystem ${LOCALBASE}/llvm22/include/c++/v1 "$$@" ;;\nesac\nexec ${LOCALBASE}/bin/clang++22 -stdlib=libc++ -nostdlib++ "$$@" -L${LOCALBASE}/llvm22/lib -lc++ -lc++abi -lpthread -Wl,-rpath,${LOCALBASE}/llvm22/lib\n' > ${WRKDIR}/dfly-bin/c++
+	@${CHMOD} 755 ${WRKDIR}/dfly-bin/cc ${WRKDIR}/dfly-bin/c++
+	@${RM} -r ${WRKSRC}/build/node_modules/esbuild
+	@${CP} -Rp ${WRKSRC}/extensions/node_modules/esbuild ${WRKSRC}/build/node_modules/esbuild
+	# esbuild refuses a binary of another version: give the npm copies devel/esbuild's.
+	@v=$$(${MAKE} -C ${PORTSDIR}/devel/esbuild -V DISTVERSION); \
+	for d in $$(${FIND} ${WRKSRC} -type d -path '*/node_modules/esbuild'); do \
+		o=$$(${SED} -n 's/^  "version": "\(.*\)",$$/\1/p' $$d/package.json); \
+		[ -n "$$o" -a "$$o" != "$$v" ] || continue; \
+		for f in lib/main.js install.js bin/esbuild; do \
+			[ ! -f $$d/$$f ] || ${SED} -i '' "s/$$o/$$v/g" $$d/$$f; \
+		done; \
+	done
 
 .include <bsd.port.post.mk>

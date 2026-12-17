@@ -23,7 +23,7 @@ LIB_DEPENDS=	libpng.so:graphics/png
 WRKSRC=		${WRKDIR}/vulture-${PORTVERSION}/nethack
 CONFIGURE_WRKSRC=	${WRKSRC}/sys/unix
 
-USES=		bison gmake sdl tar:xz
+USES= bison gmake sdl tar:xz dfly-libcxx
 USE_SDL=	sdl mixer ttf
 HAS_CONFIGURE=	yes
 CONFIGURE_SCRIPT=	setup.sh
@@ -75,5 +75,11 @@ do-install:
 		${STAGEDIR}${PREFIX}/lib/vulture-nethackdir)
 .endfor
 	@${MKDIR} ${STAGEDIR}${PREFIX}/lib/vulture-nethackdir/save
+
+dfly-patch:
+	${REINPLACE_CMD} -E -e 's/!defined\(__FreeBSD__\)/!defined(__FreeBSD__) \&\& !defined(__DragonFly__)/g' \
+		-e 's/([^!])defined\(__FreeBSD__\)/\1(defined(__FreeBSD__) || defined(__DragonFly__))/g' \
+		${WRKSRC}/include/system.h ${WRKSRC}/include/unixconf.h \
+		${WRKSRC}/src/mail.c ${WRKSRC}/win/tty/termcap.c
 
 .include <bsd.port.mk>
